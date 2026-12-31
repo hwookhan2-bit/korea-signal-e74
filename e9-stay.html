@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A55">
+<title>E-9 Stay &amp; Re-entry D-Day Calculator · Korea Signal</title>
+<meta name="description" content="Free E-9 (EPS) stay expiry and re-entry D-Day calculator for Korea: 3 years, +1 year 10 months (4 years 10 months) and the re-entry timeline. By Korea Signal (@korea__signal). Not official legal advice — confirm with 1345 or HiKorea.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B2A55'/%3E%3Ccircle cx='16' cy='20' r='5.5' fill='%23F5C518'/%3E%3Cpath d='M16 5v4.5M7.5 9.5l3 3M24.5 9.5l-3 3' stroke='%23F5C518' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#1B2A55;
+    --navy-2:#24386e;
+    --navy-soft:#f2f5ff;
+    --yellow:#F5C518;
+    --yellow-soft:#FFF3C2;
+    --white:#FFFFFF;
+    --bg:#eef1f8;
+    --ink:#172033;
+    --muted:#66708a;
+    --muted-2:#8a94ab;
+    --line:#dfe4ef;
+    --green:#0e8a5f;
+    --red:#c53030;
+    --amber:#b26a00;
+    --amber-ink:#6b5208;
+    --radius:18px;
+    --font:-apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;color-scheme:light}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:var(--navy)}
+  button,input,select{font-family:inherit}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 16px}
+
+  /* ---------- Header ---------- */
+  .site-header{background:linear-gradient(165deg,#1B2A55 0%,#24386e 62%,#2d4788 100%);color:#fff;padding:14px 0 46px;position:relative;overflow:hidden}
+  .site-header::after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,24,.20) 0%,rgba(245,197,24,0) 68%);pointer-events:none}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1;color:#fff;text-decoration:none}
+  .brand svg{display:block;flex:0 0 auto}
+  .brand em{color:var(--yellow);font-style:normal}
+  .lang-toggle{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16)}
+  .lang-btn{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#cdd6f0;font-weight:800;font-size:12px;letter-spacing:.02em;padding:6px 10px;border-radius:999px;cursor:pointer;line-height:1;min-height:30px;-webkit-tap-highlight-color:transparent}
+  .lang-btn.is-on{background:var(--yellow);color:var(--navy)}
+  .lang-btn:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .header-sub{padding-top:18px;position:relative;z-index:1}
+  .sub-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .handle{font-size:12px;font-weight:800;color:var(--navy);background:var(--yellow);padding:4px 10px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
+  .checked{font-size:11px;font-weight:700;color:#c9d3ee}
+  .header-sub h1{font-size:25px;line-height:1.18;margin:0 0 6px;letter-spacing:-.025em;font-weight:800}
+  .header-sub p{margin:0;color:#c9d3ee;font-size:13px;line-height:1.45}
+
+  /* ---------- Sticky D-day card ---------- */
+  .dday-card{position:sticky;top:8px;z-index:40;margin-top:-30px;background:#fff;border-radius:var(--radius);padding:13px 16px 12px;box-shadow:0 14px 34px rgba(20,32,63,.20),0 0 0 1px rgba(27,42,85,.06);will-change:box-shadow}
+  .dday-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .dday-num{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;color:var(--navy);white-space:nowrap}
+  .status-pill{font-size:11px;font-weight:800;letter-spacing:.05em;padding:7px 11px;border-radius:999px;background:#e8ecf5;color:var(--navy);white-space:nowrap}
+  .status-pill.plenty{background:var(--green);color:#fff}
+  .status-pill.plan{background:var(--yellow);color:var(--navy)}
+  .status-pill.ext{background:var(--amber);color:#fff}
+  .status-pill.ended{background:var(--red);color:#fff}
+  .dday-label{margin-top:5px;font-size:12.5px;font-weight:800;color:#3c4763;line-height:1.35;min-height:17px}
+  .bar-track{position:relative;height:12px;border-radius:999px;background:#e8ecf5;margin-top:11px}
+  .bar-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:var(--navy);transition:width .45s cubic-bezier(.22,1,.36,1),background-color .3s}
+  .bar-mark{position:absolute;left:62.07%;top:-3px;bottom:-3px;width:2px;background:#1B2A55;opacity:.35;border-radius:2px}
+  .tone-plenty .bar-fill{background:linear-gradient(90deg,#0e8a5f,#2bb57f)}
+  .tone-plan .bar-fill{background:linear-gradient(90deg,#d9a90c,#F5C518)}
+  .tone-ext .bar-fill{background:linear-gradient(90deg,#a35c00,#e08a00)}
+  .tone-ended .bar-fill{background:var(--red)}
+  .bar-scale{position:relative;height:13px;margin-top:3px;font-size:10px;font-weight:700;color:var(--muted-2)}
+  .bar-scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .bar-scale span:first-child{transform:none}
+  .bar-scale span:last-child{transform:translateX(-100%)}
+  .dday-meta{margin-top:3px;font-size:11.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.4}
+  .dday-sub{margin-top:4px;font-size:12px;color:#3c4763;line-height:1.4;min-height:17px}
+
+  /* ---------- Cards ---------- */
+  .card{background:#fff;border-radius:var(--radius);padding:17px 16px 16px;margin-top:14px;border:1px solid rgba(27,42,85,.07);box-shadow:0 2px 10px rgba(27,42,85,.05)}
+  .sec-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+  .sec-num{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .sec-title{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .sec-kr{margin-top:1px;font-size:12px;color:var(--muted-2);font-weight:700}
+  .sec-hint{margin:5px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+  .note{margin:10px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .note strong{color:#3c4763}
+  .note a, .plain-list a{color:var(--navy);font-weight:700}
+
+  /* ---------- Date inputs ---------- */
+  .field-label{display:block;margin-top:12px;font-size:12.5px;font-weight:800;color:#3c4763}
+  .field-label:first-of-type{margin-top:0}
+  .date-input{display:block;width:100%;min-width:0;min-height:52px;margin-top:5px;border:1.5px solid var(--line);border-radius:13px;background:#fbfcfe;padding:10px 12px;font-size:17px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
+  .date-input:focus{outline:2px solid var(--yellow);outline-offset:2px;border-color:var(--navy)}
+  .private-note{display:flex;align-items:center;gap:6px}
+  .private-note::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+  /* ---------- Date tiles ---------- */
+  .tiles{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+  .tile{border:1.5px solid var(--line);border-radius:13px;padding:11px 11px 10px;background:#fbfcfe;min-width:0}
+  .tile.hi{border-color:var(--navy);background:var(--navy-soft)}
+  .tile-label{font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.3}
+  .tile-date{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--navy);margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.2}
+  .tile-date small{font-size:11px;color:var(--muted-2);font-weight:700;letter-spacing:0}
+  .tile-sub{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:3px;line-height:1.35}
+
+  /* ---------- Timeline ---------- */
+  .tl{list-style:none;margin:0;padding:0}
+  .tl-item{position:relative;display:flex;gap:11px;padding:10px 0;border-top:1px solid #eef1f7}
+  .tl-item:first-child{border-top:0;padding-top:2px}
+  .tl-dot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--navy);background:#fff;margin-top:4px}
+  .tl-body{flex:1;min-width:0}
+  .tl-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .tl-date{font-size:13px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+  .tl-rel{font-size:11px;font-weight:800;color:var(--muted-2);margin-left:auto}
+  .tl-next-tag{font-size:9.5px;font-weight:800;letter-spacing:.06em;background:var(--yellow);color:var(--navy);border-radius:5px;padding:2px 6px}
+  .tl-title{font-size:13.5px;font-weight:800;line-height:1.3;margin-top:2px}
+  .tl-note{font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+  .tl-item.past{opacity:.62}
+  .tl-item.past .tl-dot{background:#c9d0e0;border-color:#c9d0e0}
+  .tl-item.past .tl-title,.tl-item.past .tl-date{color:var(--muted)}
+  .tl-item.next{background:var(--navy-soft);border:1.5px solid var(--navy);border-radius:12px;padding:10px;margin:2px 0}
+  .tl-item.next .tl-dot{background:var(--yellow);border-color:var(--navy);box-shadow:0 0 0 4px rgba(245,197,24,.28)}
+  .tl-item.next + .tl-item{border-top:0}
+  .tl-empty{margin:0;font-size:12.5px;color:var(--muted);font-weight:600}
+
+  /* ---------- Check rows ---------- */
+  .check-row{position:relative;display:flex;align-items:center;gap:11px;padding:10px 10px 10px 11px;border-radius:13px;border:1.5px solid var(--line);background:#fbfcfe;margin-top:8px;cursor:pointer;transition:border-color .15s,background-color .15s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  .check-row:first-of-type{margin-top:0}
+  .check-row input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .check-row:focus-within{outline:2px solid var(--yellow);outline-offset:2px}
+  .box{flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:2px solid #b9c2d6;background:#fff;display:flex;align-items:center;justify-content:center;transition:background-color .15s,border-color .15s}
+  .box svg{width:14px;height:14px;display:block}
+  .box path{stroke:var(--yellow);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transform-origin:center;transition:opacity .15s,transform .15s}
+  .check-row.is-on{border-color:var(--navy);background:var(--navy-soft)}
+  .check-row.is-on .box{background:var(--navy);border-color:var(--navy)}
+  .check-row.is-on .box path{opacity:1;transform:scale(1)}
+  .check-main{flex:1;min-width:0}
+  .check-title{display:block;font-size:13.5px;font-weight:800;line-height:1.3;color:var(--ink)}
+  .check-sub{display:block;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.35;margin-top:2px}
+  .inline-link{display:inline-block;margin:8px 0 0 4px;font-size:12px;font-weight:800;color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--yellow);padding-bottom:1px}
+
+  /* ---------- Result / share ---------- */
+  .result-card{margin-top:14px;background:#fff;border-radius:var(--radius);padding:18px 16px 16px;border:1px solid rgba(27,42,85,.08);box-shadow:0 2px 10px rgba(27,42,85,.05)}
+  .share-row{margin-top:0}
+  .btn-share{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);color:#fff;border:0;border-radius:13px;padding:14px 14px;font-weight:800;font-size:14px;cursor:pointer;min-height:48px;-webkit-tap-highlight-color:transparent;transition:transform .08s,opacity .15s}
+  .btn-share:active{transform:scale(.99)}
+  .btn-share:disabled{opacity:.42;cursor:not-allowed}
+  .btn-share svg{width:16px;height:16px;flex:0 0 auto}
+  .share-preview{margin-top:8px;font-size:11.5px;line-height:1.45;color:var(--muted);background:#f1f4fa;border-radius:10px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-word;user-select:all;-webkit-user-select:all;white-space:pre-line}
+  .disclaimer{margin:14px 0 0;padding:11px 12px;border-radius:12px;background:#FFF8DC;border:1px solid #f0d77c;font-size:11.5px;color:#5a4a12;line-height:1.5}
+  .checked-line{margin:10px 2px 0;font-size:11px;color:var(--muted-2);font-weight:600;line-height:1.45}
+
+  details.more{margin-top:12px;border-top:1px solid #eef1f7;padding-top:11px}
+  details.more summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--navy);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::after{content:"+";font-size:18px;font-weight:800;color:var(--muted-2);line-height:1}
+  details.more[open] summary::after{content:"–"}
+  .more-body{margin-top:8px;font-size:12px;color:#3c4763;line-height:1.55}
+  .more-body p{margin:0 0 7px}
+  .plain-list{margin:0;padding:0 0 0 17px}
+  .plain-list li{margin-top:5px}
+  .plain-list strong{color:var(--ink)}
+
+  /* ---------- Next steps ---------- */
+  .next{margin-top:20px}
+  .next-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.015em}
+  .next-head p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+  .product{display:flex;align-items:center;gap:12px;margin-top:9px;padding:13px 13px;background:#fff;border-radius:15px;border:1px solid rgba(27,42,85,.08);box-shadow:0 2px 8px rgba(27,42,85,.05);text-decoration:none;color:var(--ink);transition:transform .08s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+  .product:active{transform:scale(.99)}
+  .prod-badge{flex:0 0 auto;min-width:50px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:7px 8px;border-radius:10px;background:var(--yellow-soft);color:var(--navy)}
+  .prod-badge.free{background:#e3f5ee;color:#0b6b4a}
+  .prod-badge.paid{background:var(--yellow);color:var(--navy)}
+  .prod-badge.kit{background:var(--navy);color:var(--yellow)}
+  .prod-main{flex:1;min-width:0}
+  .prod-title{display:block;font-size:13.5px;font-weight:800;line-height:1.3}
+  .prod-desc{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.4}
+  .prod-arrow{flex:0 0 auto;font-size:17px;font-weight:800;color:var(--navy);padding:0 2px}
+
+  /* ---------- Footer ---------- */
+  .site-footer{margin-top:24px;padding:20px 16px 34px;background:var(--navy);color:#c9d3ee;font-size:11.5px;line-height:1.6}
+  .site-footer .wrap{padding:0}
+  .site-footer p{margin:0 0 8px}
+  .site-footer strong{color:#fff}
+  .site-footer a{color:var(--yellow);text-decoration:none;border-bottom:1px solid rgba(245,197,24,.35)}
+  .foot-brand{display:flex;align-items:center;gap:7px;margin-top:14px!important;font-weight:800;color:#fff;font-size:12.5px}
+  .foot-brand em{font-style:normal;color:var(--yellow)}
+
+  /* ---------- Toast ---------- */
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;padding:11px 15px;border-radius:12px;box-shadow:0 10px 28px rgba(20,32,63,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:calc(100vw - 32px);text-align:center;line-height:1.4}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:680px){
+    .wrap{padding:0 20px}
+    .header-sub h1{font-size:30px}
+    .dday-card{padding:16px 20px 14px}
+    .dday-num{font-size:42px}
+    .card,.result-card{padding:22px 22px 20px}
+    .tile-date{font-size:22px}
+  }
+  @media (max-width:400px){
+    .tile-date{font-size:17.5px}
+    .dday-num{font-size:33px}
+  }
+  @media (max-width:359px){
+    .tiles{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand" aria-label="Korea Signal">
+      <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true">
+        <circle cx="14" cy="18.2" r="6.2" fill="#F5C518"/>
+        <path d="M14 3.2v4.6M5.4 7.4l3.4 3.4M22.6 7.4l-3.4 3.4" stroke="#F5C518" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span>Korea <em>Signal</em></span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" class="lang-btn is-on" id="langEn" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" id="langId" data-lang="id" aria-pressed="false">ID</button>
+      <button type="button" class="lang-btn" id="langVi" data-lang="vi" aria-pressed="false">VI</button>
+    </div>
+  </div>
+  <div class="wrap header-sub">
+    <div class="sub-meta"><span class="handle">@korea__signal</span><span class="checked" data-i18n="checked">Rules checked Dec 31, 2026</span></div>
+    <h1 data-i18n="h1">E-9 Stay &amp; Re-entry D-Day Calculator</h1>
+    <p data-i18n="sub">When does your E-9 stay end? Your 3-year date, your 4-year 10-month maximum and the re-entry timeline — in 30 seconds.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Sticky D-day result -->
+  <section class="dday-card tone-wait" id="ddayCard" aria-label="D-day result">
+    <div class="dday-top">
+      <div class="dday-num" id="ddayNum">—</div>
+      <div class="status-pill" id="statusPill">START</div>
+    </div>
+    <div class="dday-label" id="ddayLabel">Enter your entry date</div>
+    <div class="bar-track" id="barWrap" role="progressbar" aria-label="E-9 stay progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="bar-fill" id="barFill"></div>
+      <div class="bar-mark" title="3-year mark"></div>
+    </div>
+    <div class="bar-scale" aria-hidden="true"><span style="left:0%">0</span><span style="left:62.07%">3y</span><span style="left:100%">4y 10m</span></div>
+    <div class="dday-meta" id="ddayMeta"></div>
+    <div class="dday-sub" id="ddaySub" aria-live="polite">Check the 입국일 on your ARC or in your passport, then pick the date below.</div>
+  </section>
+
+  <form id="calcForm" autocomplete="off" novalidate>
+
+    <!-- 1. Entry date -->
+    <section class="card" aria-labelledby="h-s1">
+      <div class="sec-head">
+        <span class="sec-num">1</span>
+        <div>
+          <h2 class="sec-title" id="h-s1" data-i18n="s1_title">Your entry date</h2>
+          <div class="sec-kr" data-i18n="s1_kr">입국일 · 체류기간 시작일</div>
+          <p class="sec-hint" data-i18n="s1_hint">Check the 입국일 on your ARC (Alien Registration Card) or the entry stamp in your passport. You can also use the start date of your stay period on the ARC (체류기간 시작일).</p>
+        </div>
+      </div>
+      <label class="field-label" for="entryDate" data-i18n="s1_label">Entry date</label>
+      <input class="date-input" type="date" id="entryDate" min="1990-01-01" max="2100-12-31">
+      <label class="field-label" for="exitDate" data-i18n="s1_exit_label">Exit date (optional)</label>
+      <input class="date-input" type="date" id="exitDate" min="1990-01-01" max="2100-12-31">
+      <p class="note" data-i18n="s1_exit_hint">Already left, or have a ticket? Pick the date for a more exact re-entry date. If empty, we use the end of your 4-year 10-month period.</p>
+      <p class="note private-note" data-i18n="s1_private">Your date stays on your phone. Nothing is sent anywhere.</p>
+    </section>
+
+    <!-- 2. At a glance -->
+    <section class="card" aria-labelledby="h-s2">
+      <div class="sec-head">
+        <span class="sec-num">2</span>
+        <div>
+          <h2 class="sec-title" id="h-s2" data-i18n="s2_title">Your stay at a glance</h2>
+          <div class="sec-kr" data-i18n="s2_kr">3년 기본 · +1년 10개월 연장</div>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile" id="tileBase">
+          <div class="tile-label" data-i18n="s2_t1">3-year stay ends</div>
+          <div class="tile-date" id="baseEndOut">—</div>
+          <div class="tile-sub" id="baseDaysOut"></div>
+        </div>
+        <div class="tile hi" id="tileExt">
+          <div class="tile-label" data-i18n="s2_t2">3y + 1y 10m — the maximum</div>
+          <div class="tile-date" id="extEndOut">—</div>
+          <div class="tile-sub" id="extDaysOut"></div>
+        </div>
+      </div>
+      <p class="note" data-i18n="s2_note">Your last legal day is the day before the same date 3 years after entry (enter 2024-01-01 → your 3-year stay ends 2026-12-31). Your ARC shows your exact 만료일 — always trust the ARC.</p>
+      <p class="note" data-i18n-html="s2_extnote"><strong>The extra 1 year 10 months is not automatic.</strong> Your employer must apply for 재고용 (re-employment) at the job centre (고용센터) — from 1 month before, and no later than 7 days before, your 3-year end date. Then you apply for a stay extension at the immigration office (HiKorea) before your expiry date.</p>
+    </section>
+
+    <!-- 3. Timeline -->
+    <section class="card" aria-labelledby="h-s3">
+      <div class="sec-head">
+        <span class="sec-num">3</span>
+        <div>
+          <h2 class="sec-title" id="h-s3" data-i18n="s3_title">Your timeline</h2>
+          <div class="sec-kr" data-i18n="s3_kr">만료 · 재입국 일정</div>
+          <p class="sec-hint" data-i18n="s3_hint">Calculated from your entry date. The next date is highlighted.</p>
+        </div>
+      </div>
+      <ol class="tl" id="timeline"><li class="tl-empty">Enter your entry date to build your timeline.</li></ol>
+    </section>
+
+    <!-- 4. Checklist -->
+    <section class="card" aria-labelledby="h-s4">
+      <div class="sec-head">
+        <span class="sec-num">4</span>
+        <div>
+          <h2 class="sec-title" id="h-s4" data-i18n="s4_title">3 months before you leave — checklist</h2>
+          <div class="sec-kr" data-i18n="s4_kr">출국 3개월 전 체크리스트</div>
+          <p class="sec-hint" data-i18n="s4_hint">Tap to tick. Nothing is saved or sent.</p>
+        </div>
+      </div>
+      <label class="check-row" id="row-ck1"><input type="checkbox" id="ck1"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title" data-i18n="ck1_t">Check your 만료일 on your ARC today</span><span class="check-sub" data-i18n="ck1_s">Set 3 phone alarms: 6 months, 3 months and 1 month before your end date.</span></span></label>
+      <label class="check-row" id="row-ck2"><input type="checkbox" id="ck2"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title" data-i18n="ck2_t">Ask your employer 3 months before: 재고용 or re-entry?</span><span class="check-sub" data-i18n="ck2_s">Only your employer can file. Miss the 7-day deadline and it cannot be fixed.</span></span></label>
+      <label class="check-row" id="row-ck3"><input type="checkbox" id="ck3"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title" data-i18n="ck3_t">No workplace change + 1-year contract → ask about the special re-entry</span><span class="check-sub" data-i18n="ck3_s">성실근로자 특례: re-enter 1 month after exit instead of 6 months. Allowed only once.</span></span></label>
+      <label class="check-row" id="row-ck4"><input type="checkbox" id="ck4"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title" data-i18n="ck4_t">Confirm your date and documents with 1345 or HiKorea</span><span class="check-sub" data-i18n="ck4_s">1345 Immigration Contact Center, 20 languages, weekdays. Local immigration office or HiKorea for stay extension.</span></span></label>
+      <label class="check-row" id="row-ck5"><input type="checkbox" id="ck5"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title" data-i18n="ck5_t">Keep your passport valid for 6+ months</span><span class="check-sub" data-i18n="ck5_s">Keep copies of your passport, ARC and work contract.</span></span></label>
+      <label class="check-row" id="row-ck6"><input type="checkbox" id="ck6"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title" data-i18n="ck6_t">Leaving for good? Check your exit money first</span><span class="check-sub" data-i18n="ck6_s">Severance pay and 출국만기보험 (exit insurance) are paid when your job ends.</span></span></label>
+      <a class="inline-link" href="./paycheck-exit.html" data-i18n="ck6_link">Open the Paycheck &amp; Exit Money Calculator →</a>
+    </section>
+  </form>
+
+  <!-- Share + rules -->
+  <section class="result-card" aria-labelledby="h-share">
+    <h2 class="sec-title" id="h-share" data-i18n="share_head2">Share your result</h2>
+    <div class="share-row" style="margin-top:10px">
+      <button type="button" class="btn-share" id="shareBtn" disabled>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.24 0l2.5-2.5a3 3 0 1 0-4.24-4.24l-.9.9M9.5 6.5a3 3 0 0 0-4.24 0l-2.5 2.5a3 3 0 1 0 4.24 4.24l.9-.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span id="shareBtnLabel" data-i18n="share_btn">Copy result text to share with friends</span>
+      </button>
+      <div class="share-preview" id="sharePreview" data-i18n="share_ph">Your share text will appear here — no personal data included.</div>
+    </div>
+
+    <p class="disclaimer" data-i18n="disclaimer">Independent educational estimator — confirm with 1345 / HiKorea.</p>
+    <p class="checked-line" data-i18n="checked_line">Rules checked Dec 31, 2026 · Foreigner Employment Act (외국인고용법) Art. 18, 18-2, 18-4 (in force Dec 10, 2026) · Ministry of Employment and Labor re-entry guidance · Easy Law (updated Dec 15, 2026). Rules can change — confirm with 1345.</p>
+
+    <details class="more" id="moreRules">
+      <summary data-i18n="m1_sum">The rules in plain words: 3 years, 재고용 and re-entry</summary>
+      <div class="more-body" data-i18n-html="m1_body"><ul class="plain-list"><li><strong>3 years (Act Art. 18):</strong> from the day you enter Korea, an E-9 worker can work for 3 years.</li><li><strong>Re-employment — 재고용 (Art. 18-2):</strong> your employer can extend you once, by up to 1 year 10 months (under 2 years). They file at the job centre (고용센터) from 1 month before to 7 days before your 3-year end date, and your remaining contract must be 1 month or more. Then you apply for the stay extension at immigration.</li><li><strong>Special re-entry — 성실근로자 재입국 (Art. 18-4):</strong> after 4 years 10 months, if you kept the same workplace (or changed only for an allowed reason), work in an allowed industry and sign a 1-year+ contract, your employer can file 재입국 고용허가 before you leave (guidance: 90 days to 7 days before the end date). You can then re-enter 1 month after your exit day. This is allowed only once. After you re-enter, the 3-year + 1-year 10-month cycle starts again (maximum 9 years 8 months in total).</li><li><strong>Normal re-entry (Art. 18-3):</strong> without the special rule, you cannot work in Korea again for 6 months after your exit day.</li><li><strong>Another way to stay:</strong> changing to E-7-4 skilled worker status — check your points with the free E-7-4 Score Calculator.</li></ul></div>
+    </details>
+
+    <details class="more" id="moreSources">
+      <summary data-i18n="m2_sum">Sources &amp; what this tool does not do</summary>
+      <div class="more-body" data-i18n-html="m2_body"><p>This is an independent educational calculator by Korea Signal (@korea__signal). It is not official Ministry of Justice or Ministry of Employment and Labor advice, and it does not check your personal record (workplace changes, fines, contract).</p><p>It does not decide whether you qualify for 재고용 or the special re-entry. Only your employer’s application and the job centre decide that. Always confirm your own 만료일 on your ARC and with 1345.</p><p>Sources: <a href="https://www.law.go.kr" target="_blank" rel="noopener">law.go.kr</a> (Foreigner Employment Act Art. 18, 18-2, 18-3, 18-4, in force Dec 10, 2026) · <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=2042&itrfldNo=3&itritmNo=2&itrrlNo=3" target="_blank" rel="noopener">Easy Law — employment of foreign workers</a> (Dec 15, 2026) · <a href="https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=234" target="_blank" rel="noopener">Ministry of Employment and Labor — re-entry special exception</a> · <a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">HiKorea</a> · <a href="https://www.eps.go.kr" target="_blank" rel="noopener">EPS</a> · Call <strong>1345</strong>.</p></div>
+    </details>
+  </section>
+
+  <!-- Next steps -->
+  <section class="next" aria-labelledby="h-next">
+    <div class="next-head">
+      <h2 id="h-next" data-i18n="next_title">Next Steps</h2>
+      <p data-i18n="next_sub">Free tools and guides from Korea Signal to help you settle in, protect your pay and stay legal</p>
+    </div>
+    <a class="product" href="./index.html">
+      <span class="prod-badge free">$0</span>
+      <span class="prod-main"><span class="prod-title" data-i18n="hub_title">All free Korea Signal tools</span><span class="prod-desc" data-i18n="hub_desc">E-7-4 score · 2027 paycheck &amp; exit money · E-9 D-Day</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="product" href="https://hwookhan.gumroad.com/l/first-30-days-korea-free" target="_blank" rel="noopener">
+      <span class="prod-badge free">FREE</span>
+      <span class="prod-main"><span class="prod-title" data-i18n="p1_title">First 30 Days Free Checklist</span><span class="prod-desc" data-i18n="p1_desc">4-page survival checklist for E-9 workers</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="product" href="https://hwookhan.gumroad.com/l/paycheck-exit-money-guide-2027" target="_blank" rel="noopener">
+      <span class="prod-badge paid">$9</span>
+      <span class="prod-main"><span class="prod-title" data-i18n="p2_title">2027 Paycheck &amp; Exit Money Guide</span><span class="prod-desc" data-i18n="p2_desc">Paystubs, overtime, severance and exit money — know what you are owed in 2027</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="product" href="https://hwookhan.gumroad.com/l/korea-survival-kit-for-e9-workers" target="_blank" rel="noopener">
+      <span class="prod-badge kit">$12</span>
+      <span class="prod-main"><span class="prod-title" data-i18n="p3_title">Korea Survival Kit — 91 EPS-TOPIK Quizzes</span><span class="prod-desc" data-i18n="p3_desc">55-page PDF: visa, pay, scam alerts and 91 EPS-TOPIK quizzes</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p data-i18n="f_sources">Sources (checked Dec 31, 2026): Foreigner Employment Act (외국인근로자의 고용 등에 관한 법률) Art. 18, 18-2, 18-3, 18-4 [in force Dec 10, 2026] · Ministry of Employment and Labor — re-entry special exception guidance · Easy Law — employment of foreign workers (updated Dec 15, 2026) · HiKorea · EPS (eps.go.kr).</p>
+    <p class="src-links"><a href="https://www.law.go.kr" target="_blank" rel="noopener">law.go.kr</a> · <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=2042&itrfldNo=3&itritmNo=2&itrrlNo=3" target="_blank" rel="noopener">Easy Law</a> · <a href="https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=234" target="_blank" rel="noopener">moel.go.kr</a> · <a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">HiKorea</a> · <a href="https://www.eps.go.kr" target="_blank" rel="noopener">EPS</a> · Call <strong>1345</strong></p>
+    <p data-i18n="f_disc">Independent educational estimator — confirm with 1345 / HiKorea.</p>
+    <p class="foot-brand">Korea Signal · <em>@korea__signal</em></p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     AFFILIATE PLACEHOLDER (future — do not show broken links):
+     When approved affiliate programs exist, add cards under "Next Steps":
+       - Wise (international money transfer):  URL slot AFFILIATE_LINK_WISE
+       - Airalo (travel eSIM):                 URL slot AFFILIATE_LINK_AIRALO
+     Keep rel="noopener sponsored". Do NOT publish placeholder URLs.
+     ============================================================ -->
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================================
+   E-9 Stay & Re-entry D-Day core — pure date functions, testable standalone.
+   Rules (checked Dec 31, 2026):
+   - Foreigner Employment Act (외국인고용법) Art. 18: 3 years from entry
+   - Art. 18-2: re-employment (재고용) once, under 2 years -> 1 year 10 months
+   - Art. 18-4: special re-entry (성실근로자 / 재입국 취업 제한 특례):
+     employer files before exit; re-enter 1 month after exit day; once only
+   - Art. 18-3: normal re-entry after 6 months
+   Always confirm with 1345 / HiKorea.
+   ========================================================================= */
+var E9Core = (function () {
+  var DAY = 86400000;
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function parseDate(str) {
+    if (typeof str !== 'string') return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (y < 1990 || y > 2100) return null;
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return dt;
+  }
+
+  function fmtDate(d) {
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+
+  function addDays(d, n) {
+    return new Date(d.getTime() + n * DAY);
+  }
+
+  /* Add calendar months, clamping to the last day of the target month
+     (Jan 31 + 1 month -> Feb 28/29). */
+  function addMonths(d, n) {
+    var y = d.getUTCFullYear(), m = d.getUTCMonth(), day = d.getUTCDate();
+    var total = y * 12 + m + n;
+    var ny = Math.floor(total / 12);
+    var nm = total - ny * 12;
+    var last = new Date(Date.UTC(ny, nm + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(ny, nm, Math.min(day, last)));
+  }
+
+  /* Last legal day of a stay of `months` months starting on `d`.
+     Normal case: the day before the anniversary (enter 2024-01-01 ->
+     3 years end 2026-12-31). If the anniversary date does not exist
+     (Feb 29 -> non-leap year), the month's last day is the last legal day. */
+  function stayEnd(d, months) {
+    var y = d.getUTCFullYear(), m = d.getUTCMonth(), day = d.getUTCDate();
+    var total = y * 12 + m + months;
+    var ny = Math.floor(total / 12);
+    var nm = total - ny * 12;
+    var last = new Date(Date.UTC(ny, nm + 1, 0)).getUTCDate();
+    if (day > last) return new Date(Date.UTC(ny, nm, last));
+    return new Date(Date.UTC(ny, nm, day) - DAY);
+  }
+
+  function diffDays(a, b) { return Math.round((b.getTime() - a.getTime()) / DAY); }
+
+  function todayUTC() {
+    var n = new Date();
+    return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
+  }
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function compute(entryStr, todayStr, exitStr) {
+    var entry = parseDate(entryStr);
+    if (!entry) return { ready: false };
+    var today = (todayStr && parseDate(todayStr)) || todayUTC();
+
+    var baseEnd = stayEnd(entry, 36);   /* 3 years */
+    var extEnd = stayEnd(entry, 58);    /* 3 years + 1 year 10 months */
+
+    var exit = parseDate(exitStr);
+    if (exit && exit.getTime() < entry.getTime()) exit = null;
+    var usedExit = exit || extEnd;
+
+    var totalDays = diffDays(entry, extEnd) + 1;
+    var elapsed = clamp(diffDays(entry, today), 0, totalDays);
+    var percent = clamp(Math.round(elapsed / totalDays * 1000) / 10, 0, 100);
+
+    var daysToBase = diffDays(today, baseEnd);
+    var daysToExt = diffDays(today, extEnd);
+
+    var status;
+    if (daysToExt < 0) status = 'ended';
+    else if (daysToBase < 0) status = 'ext';
+    else if (daysToBase <= 180) status = 'plan';
+    else status = 'plenty';
+
+    var target = daysToBase >= 0 ? 'base' : (daysToExt >= 0 ? 'ext' : 'none');
+    var dday = target === 'base' ? daysToBase : (target === 'ext' ? daysToExt : -daysToExt);
+
+    var ms = [
+      { key: 'entry',       date: entry },
+      { key: 'arc',         date: addDays(entry, 90) },
+      { key: 'extopen',     date: addMonths(baseEnd, -4) },
+      { key: 'reempopen',   date: addMonths(baseEnd, -1) },
+      { key: 'reempdl',     date: addDays(baseEnd, -7) },
+      { key: 'base',        date: baseEnd },
+      { key: 'reentryopen', date: addDays(extEnd, -90) },
+      { key: 'reentrydl',   date: addDays(extEnd, -7) },
+      { key: 'ext',         date: extEnd },
+      { key: 'reentry1',    date: addDays(addMonths(usedExit, 1), 1) },
+      { key: 'reentry6',    date: addDays(addMonths(usedExit, 6), 1) }
+    ];
+    var nextKey = null;
+    for (var i = 0; i < ms.length; i++) {
+      ms[i].dateStr = fmtDate(ms[i].date);
+      ms[i].rel = diffDays(today, ms[i].date);
+      if (nextKey === null && ms[i].rel >= 0) nextKey = ms[i].key;
+    }
+
+    return {
+      ready: true,
+      entry: fmtDate(entry),
+      today: fmtDate(today),
+      baseEnd: fmtDate(baseEnd),
+      extEnd: fmtDate(extEnd),
+      exit: fmtDate(usedExit),
+      exitGiven: !!exit,
+      totalDays: totalDays,
+      elapsed: elapsed,
+      percent: percent,
+      daysToBase: daysToBase,
+      daysToExt: daysToExt,
+      status: status,
+      target: target,
+      dday: dday,
+      milestones: ms,
+      nextKey: nextKey
+    };
+  }
+
+  return {
+    parseDate: parseDate,
+    fmtDate: fmtDate,
+    addDays: addDays,
+    addMonths: addMonths,
+    stayEnd: stayEnd,
+    diffDays: diffDays,
+    compute: compute
+  };
+})();
+globalThis.E9Core = E9Core;
+
+/* =========================================================================
+   i18n — EN / ID / VI (B1 plain language)
+   ========================================================================= */
+var E9I18N = {
+  en: {
+    page_title: "E-9 Stay & Re-entry D-Day Calculator · Korea Signal",
+    checked: "Rules checked Dec 31, 2026",
+    h1: "E-9 Stay & Re-entry D-Day Calculator",
+    sub: "When does your E-9 stay end? Your 3-year date, your 4-year 10-month maximum and the re-entry timeline — in 30 seconds.",
+
+    st_wait_label: "Enter your entry date",
+    st_wait_sub: "Check the 입국일 on your ARC or in your passport, then pick the date below.",
+    st_base_label: "days until your 3-year stay ends",
+    st_ext_label: "days until your 4-year 10-month maximum",
+    st_over_label: "days past your 4-year 10-month maximum",
+    st_dday: "Your last legal day is today",
+    status_wait: "START",
+    status_plenty: "ON TRACK",
+    status_plan: "PLAN NOW",
+    status_ext: "3-YEAR MARK PASSED",
+    status_ended: "PERIOD ENDED",
+    status_sub_plenty: "You still have plenty of time. Bookmark this page and check again 6 months before your end date.",
+    status_sub_plan: "Time to plan. Ask your employer about 재고용 (re-employment) and check your 만료일 on your ARC.",
+    status_sub_ext: "Your 3-year date has passed. You are legal only if your employer got 재고용 (re-employment) approval — call 1345 if you are not sure.",
+    status_sub_ended: "Both your 3-year and 4-year 10-month dates are in the past. If you are still in Korea, call 1345 today.",
+    meta_line: "Entry {entry} → 3-year end {base} · 4y 10m max {ext}",
+
+    s1_title: "Your entry date",
+    s1_kr: "입국일 · 체류기간 시작일",
+    s1_hint: "Check the 입국일 on your ARC (Alien Registration Card) or the entry stamp in your passport. You can also use the start date of your stay period on the ARC (체류기간 시작일).",
+    s1_label: "Entry date",
+    s1_exit_label: "Exit date (optional)",
+    s1_exit_hint: "Already left, or have a ticket? Pick the date for a more exact re-entry date. If empty, we use the end of your 4-year 10-month period.",
+    s1_private: "Your date stays on your phone. Nothing is sent anywhere.",
+
+    s2_title: "Your stay at a glance",
+    s2_kr: "3년 기본 · +1년 10개월 연장",
+    s2_t1: "3-year stay ends",
+    s2_t2: "3y + 1y 10m — the maximum",
+    s2_note: "Your last legal day is the day before the same date 3 years after entry (enter 2024-01-01 → your 3-year stay ends 2026-12-31). Your ARC shows your exact 만료일 — always trust the ARC.",
+    s2_extnote: "<strong>The extra 1 year 10 months is not automatic.</strong> Your employer must apply for 재고용 (re-employment) at the job centre (고용센터) — from 1 month before, and no later than 7 days before, your 3-year end date. Then you apply for a stay extension at the immigration office (HiKorea) before your expiry date.",
+    tile_left: "{n} days left · D-{n}",
+    tile_left1: "1 day left · D-1",
+    tile_today: "D-DAY — today",
+    tile_past: "passed {n} days ago",
+
+    s3_title: "Your timeline",
+    s3_kr: "만료 · 재입국 일정",
+    s3_hint: "Calculated from your entry date. The next date is highlighted.",
+    s3_next: "NEXT UP",
+    tl_empty: "Enter your entry date to build your timeline.",
+    tl_in: "in {n} days",
+    tl_in1: "in 1 day",
+    tl_today: "today",
+    tl_ago: "{n} days ago",
+    tl_ago1: "1 day ago",
+
+    tl_entry_t: "Entry day",
+    tl_entry_n: "Your 3-year E-9 stay starts here.",
+    tl_arc_t: "ARC registration deadline",
+    tl_arc_n: "Register for your Alien Registration Card within 90 days of arrival.",
+    tl_extopen_t: "Stay-extension window opens",
+    tl_extopen_n: "From 4 months before expiry you can apply at the immigration office or on HiKorea.",
+    tl_reempopen_t: "Re-employment (재고용) window opens",
+    tl_reempopen_n: "Ask your employer early: the job centre accepts 재고용 from 1 month before your 3-year end date.",
+    tl_reempdl_t: "Employer’s 재고용 deadline",
+    tl_reempdl_n: "Last day your employer can file: 7 days before your 3-year end date. Your contract must have 1 month or more left.",
+    tl_base_t: "3-year stay ends",
+    tl_base_n: "If you are not re-employed, you must leave by this date. One day late = illegal stay.",
+    tl_reentryopen_t: "Re-entry approval window opens",
+    tl_reentryopen_n: "For the special re-entry (성실근로자), your employer files 재입국 고용허가 from 90 days before your 4-year 10-month end date.",
+    tl_reentrydl_t: "Employer’s re-entry deadline",
+    tl_reentrydl_n: "Last day your employer can file — before you leave Korea.",
+    tl_ext_t: "4y 10m maximum stay ends",
+    tl_ext_n: "Your last legal day. Fly out by this date.",
+    tl_reentry1_t: "Earliest re-entry — special rule",
+    tl_reentry1_n: "1 month after your exit day. Same workplace, no workplace change, a 1-year+ contract, and your employer applied before you left. One time only.",
+    tl_reentry6_t: "Re-entry without the special rule",
+    tl_reentry6_n: "6 months after your exit day.",
+
+    s4_title: "3 months before you leave — checklist",
+    s4_kr: "출국 3개월 전 체크리스트",
+    s4_hint: "Tap to tick. Nothing is saved or sent.",
+    ck1_t: "Check your 만료일 on your ARC today",
+    ck1_s: "Set 3 phone alarms: 6 months, 3 months and 1 month before your end date.",
+    ck2_t: "Ask your employer 3 months before: 재고용 or re-entry?",
+    ck2_s: "Only your employer can file. Miss the 7-day deadline and it cannot be fixed.",
+    ck3_t: "No workplace change + 1-year contract → ask about the special re-entry",
+    ck3_s: "성실근로자 특례: re-enter 1 month after exit instead of 6 months. Allowed only once.",
+    ck4_t: "Confirm your date and documents with 1345 or HiKorea",
+    ck4_s: "1345 Immigration Contact Center, 20 languages, weekdays. Local immigration office or HiKorea for stay extension.",
+    ck5_t: "Keep your passport valid for 6+ months",
+    ck5_s: "Keep copies of your passport, ARC and work contract.",
+    ck6_t: "Leaving for good? Check your exit money first",
+    ck6_s: "Severance pay and 출국만기보험 (exit insurance) are paid when your job ends.",
+    ck6_link: "Open the Paycheck & Exit Money Calculator →",
+
+    share_head2: "Share your result",
+    share_btn: "Copy result text to share with friends",
+    share_copied: "Copied ✓",
+    share_ph: "Your share text will appear here — no personal data included.",
+    toast_copied: "Copied! Paste it into your story or chat.",
+    toast_fail: "Could not copy automatically — tap the grey box below the button to copy it.",
+    disclaimer: "Independent educational estimator — confirm with 1345 / HiKorea.",
+    checked_line: "Rules checked Dec 31, 2026 · Foreigner Employment Act (외국인고용법) Art. 18, 18-2, 18-4 (in force Dec 10, 2026) · Ministry of Employment and Labor re-entry guidance · Easy Law (updated Dec 15, 2026). Rules can change — confirm with 1345.",
+    m1_sum: "The rules in plain words: 3 years, 재고용 and re-entry",
+    m1_body: "<ul class=\"plain-list\"><li><strong>3 years (Act Art. 18):</strong> from the day you enter Korea, an E-9 worker can work for 3 years.</li><li><strong>Re-employment — 재고용 (Art. 18-2):</strong> your employer can extend you once, by up to 1 year 10 months (under 2 years). They file at the job centre (고용센터) from 1 month before to 7 days before your 3-year end date, and your remaining contract must be 1 month or more. Then you apply for the stay extension at immigration.</li><li><strong>Special re-entry — 성실근로자 재입국 (Art. 18-4):</strong> after 4 years 10 months, if you kept the same workplace (or changed only for an allowed reason), work in an allowed industry and sign a 1-year+ contract, your employer can file 재입국 고용허가 before you leave (guidance: 90 days to 7 days before the end date). You can then re-enter 1 month after your exit day. This is allowed only once. After you re-enter, the 3-year + 1-year 10-month cycle starts again (maximum 9 years 8 months in total).</li><li><strong>Normal re-entry (Art. 18-3):</strong> without the special rule, you cannot work in Korea again for 6 months after your exit day.</li><li><strong>Another way to stay:</strong> changing to E-7-4 skilled worker status — check your points with the free E-7-4 Score Calculator.</li></ul>",
+    m2_sum: "Sources & what this tool does not do",
+    m2_body: "<p>This is an independent educational calculator by Korea Signal (@korea__signal). It is not official Ministry of Justice or Ministry of Employment and Labor advice, and it does not check your personal record (workplace changes, fines, contract).</p><p>It does not decide whether you qualify for 재고용 or the special re-entry. Only your employer’s application and the job centre decide that. Always confirm your own 만료일 on your ARC and with 1345.</p><p>Sources: <a href=\"https://www.law.go.kr\" target=\"_blank\" rel=\"noopener\">law.go.kr</a> (Foreigner Employment Act Art. 18, 18-2, 18-3, 18-4, in force Dec 10, 2026) · <a href=\"https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=2042&itrfldNo=3&itritmNo=2&itrrlNo=3\" target=\"_blank\" rel=\"noopener\">Easy Law — employment of foreign workers</a> (Dec 15, 2026) · <a href=\"https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=234\" target=\"_blank\" rel=\"noopener\">Ministry of Employment and Labor — re-entry special exception</a> · <a href=\"https://www.hikorea.go.kr\" target=\"_blank\" rel=\"noopener\">HiKorea</a> · <a href=\"https://www.eps.go.kr\" target=\"_blank\" rel=\"noopener\">EPS</a> · Call <strong>1345</strong>.</p>",
+
+    next_title: "Next Steps",
+    next_sub: "Free tools and guides from Korea Signal to help you settle in, protect your pay and stay legal",
+    hub_title: "All free Korea Signal tools",
+    hub_desc: "E-7-4 score · 2027 paycheck & exit money · E-9 D-Day",
+    p1_title: "First 30 Days Free Checklist",
+    p1_desc: "4-page survival checklist for E-9 workers",
+    p2_title: "2027 Paycheck & Exit Money Guide",
+    p2_desc: "Paystubs, overtime, severance and exit money — know what you are owed in 2027",
+    p3_title: "Korea Survival Kit — 91 EPS-TOPIK Quizzes",
+    p3_desc: "55-page PDF: visa, pay, scam alerts and 91 EPS-TOPIK quizzes",
+
+    f_sources: "Sources (checked Dec 31, 2026): Foreigner Employment Act (외국인근로자의 고용 등에 관한 법률) Art. 18, 18-2, 18-3, 18-4 [in force Dec 10, 2026] · Ministry of Employment and Labor — re-entry special exception guidance · Easy Law — employment of foreign workers (updated Dec 15, 2026) · HiKorea · EPS (eps.go.kr).",
+    f_disc: "Independent educational estimator — confirm with 1345 / HiKorea.",
+
+    share_head: "🇰🇷 E-9 Stay D-Day — Korea Signal",
+    share_entry: "Entry date: {d}",
+    share_base: "3-year stay ends: {d}",
+    share_ext: "3y + 1y 10m max: {d}",
+    share_dday: "{d} · checked {today}",
+    share_foot: "Free calculator · Korea Signal (@korea__signal)"
+  },
+
+  id: {
+    page_title: "Kalkulator Hari Terakhir & Masuk Kembali E-9 · Korea Signal",
+    checked: "Aturan dicek 31 Des 2026",
+    h1: "Kalkulator Hari Terakhir & Masuk Kembali E-9",
+    sub: "Kapan masa tinggal E-9 Anda berakhir? Tanggal 3 tahun, batas 4 tahun 10 bulan, dan jadwal masuk kembali — dalam 30 detik.",
+
+    st_wait_label: "Masukkan tanggal masuk",
+    st_wait_sub: "Lihat tanggal 입국일 di ARC atau paspor Anda, lalu pilih tanggal di bawah.",
+    st_base_label: "hari sampai masa tinggal 3 tahun berakhir",
+    st_ext_label: "hari sampai batas 4 tahun 10 bulan berakhir",
+    st_over_label: "hari lewat dari batas 4 tahun 10 bulan",
+    st_dday: "Hari terakhir yang legal adalah hari ini",
+    status_wait: "MULAI",
+    status_plenty: "AMAN",
+    status_plan: "RENCANAKAN",
+    status_ext: "LEWAT 3 TAHUN",
+    status_ended: "MASA BERAKHIR",
+    status_sub_plenty: "Masih banyak waktu. Simpan halaman ini dan cek lagi 6 bulan sebelum tanggal berakhir.",
+    status_sub_plan: "Saatnya merencanakan. Tanya pemberi kerja soal 재고용 (perpanjangan kerja) dan cek tanggal 만료일 di ARC.",
+    status_sub_ext: "Tanggal 3 tahun sudah lewat. Anda legal hanya jika pemberi kerja mendapat persetujuan 재고용 — hubungi 1345 jika tidak yakin.",
+    status_sub_ended: "Tanggal 3 tahun dan 4 tahun 10 bulan sudah lewat. Jika masih di Korea, telepon 1345 hari ini.",
+    meta_line: "Masuk {entry} → akhir 3 tahun {base} · maks 4 thn 10 bln {ext}",
+
+    s1_title: "Tanggal masuk Anda",
+    s1_kr: "입국일 · tanggal mulai masa tinggal",
+    s1_hint: "Lihat 입국일 di ARC (Kartu Izin Tinggal) atau cap masuk di paspor. Anda juga bisa memakai tanggal mulai masa tinggal di belakang ARC (체류기간 시작일).",
+    s1_label: "Tanggal masuk",
+    s1_exit_label: "Tanggal keluar (opsional)",
+    s1_exit_hint: "Sudah keluar, atau punya tiket? Pilih tanggalnya supaya tanggal masuk kembali lebih tepat. Jika kosong, kami pakai akhir masa 4 tahun 10 bulan.",
+    s1_private: "Tanggal Anda tetap di ponsel. Tidak ada data yang dikirim.",
+
+    s2_title: "Masa tinggal sekilas",
+    s2_kr: "3 tahun dasar · +1 tahun 10 bulan",
+    s2_t1: "Masa tinggal 3 tahun berakhir",
+    s2_t2: "3 thn + 1 thn 10 bln — maksimal",
+    s2_note: "Hari terakhir yang legal adalah sehari sebelum tanggal yang sama 3 tahun setelah masuk (masuk 2024-01-01 → masa 3 tahun berakhir 2026-12-31). ARC Anda mencantumkan 만료일 yang tepat — selalu percaya ARC.",
+    s2_extnote: "<strong>Tambahan 1 tahun 10 bulan tidak otomatis.</strong> Pemberi kerja harus mengajukan 재고용 (perpanjangan kerja) di pusat kerja (고용센터) — mulai 1 bulan sebelum, paling lambat 7 hari sebelum tanggal 3 tahun berakhir. Lalu Anda mengajukan perpanjangan izin tinggal di kantor imigrasi (HiKorea) sebelum tanggal berakhir.",
+    tile_left: "sisa {n} hari · D-{n}",
+    tile_left1: "sisa 1 hari · D-1",
+    tile_today: "D-DAY — hari ini",
+    tile_past: "lewat {n} hari lalu",
+
+    s3_title: "Jadwal Anda",
+    s3_kr: "jadwal 만료 · masuk kembali",
+    s3_hint: "Dihitung dari tanggal masuk. Tanggal berikutnya ditandai.",
+    s3_next: "BERIKUTNYA",
+    tl_empty: "Masukkan tanggal masuk untuk membuat jadwal Anda.",
+    tl_in: "dalam {n} hari",
+    tl_in1: "dalam 1 hari",
+    tl_today: "hari ini",
+    tl_ago: "{n} hari lalu",
+    tl_ago1: "1 hari lalu",
+
+    tl_entry_t: "Hari masuk",
+    tl_entry_n: "Masa tinggal E-9 3 tahun Anda mulai di sini.",
+    tl_arc_t: "Batas daftar ARC",
+    tl_arc_n: "Daftar Kartu Izin Tinggal (ARC) dalam 90 hari setelah kedatangan.",
+    tl_extopen_t: "Perpanjangan izin tinggal bisa diajukan",
+    tl_extopen_n: "Mulai 4 bulan sebelum berakhir, Anda bisa mengajukan di kantor imigrasi atau HiKorea.",
+    tl_reempopen_t: "Jendela 재고용 (perpanjangan kerja) dibuka",
+    tl_reempopen_n: "Tanya pemberi kerja lebih awal: pusat kerja menerima 재고용 mulai 1 bulan sebelum tanggal 3 tahun berakhir.",
+    tl_reempdl_t: "Batas 재고용 dari pemberi kerja",
+    tl_reempdl_n: "Hari terakhir pemberi kerja bisa mengajukan: 7 hari sebelum tanggal 3 tahun berakhir. Kontrak harus masih 1 bulan atau lebih.",
+    tl_base_t: "Masa tinggal 3 tahun berakhir",
+    tl_base_n: "Jika tidak diperpanjang (재고용), Anda harus keluar sebelum tanggal ini. Telat 1 hari = tinggal ilegal.",
+    tl_reentryopen_t: "Pengajuan izin masuk kembali dibuka",
+    tl_reentryopen_n: "Untuk masuk kembali khusus (성실근로자), pemberi kerja mengajukan 재입국 고용허가 mulai 90 hari sebelum akhir masa 4 tahun 10 bulan.",
+    tl_reentrydl_t: "Batas pengajuan masuk kembali",
+    tl_reentrydl_n: "Hari terakhir pemberi kerja bisa mengajukan — sebelum Anda meninggalkan Korea.",
+    tl_ext_t: "Batas 4 tahun 10 bulan berakhir",
+    tl_ext_n: "Hari terakhir yang legal. Terbang keluar sebelum tanggal ini.",
+    tl_reentry1_t: "Masuk kembali paling cepat — aturan khusus",
+    tl_reentry1_n: "1 bulan setelah tanggal keluar. Tempat kerja sama, tidak pindah tempat kerja, kontrak 1 tahun atau lebih, dan pemberi kerja mengajukan sebelum Anda keluar. Hanya sekali.",
+    tl_reentry6_t: "Masuk kembali tanpa aturan khusus",
+    tl_reentry6_n: "6 bulan setelah tanggal keluar.",
+
+    s4_title: "3 bulan sebelum keluar — daftar periksa",
+    s4_kr: "daftar periksa 3 bulan sebelum keluar",
+    s4_hint: "Ketuk untuk menandai. Tidak ada yang disimpan atau dikirim.",
+    ck1_t: "Cek 만료일 di ARC Anda hari ini",
+    ck1_s: "Pasang 3 alarm di ponsel: 6 bulan, 3 bulan, dan 1 bulan sebelum tanggal berakhir.",
+    ck2_t: "Tanya pemberi kerja 3 bulan sebelum: 재고용 atau masuk kembali?",
+    ck2_s: "Hanya pemberi kerja yang bisa mengajukan. Jika lewat batas 7 hari, tidak bisa diperbaiki.",
+    ck3_t: "Tidak pindah tempat kerja + kontrak 1 tahun → tanya masuk kembali khusus",
+    ck3_s: "특례 성실근로자: masuk kembali 1 bulan setelah keluar, bukan 6 bulan. Hanya boleh sekali.",
+    ck4_t: "Pastikan tanggal dan dokumen dengan 1345 atau HiKorea",
+    ck4_s: "1345 Pusat Kontak Imigrasi, 20 bahasa, hari kerja. Kantor imigrasi setempat atau HiKorea untuk perpanjangan.",
+    ck5_t: "Paspor masih berlaku 6 bulan atau lebih",
+    ck5_s: "Simpan salinan paspor, ARC, dan kontrak kerja.",
+    ck6_t: "Pulang selamanya? Cek uang keluar dulu",
+    ck6_s: "Pesangon dan 출국만기보험 (asuransi keluar) dibayar saat pekerjaan Anda berakhir.",
+    ck6_link: "Buka Kalkulator Gaji & Uang Keluar →",
+
+    share_head2: "Bagikan hasil Anda",
+    share_btn: "Salin teks hasil untuk dibagikan ke teman",
+    share_copied: "Tersalin ✓",
+    share_ph: "Teks bagikan Anda akan muncul di sini — tanpa data pribadi.",
+    toast_copied: "Tersalin! Tempel di status atau chat Anda.",
+    toast_fail: "Tidak bisa menyalin otomatis — ketuk kotak abu-abu di bawah tombol untuk menyalin.",
+    disclaimer: "Estimator edukasi independen — konfirmasi dengan 1345 / HiKorea.",
+    checked_line: "Aturan dicek 31 Des 2026 · UU Ketenagakerjaan Asing (외국인고용법) Pasal 18, 18-2, 18-4 (berlaku 10 Des 2026) · Panduan masuk kembali Kementerian Ketenagakerjaan · Easy Law (diperbarui 15 Des 2026). Aturan bisa berubah — konfirmasi dengan 1345.",
+    m1_sum: "Aturan dengan kata sederhana: 3 tahun, 재고용, dan masuk kembali",
+    m1_body: "<ul class=\"plain-list\"><li><strong>3 tahun (Pasal 18):</strong> sejak hari Anda masuk Korea, pekerja E-9 bisa bekerja selama 3 tahun.</li><li><strong>Perpanjangan kerja — 재고용 (Pasal 18-2):</strong> pemberi kerja bisa memperpanjang sekali, maksimal 1 tahun 10 bulan (kurang dari 2 tahun). Mereka mengajukan di pusat kerja (고용센터) dari 1 bulan sebelum sampai 7 hari sebelum tanggal 3 tahun berakhir; sisa kontrak harus 1 bulan atau lebih. Lalu Anda mengajukan perpanjangan izin tinggal di imigrasi.</li><li><strong>Masuk kembali khusus — 성실근로자 재입국 (Pasal 18-4):</strong> setelah 4 tahun 10 bulan, jika Anda tetap di tempat kerja yang sama (atau pindah hanya karena alasan yang diizinkan), bekerja di industri yang diizinkan, dan punya kontrak 1 tahun atau lebih, pemberi kerja bisa mengajukan 재입국 고용허가 sebelum Anda keluar (panduan: mulai 90 hari sampai 7 hari sebelum tanggal berakhir). Setelah itu Anda bisa masuk kembali 1 bulan setelah tanggal keluar. Ini hanya boleh sekali. Setelah masuk kembali, siklus 3 tahun + 1 tahun 10 bulan mulai lagi (total maksimal 9 tahun 8 bulan).</li><li><strong>Masuk kembali biasa (Pasal 18-3):</strong> tanpa aturan khusus, Anda tidak bisa bekerja lagi di Korea selama 6 bulan setelah tanggal keluar.</li><li><strong>Cara lain untuk tinggal:</strong> ganti status ke pekerja terampil E-7-4 — cek poin Anda dengan kalkulator E-7-4 gratis.</li></ul>",
+    m2_sum: "Sumber & apa yang tidak dilakukan alat ini",
+    m2_body: "<p>Ini kalkulator edukasi independen dari Korea Signal (@korea__signal). Bukan saran resmi Kementerian Hukum atau Kementerian Ketenagakerjaan, dan tidak mengecek catatan pribadi Anda (pindah tempat kerja, denda, kontrak).</p><p>Alat ini tidak menentukan apakah Anda memenuhi syarat 재고용 atau masuk kembali khusus. Hanya pengajuan pemberi kerja dan pusat kerja yang memutuskan. Selalu pastikan 만료일 Anda sendiri di ARC dan dengan 1345.</p><p>Sumber: <a href=\"https://www.law.go.kr\" target=\"_blank\" rel=\"noopener\">law.go.kr</a> · <a href=\"https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=2042&itrfldNo=3&itritmNo=2&itrrlNo=3\" target=\"_blank\" rel=\"noopener\">Easy Law</a> · <a href=\"https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=234\" target=\"_blank\" rel=\"noopener\">Kementerian Ketenagakerjaan</a> · <a href=\"https://www.hikorea.go.kr\" target=\"_blank\" rel=\"noopener\">HiKorea</a> · <a href=\"https://www.eps.go.kr\" target=\"_blank\" rel=\"noopener\">EPS</a> · Telepon <strong>1345</strong>.</p>",
+
+    next_title: "Langkah Berikutnya",
+    next_sub: "Alat gratis dan panduan Korea Signal untuk membantu Anda menetap, melindungi gaji, dan tetap legal",
+    hub_title: "Semua alat gratis Korea Signal",
+    hub_desc: "Skor E-7-4 · Gaji & uang keluar 2027 · D-Day E-9",
+    p1_title: "Checklist Gratis 30 Hari Pertama",
+    p1_desc: "Checklist 4 halaman untuk pekerja E-9",
+    p2_title: "Panduan Gaji & Uang Keluar 2027",
+    p2_desc: "Slip gaji, lembur, pesangon dan uang keluar — tahu hak Anda di 2027",
+    p3_title: "Korea Survival Kit — 91 Kuis EPS-TOPIK",
+    p3_desc: "PDF 55 halaman: visa, gaji, peringatan penipuan dan 91 kuis EPS-TOPIK",
+
+    f_sources: "Sumber (dicek 31 Des 2026): UU Ketenagakerjaan Asing (외국인근로자의 고용 등에 관한 법률) Pasal 18, 18-2, 18-3, 18-4 [berlaku 10 Des 2026] · Kementerian Ketenagakerjaan — panduan masuk kembali khusus · Easy Law (diperbarui 15 Des 2026) · HiKorea · EPS (eps.go.kr).",
+    f_disc: "Estimator edukasi independen — konfirmasi dengan 1345 / HiKorea.",
+
+    share_head: "🇰🇷 Hari Terakhir E-9 — Korea Signal",
+    share_entry: "Tanggal masuk: {d}",
+    share_base: "Masa tinggal 3 tahun berakhir: {d}",
+    share_ext: "Maks 3 thn + 1 thn 10 bln: {d}",
+    share_dday: "{d} · dicek {today}",
+    share_foot: "Kalkulator gratis · Korea Signal (@korea__signal)"
+  },
+
+  vi: {
+    page_title: "Máy tính Ngày Hết Hạn & Nhập Cảnh Lại E-9 · Korea Signal",
+    checked: "Quy định kiểm tra ngày 31/12/2026",
+    h1: "Máy tính Ngày Hết Hạn & Nhập Cảnh Lại E-9",
+    sub: "Khi nào thời gian lưu trú E-9 của bạn kết thúc? Ngày 3 năm, mức tối đa 4 năm 10 tháng và lịch nhập cảnh lại — trong 30 giây.",
+
+    st_wait_label: "Nhập ngày nhập cảnh",
+    st_wait_sub: "Xem ngày 입국일 trên ARC hoặc hộ chiếu, rồi chọn ngày bên dưới.",
+    st_base_label: "ngày cho đến khi hết thời hạn 3 năm",
+    st_ext_label: "ngày cho đến khi hết mức tối đa 4 năm 10 tháng",
+    st_over_label: "ngày đã quá hạn 4 năm 10 tháng",
+    st_dday: "Hôm nay là ngày hợp pháp cuối cùng",
+    status_wait: "BẮT ĐẦU",
+    status_plenty: "AN TOÀN",
+    status_plan: "LÊN KẾ HOẠCH",
+    status_ext: "ĐÃ QUA MỐC 3 NĂM",
+    status_ended: "HẾT THỜI HẠN",
+    status_sub_plenty: "Bạn còn nhiều thời gian. Lưu trang này và kiểm tra lại 6 tháng trước ngày hết hạn.",
+    status_sub_plan: "Đã đến lúc lên kế hoạch. Hỏi chủ lao động về 재고용 (tái tuyển dụng) và kiểm tra ngày 만료일 trên ARC.",
+    status_sub_ext: "Mốc 3 năm đã qua. Bạn chỉ hợp pháp nếu chủ lao động đã được duyệt 재고용 — gọi 1345 nếu không chắc.",
+    status_sub_ended: "Cả mốc 3 năm và 4 năm 10 tháng đều đã qua. Nếu bạn vẫn ở Hàn Quốc, hãy gọi 1345 ngay hôm nay.",
+    meta_line: "Nhập {entry} → hết 3 năm {base} · tối đa 4 năm 10 tháng {ext}",
+
+    s1_title: "Ngày nhập cảnh của bạn",
+    s1_kr: "입국일 · ngày bắt đầu thời gian lưu trú",
+    s1_hint: "Xem ngày 입국일 trên ARC (Thẻ cư trú người nước ngoài) hoặc dấu nhập cảnh trong hộ chiếu. Bạn cũng có thể dùng ngày bắt đầu thời gian lưu trú mặt sau ARC (체류기간 시작일).",
+    s1_label: "Ngày nhập cảnh",
+    s1_exit_label: "Ngày xuất cảnh (không bắt buộc)",
+    s1_exit_hint: "Đã về nước hoặc đã có vé? Chọn ngày để tính ngày nhập cảnh lại chính xác hơn. Nếu để trống, chúng tôi dùng ngày cuối kỳ 4 năm 10 tháng.",
+    s1_private: "Ngày của bạn chỉ nằm trên điện thoại. Không dữ liệu nào được gửi đi.",
+
+    s2_title: "Thời gian lưu trú của bạn",
+    s2_kr: "3 năm cơ bản · +1 năm 10 tháng",
+    s2_t1: "Hết thời hạn 3 năm",
+    s2_t2: "3 năm + 1 năm 10 tháng — tối đa",
+    s2_note: "Ngày hợp pháp cuối cùng là ngày trước cùng ngày sau 3 năm kể từ ngày nhập cảnh (nhập 2024-01-01 → hết hạn 3 năm 2026-12-31). ARC ghi rõ 만료일 — luôn tin theo ARC.",
+    s2_extnote: "<strong>1 năm 10 tháng thêm không tự động.</strong> Chủ lao động phải nộp 재고용 (tái tuyển dụng) tại trung tâm việc làm (고용센터) — sớm nhất 1 tháng trước và muộn nhất 7 ngày trước ngày hết 3 năm. Sau đó bạn xin gia hạn lưu trú tại văn phòng xuất nhập cảnh (HiKorea) trước ngày hết hạn.",
+    tile_left: "còn {n} ngày · D-{n}",
+    tile_left1: "còn 1 ngày · D-1",
+    tile_today: "D-DAY — hôm nay",
+    tile_past: "đã quá {n} ngày",
+
+    s3_title: "Lịch trình của bạn",
+    s3_kr: "lịch 만료 · nhập cảnh lại",
+    s3_hint: "Tính từ ngày nhập cảnh. Mốc tiếp theo được đánh dấu.",
+    s3_next: "SẮP TỚI",
+    tl_empty: "Nhập ngày nhập cảnh để tạo lịch trình của bạn.",
+    tl_in: "còn {n} ngày",
+    tl_in1: "còn 1 ngày",
+    tl_today: "hôm nay",
+    tl_ago: "{n} ngày trước",
+    tl_ago1: "1 ngày trước",
+
+    tl_entry_t: "Ngày nhập cảnh",
+    tl_entry_n: "Thời gian lưu trú E-9 3 năm của bạn bắt đầu từ đây.",
+    tl_arc_t: "Hạn đăng ký ARC",
+    tl_arc_n: "Đăng ký Thẻ cư trú người nước ngoài (ARC) trong 90 ngày kể từ ngày đến.",
+    tl_extopen_t: "Bắt đầu nộp gia hạn lưu trú",
+    tl_extopen_n: "Từ 4 tháng trước ngày hết hạn, bạn có thể nộp tại văn phòng xuất nhập cảnh hoặc HiKorea.",
+    tl_reempopen_t: "Mở cửa nộp 재고용 (tái tuyển dụng)",
+    tl_reempopen_n: "Hỏi chủ lao động sớm: trung tâm việc làm nhận 재고용 từ 1 tháng trước ngày hết 3 năm.",
+    tl_reempdl_t: "Hạn chót 재고용 của chủ lao động",
+    tl_reempdl_n: "Ngày cuối chủ lao động có thể nộp: 7 ngày trước ngày hết 3 năm. Hợp đồng phải còn 1 tháng trở lên.",
+    tl_base_t: "Hết thời hạn 3 năm",
+    tl_base_n: "Nếu không được 재고용, bạn phải rời đi trước ngày này. Muộn 1 ngày = cư trú bất hợp pháp.",
+    tl_reentryopen_t: "Bắt đầu nộp hồ sơ nhập cảnh lại",
+    tl_reentryopen_n: "Với nhập cảnh lại đặc cách (성실근로자), chủ lao động nộp 재입국 고용허가 từ 90 ngày trước ngày hết 4 năm 10 tháng.",
+    tl_reentrydl_t: "Hạn chót nộp nhập cảnh lại",
+    tl_reentrydl_n: "Ngày cuối chủ lao động có thể nộp — trước khi bạn rời Hàn Quốc.",
+    tl_ext_t: "Hết mức tối đa 4 năm 10 tháng",
+    tl_ext_n: "Ngày hợp pháp cuối cùng. Bay ra trước ngày này.",
+    tl_reentry1_t: "Nhập cảnh lại sớm nhất — quy định đặc cách",
+    tl_reentry1_n: "1 tháng sau ngày xuất cảnh. Cùng nơi làm việc, không đổi nơi làm việc, hợp đồng từ 1 năm trở lên, và chủ lao động nộp trước khi bạn đi. Chỉ một lần.",
+    tl_reentry6_t: "Nhập cảnh lại không đặc cách",
+    tl_reentry6_n: "6 tháng sau ngày xuất cảnh.",
+
+    s4_title: "3 tháng trước khi rời đi — danh sách kiểm tra",
+    s4_kr: "danh sách kiểm tra 3 tháng trước xuất cảnh",
+    s4_hint: "Chạm để đánh dấu. Không lưu hoặc gửi đi đâu.",
+    ck1_t: "Kiểm tra 만료일 trên ARC hôm nay",
+    ck1_s: "Đặt 3 báo thức: 6 tháng, 3 tháng và 1 tháng trước ngày hết hạn.",
+    ck2_t: "Hỏi chủ lao động 3 tháng trước: 재고용 hay nhập cảnh lại?",
+    ck2_s: "Chỉ chủ lao động mới được nộp. Quá hạn 7 ngày là không sửa được.",
+    ck3_t: "Không đổi nơi làm + hợp đồng 1 năm → hỏi nhập cảnh lại đặc cách",
+    ck3_s: "특례 성실근로자: nhập cảnh lại 1 tháng sau xuất cảnh, không phải 6 tháng. Chỉ được một lần.",
+    ck4_t: "Xác nhận ngày và giấy tờ với 1345 hoặc HiKorea",
+    ck4_s: "1345 Tổng đài xuất nhập cảnh, 20 ngôn ngữ, ngày làm việc. Văn phòng xuất nhập cảnh địa phương hoặc HiKorea để gia hạn.",
+    ck5_t: "Hộ chiếu còn hạn 6 tháng trở lên",
+    ck5_s: "Giữ bản sao hộ chiếu, ARC và hợp đồng lao động.",
+    ck6_t: "Về hẳn? Kiểm tra tiền xuất cảnh trước",
+    ck6_s: "Trợ cấp thôi việc và 출국만기보험 (bảo hiểm xuất cảnh) được trả khi kết thúc công việc.",
+    ck6_link: "Mở Máy tính Lương & Tiền Xuất Cảnh →",
+
+    share_head2: "Chia sẻ kết quả của bạn",
+    share_btn: "Sao chép kết quả để chia sẻ với bạn bè",
+    share_copied: "Đã chép ✓",
+    share_ph: "Văn bản chia sẻ sẽ hiện ở đây — không có dữ liệu cá nhân.",
+    toast_copied: "Đã chép! Dán vào tin nhắn hoặc story của bạn.",
+    toast_fail: "Không thể tự động chép — chạm vào khung xám dưới nút để chép.",
+    disclaimer: "Công cụ tính mang tính giáo dục độc lập — xác nhận với 1345 / HiKorea.",
+    checked_line: "Quy định kiểm tra ngày 31/12/2026 · Luật Việc làm cho Người nước ngoài (외국인고용법) Điều 18, 18-2, 18-4 (hiệu lực 10/12/2026) · Hướng dẫn nhập cảnh lại của Bộ Việc làm · Easy Law (cập nhật 15/12/2026). Quy định có thể thay đổi — xác nhận với 1345.",
+    m1_sum: "Quy định dễ hiểu: 3 năm, 재고용 và nhập cảnh lại",
+    m1_body: "<ul class=\"plain-list\"><li><strong>3 năm (Điều 18):</strong> kể từ ngày nhập cảnh Hàn Quốc, lao động E-9 có thể làm việc 3 năm.</li><li><strong>Tái tuyển dụng — 재고용 (Điều 18-2):</strong> chủ lao động có thể gia hạn một lần, tối đa 1 năm 10 tháng (dưới 2 năm). Họ nộp tại trung tâm việc làm (고용센터) từ 1 tháng trước đến 7 ngày trước ngày hết 3 năm; hợp đồng còn lại phải từ 1 tháng trở lên. Sau đó bạn xin gia hạn lưu trú tại xuất nhập cảnh.</li><li><strong>Nhập cảnh lại đặc cách — 성실근로자 재입국 (Điều 18-4):</strong> sau 4 năm 10 tháng, nếu bạn ở cùng nơi làm việc (hoặc chỉ đổi vì lý do được phép), làm trong ngành được phép và có hợp đồng từ 1 năm trở lên, chủ lao động có thể nộp 재입국 고용허가 trước khi bạn rời đi (hướng dẫn: từ 90 ngày đến 7 ngày trước ngày hết hạn). Sau đó bạn có thể nhập cảnh lại 1 tháng sau ngày xuất cảnh. Chỉ được một lần. Sau khi nhập cảnh lại, chu kỳ 3 năm + 1 năm 10 tháng bắt đầu lại (tổng tối đa 9 năm 8 tháng).</li><li><strong>Nhập cảnh lại thường (Điều 18-3):</strong> nếu không có đặc cách, bạn không thể làm việc lại ở Hàn Quốc trong 6 tháng sau ngày xuất cảnh.</li><li><strong>Cách khác để ở lại:</strong> chuyển sang diện lao động có tay nghề E-7-4 — kiểm tra điểm bằng máy tính E-7-4 miễn phí.</li></ul>",
+    m2_sum: "Nguồn & những gì công cụ này không làm",
+    m2_body: "<p>Đây là máy tính giáo dục độc lập của Korea Signal (@korea__signal). Không phải tư vấn chính thức của Bộ Tư pháp hoặc Bộ Việc làm, và không kiểm tra hồ sơ cá nhân của bạn (đổi nơi làm việc, tiền phạt, hợp đồng).</p><p>Công cụ không xác định bạn có đủ điều kiện 재고용 hay nhập cảnh lại đặc cách hay không. Chỉ hồ sơ của chủ lao động và trung tâm việc làm mới quyết định. Luôn xác nhận ngày 만료일 trên ARC của bạn và với 1345.</p><p>Nguồn: <a href=\"https://www.law.go.kr\" target=\"_blank\" rel=\"noopener\">law.go.kr</a> · <a href=\"https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=2042&itrfldNo=3&itritmNo=2&itrrlNo=3\" target=\"_blank\" rel=\"noopener\">Easy Law</a> · <a href=\"https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=234\" target=\"_blank\" rel=\"noopener\">Bộ Việc làm</a> · <a href=\"https://www.hikorea.go.kr\" target=\"_blank\" rel=\"noopener\">HiKorea</a> · <a href=\"https://www.eps.go.kr\" target=\"_blank\" rel=\"noopener\">EPS</a> · Gọi <strong>1345</strong>.</p>",
+
+    next_title: "Bước tiếp theo",
+    next_sub: "Công cụ và cẩm nang miễn phí của Korea Signal giúp bạn ổn định, bảo vệ tiền lương và đúng luật",
+    hub_title: "Tất cả công cụ miễn phí của Korea Signal",
+    hub_desc: "Điểm E-7-4 · Lương & tiền xuất cảnh 2027 · Đếm ngày E-9",
+    p1_title: "Danh sách kiểm tra 30 ngày đầu miễn phí",
+    p1_desc: "Danh sách 4 trang cho lao động E-9",
+    p2_title: "Cẩm nang Lương & Tiền xuất cảnh 2027",
+    p2_desc: "Phiếu lương, làm thêm, trợ cấp thôi việc và tiền xuất cảnh — biết quyền lợi của bạn năm 2027",
+    p3_title: "Korea Survival Kit — 91 câu quiz EPS-TOPIK",
+    p3_desc: "PDF 55 trang: visa, lương, cảnh báo lừa đảo và 91 câu quiz EPS-TOPIK",
+
+    f_sources: "Nguồn (kiểm tra 31/12/2026): Luật Việc làm cho Người nước ngoài (외국인근로자의 고용 등에 관한 법률) Điều 18, 18-2, 18-3, 18-4 [hiệu lực 10/12/2026] · Bộ Việc làm — hướng dẫn nhập cảnh lại đặc cách · Easy Law (cập nhật 15/12/2026) · HiKorea · EPS (eps.go.kr).",
+    f_disc: "Công cụ tính mang tính giáo dục độc lập — xác nhận với 1345 / HiKorea.",
+
+    share_head: "🇰🇷 Đếm ngày lưu trú E-9 — Korea Signal",
+    share_entry: "Ngày nhập cảnh: {d}",
+    share_base: "Hết hạn 3 năm: {d}",
+    share_ext: "Tối đa 3 năm + 1 năm 10 tháng: {d}",
+    share_dday: "{d} · kiểm tra {today}",
+    share_foot: "Máy tính miễn phí · Korea Signal (@korea__signal)"
+  }
+};
+globalThis.E9I18N = E9I18N;
+
+/* =========================================================================
+   Browser UI (skipped when run in a non-DOM test context)
+   ========================================================================= */
+if (typeof document !== 'undefined') {
+  (function () {
+    var WEEKDAYS = {
+      en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      id: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+      vi: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
+    };
+    var $ = function (id) { return document.getElementById(id); };
+    var lang = 'en';
+    var last = null;
+    var toastTimer = null;
+    var langBtns = { en: $('langEn'), id: $('langId'), vi: $('langVi') };
+
+    function t(key, vars) {
+      var L = E9I18N[lang] || E9I18N.en;
+      var s = L[key];
+      if (s === undefined) s = E9I18N.en[key];
+      if (s === undefined) return key;
+      if (vars) {
+        s = s.replace(/\{(\w+)\}/g, function (m, k) {
+          return vars[k] !== undefined ? String(vars[k]) : m;
+        });
+      }
+      return s;
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function weekdayOf(dateStr) {
+      var d = E9Core.parseDate(dateStr);
+      if (!d) return '';
+      return WEEKDAYS[lang || 'en'][d.getUTCDay()];
+    }
+
+    function fmtLong(dateStr) {
+      var w = weekdayOf(dateStr);
+      return w ? dateStr + ' (' + w + ')' : dateStr;
+    }
+
+    function tileDateHtml(dateStr) {
+      var w = weekdayOf(dateStr);
+      return dateStr + (w ? ' <small>(' + w + ')</small>' : '');
+    }
+
+    function daysChip(n) {
+      if (n > 1) return t('tile_left', { n: n });
+      if (n === 1) return t('tile_left1');
+      if (n === 0) return t('tile_today');
+      return t('tile_past', { n: -n });
+    }
+
+    function relText(n) {
+      if (n === 0) return t('tl_today');
+      if (n > 0) return n === 1 ? t('tl_in1') : t('tl_in', { n: n });
+      return n === -1 ? t('tl_ago1') : t('tl_ago', { n: -n });
+    }
+
+    function shareText(c, l) {
+      var L = E9I18N[l || lang] || E9I18N.en;
+      var dd = c.target === 'none'
+        ? 'D+' + c.dday
+        : (c.dday === 0 ? 'D-DAY' : 'D-' + c.dday);
+      return [
+        L.share_head,
+        L.share_entry.replace('{d}', c.entry),
+        L.share_base.replace('{d}', c.baseEnd),
+        L.share_ext.replace('{d}', c.extEnd),
+        L.share_dday.replace('{d}', dd).replace('{today}', c.today),
+        L.share_foot
+      ].join('\n');
+    }
+
+    function buildTimeline(c) {
+      var html = '';
+      for (var i = 0; i < c.milestones.length; i++) {
+        var m = c.milestones[i];
+        var isNext = m.key === c.nextKey;
+        var cls = 'tl-item' + (m.rel < 0 ? ' past' : '') + (isNext ? ' next' : '');
+        html += '<li class="' + cls + '">'
+          + '<span class="tl-dot" aria-hidden="true"></span>'
+          + '<div class="tl-body">'
+          + '<div class="tl-top">'
+          + '<span class="tl-date">' + esc(fmtLong(m.dateStr)) + '</span>'
+          + (isNext ? '<span class="tl-next-tag">' + esc(t('s3_next')) + '</span>' : '')
+          + '<span class="tl-rel">' + esc(relText(m.rel)) + '</span>'
+          + '</div>'
+          + '<div class="tl-title">' + esc(t('tl_' + m.key + '_t')) + '</div>'
+          + '<div class="tl-note">' + esc(t('tl_' + m.key + '_n')) + '</div>'
+          + '</div></li>';
+      }
+      return html;
+    }
+
+    function render() {
+      var entryVal = $('entryDate').value || '';
+      var exitVal = $('exitDate').value || '';
+      var c = E9Core.compute(entryVal, null, exitVal);
+      last = c;
+
+      var card = $('ddayCard');
+      var pill = $('statusPill');
+      var shareBtn = $('shareBtn');
+
+      if (!c.ready) {
+        card.className = 'dday-card tone-wait';
+        $('ddayNum').textContent = '—';
+        pill.textContent = t('status_wait');
+        pill.className = 'status-pill';
+        $('ddayLabel').textContent = t('st_wait_label');
+        $('ddaySub').textContent = t('st_wait_sub');
+        $('ddayMeta').textContent = '';
+        $('barFill').style.width = '0%';
+        $('barWrap').setAttribute('aria-valuenow', '0');
+        $('baseEndOut').textContent = '—';
+        $('extEndOut').textContent = '—';
+        $('baseDaysOut').textContent = '';
+        $('extDaysOut').textContent = '';
+        $('timeline').innerHTML = '<li class="tl-empty">' + esc(t('tl_empty')) + '</li>';
+        shareBtn.disabled = true;
+        $('sharePreview').textContent = t('share_ph');
+        return;
+      }
+
+      card.className = 'dday-card tone-' + c.status;
+      var numTxt, labelTxt;
+      if (c.status === 'ended') {
+        numTxt = 'D+' + c.dday;
+        labelTxt = t('st_over_label');
+      } else if (c.dday === 0) {
+        numTxt = 'D-DAY';
+        labelTxt = t('st_dday');
+      } else {
+        numTxt = 'D-' + c.dday;
+        labelTxt = c.target === 'base' ? t('st_base_label') : t('st_ext_label');
+      }
+      $('ddayNum').textContent = numTxt;
+      pill.textContent = t('status_' + c.status);
+      pill.className = 'status-pill ' + c.status;
+      $('ddayLabel').textContent = labelTxt;
+      $('ddaySub').textContent = t('status_sub_' + c.status);
+      $('ddayMeta').textContent = t('meta_line', { entry: c.entry, base: c.baseEnd, ext: c.extEnd });
+      $('barFill').style.width = c.percent + '%';
+      $('barWrap').setAttribute('aria-valuenow', String(Math.round(c.percent)));
+
+      $('baseEndOut').innerHTML = tileDateHtml(c.baseEnd);
+      $('extEndOut').innerHTML = tileDateHtml(c.extEnd);
+      $('baseDaysOut').textContent = daysChip(c.daysToBase);
+      $('extDaysOut').textContent = daysChip(c.daysToExt);
+
+      $('timeline').innerHTML = buildTimeline(c);
+
+      shareBtn.disabled = false;
+      $('sharePreview').textContent = shareText(c, lang);
+    }
+
+    function showToast(msg) {
+      var el = $('toast');
+      if (!el) return;
+      el.textContent = msg;
+      if (el.classList) el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { if (el.classList) el.classList.remove('show'); }, 2600);
+    }
+
+    function copyText(text) {
+      return new Promise(function (resolve) {
+        var done = false;
+        function finish(ok) { if (!done) { done = true; resolve(ok); } }
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { fallback(); });
+            return;
+          }
+        } catch (e) {}
+        fallback();
+        function fallback() {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-1000px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            finish(!!ok);
+          } catch (e) { finish(false); }
+        }
+      });
+    }
+
+    function applyLang(next) {
+      if (!E9I18N[next]) next = 'en';
+      lang = next;
+      var L = E9I18N[lang];
+      document.documentElement.lang = lang;
+      document.title = L.page_title;
+
+      var els = document.querySelectorAll('[data-i18n]');
+      for (var i = 0; i < els.length; i++) {
+        var k = els[i].getAttribute('data-i18n');
+        if (k && L[k] !== undefined) els[i].textContent = L[k];
+      }
+      var hels = document.querySelectorAll('[data-i18n-html]');
+      for (var j = 0; j < hels.length; j++) {
+        var hk = hels[j].getAttribute('data-i18n-html');
+        if (hk && L[hk] !== undefined) hels[j].innerHTML = L[hk];
+      }
+      for (var b in langBtns) {
+        if (!langBtns[b] || !langBtns[b].classList) continue;
+        var on = b === lang;
+        langBtns[b].classList.toggle('is-on', on);
+        langBtns[b].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      try { localStorage.setItem('ksLang', lang); } catch (e) {}
+      render();
+    }
+
+    /* Language buttons */
+    for (var code in langBtns) {
+      (function (c2) {
+        var btn = langBtns[c2];
+        if (btn && btn.addEventListener) {
+          btn.addEventListener('click', function () { applyLang(c2); });
+        }
+      })(code);
+    }
+
+    /* Form events */
+    var form = $('calcForm');
+    function onFormEvent(e) {
+      var tgt = e && e.target;
+      if (!tgt) return;
+      if (tgt.id && tgt.id.indexOf('ck') === 0) {
+        var row = $('row-' + tgt.id);
+        if (row && row.classList) row.classList.toggle('is-on', !!tgt.checked);
+        return;
+      }
+      render();
+    }
+    if (form && form.addEventListener) {
+      form.addEventListener('change', onFormEvent);
+      form.addEventListener('input', onFormEvent);
+    }
+
+    /* Share button */
+    var shareBtn = $('shareBtn');
+    if (shareBtn && shareBtn.addEventListener) {
+      shareBtn.addEventListener('click', function () {
+        if (!last || !last.ready) return;
+        copyText(shareText(last, lang)).then(function (ok) {
+          var lbl = $('shareBtnLabel');
+          if (ok) {
+            lbl.textContent = t('share_copied');
+            showToast(t('toast_copied'));
+            setTimeout(function () { lbl.textContent = t('share_btn'); }, 1900);
+          } else {
+            showToast(t('toast_fail'));
+          }
+        });
+      });
+    }
+
+    /* Init */
+    var saved = null;
+    try { saved = localStorage.getItem('ksLang'); } catch (e) {}
+    applyLang(E9I18N[saved] ? saved : 'en');
+  })();
+}
+</script>
+</body>
+</html>

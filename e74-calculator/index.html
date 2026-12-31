@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A55">
+<title>E-7-4 (K-Point E74) Score Calculator · Korea Signal</title>
+<meta name="description" content="Free 10-second E-7-4 (K-Point E74) skilled worker visa points estimator for Korea, by Korea Signal (@korea__signal). Not official legal advice — verify with 1345 or HiKorea.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B2A55'/%3E%3Ccircle cx='16' cy='20' r='5.5' fill='%23F5C518'/%3E%3Cpath d='M16 5v4.5M7.5 9.5l3 3M24.5 9.5l-3 3' stroke='%23F5C518' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#1B2A55;
+    --navy-2:#24386e;
+    --navy-soft:#f2f5ff;
+    --yellow:#F5C518;
+    --yellow-soft:#FFF3C2;
+    --white:#FFFFFF;
+    --bg:#eef1f8;
+    --ink:#172033;
+    --muted:#66708a;
+    --muted-2:#8a94ab;
+    --line:#dfe4ef;
+    --green:#0e8a5f;
+    --red:#c53030;
+    --amber-ink:#6b5208;
+    --radius:18px;
+    --font:-apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:var(--navy)}
+  button,select,input{font-family:inherit}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 16px}
+
+  /* ---------- Header ---------- */
+  .site-header{background:linear-gradient(165deg,#1B2A55 0%,#24386e 62%,#2d4788 100%);color:#fff;padding:14px 0 46px;position:relative;overflow:hidden}
+  .site-header::after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,24,.20) 0%,rgba(245,197,24,0) 68%);pointer-events:none}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1}
+  .brand svg{display:block;flex:0 0 auto}
+  .brand em{color:var(--yellow);font-style:normal}
+  .handle{font-size:12px;font-weight:800;color:var(--navy);background:var(--yellow);padding:5px 10px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
+  .header-sub{padding-top:20px;position:relative;z-index:1}
+  .header-sub h1{font-size:25px;line-height:1.18;margin:0 0 6px;letter-spacing:-.025em;font-weight:800}
+  .header-sub p{margin:0;color:#c9d3ee;font-size:13px;line-height:1.45}
+
+  /* ---------- Sticky score card ---------- */
+  .score-card{position:sticky;top:8px;z-index:40;margin-top:-30px;background:#fff;border-radius:var(--radius);padding:13px 16px 12px;box-shadow:0 14px 34px rgba(20,32,63,.20),0 0 0 1px rgba(27,42,85,.06);will-change:box-shadow}
+  .score-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .score-num{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .score-den{font-size:15px;font-weight:700;color:var(--muted-2);letter-spacing:0}
+  .verdict-pill{font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;background:#e8ecf5;color:var(--navy);white-space:nowrap}
+  .verdict-pill.pass{background:var(--green);color:#fff}
+  .verdict-pill.close{background:var(--yellow);color:var(--navy)}
+  .verdict-pill.need{background:var(--navy);color:#fff}
+  .verdict-pill.blocked{background:var(--red);color:#fff}
+  .bar-track{position:relative;height:12px;border-radius:999px;background:#e8ecf5;margin-top:11px}
+  .bar-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:var(--navy);transition:width .45s cubic-bezier(.22,1,.36,1),background-color .3s}
+  .bar-passline{position:absolute;left:66.666%;top:-2px;bottom:-2px;width:2px;background:#1B2A55;opacity:.28;border-radius:2px}
+  .tone-pass .bar-fill{background:linear-gradient(90deg,#0e8a5f,#2bb57f)}
+  .tone-close .bar-fill{background:linear-gradient(90deg,#d9a90c,#F5C518)}
+  .tone-need .bar-fill{background:linear-gradient(90deg,#1B2A55,#41599c)}
+  .tone-blocked .bar-fill{background:var(--red)}
+  .bar-scale{position:relative;height:13px;margin-top:3px;font-size:10px;font-weight:700;color:var(--muted-2)}
+  .bar-scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .score-meta{margin-top:3px;font-size:11.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+  .verdict-sub{margin-top:4px;font-size:12px;color:#3c4763;line-height:1.4;min-height:17px}
+
+  /* ---------- Cards ---------- */
+  .card{background:#fff;border-radius:var(--radius);padding:17px 16px 16px;margin-top:14px;border:1px solid rgba(27,42,85,.07);box-shadow:0 2px 10px rgba(27,42,85,.05)}
+  .sec-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+  .sec-num{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .sec-title{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .sec-kr{margin-top:1px;font-size:12px;color:var(--muted-2);font-weight:700}
+  .sec-hint{margin:5px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+  .verify{display:inline-block;font-size:10.5px;font-weight:800;color:var(--amber-ink);background:var(--yellow-soft);border-radius:6px;padding:2px 6px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+
+  /* ---------- Option grid (radios) ---------- */
+  .opt-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+  .opt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 10px 10px 12px;min-height:56px;border-radius:13px;border:1.5px solid var(--line);background:#fbfcfe;cursor:pointer;transition:border-color .15s,background-color .15s,box-shadow .15s,transform .08s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .opt:active{transform:scale(.985)}
+  .opt.is-on{border-color:var(--navy);background:var(--navy-soft);box-shadow:inset 0 0 0 1px var(--navy)}
+  .opt:focus-within{outline:2px solid var(--yellow);outline-offset:2px}
+  .opt-main{min-width:0}
+  .opt-title{display:block;font-weight:800;font-size:13.5px;line-height:1.25;color:var(--ink)}
+  .opt-sub{display:block;font-size:11px;color:var(--muted-2);font-weight:700;margin-top:2px;line-height:1.3}
+  .opt-pts{flex:0 0 auto;min-width:36px;text-align:center;font-weight:800;font-size:12.5px;color:var(--navy);background:var(--yellow);border-radius:8px;padding:4px 7px}
+  .opt-pts.zero{background:#e8ecf5;color:var(--muted-2)}
+  .opt-pts small{font-size:10px;font-weight:800;opacity:.7}
+
+  /* ---------- Check rows ---------- */
+  .check-row{position:relative;display:flex;align-items:center;gap:11px;padding:10px 10px 10px 11px;border-radius:13px;border:1.5px solid var(--line);background:#fbfcfe;margin-top:8px;cursor:pointer;transition:border-color .15s,background-color .15s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  .check-row:first-of-type{margin-top:0}
+  .check-row input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .check-row:focus-within{outline:2px solid var(--yellow);outline-offset:2px}
+  .box{flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:2px solid #b9c2d6;background:#fff;display:flex;align-items:center;justify-content:center;transition:background-color .15s,border-color .15s}
+  .box svg{width:14px;height:14px;display:block}
+  .box path{stroke:var(--yellow);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transform-origin:center;transition:opacity .15s,transform .15s}
+  .check-row.is-on{border-color:var(--navy);background:var(--navy-soft)}
+  .check-row.is-on .box{background:var(--navy);border-color:var(--navy)}
+  .check-row.is-on .box path{opacity:1;transform:scale(1)}
+  .check-main{flex:1;min-width:0}
+  .check-title{display:block;font-size:13.5px;font-weight:800;line-height:1.3;color:var(--ink)}
+  .check-sub{display:block;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.35;margin-top:2px}
+  .pts-chip{flex:0 0 auto;min-width:42px;text-align:center;font-size:12.5px;font-weight:800;color:var(--navy);background:var(--yellow-soft);border-radius:8px;padding:4px 7px}
+  .pts-chip.minus{background:#fde8e8;color:#b42318}
+  .check-row.danger.is-on{border-color:var(--red);background:#fff6f6}
+  .check-row.danger.is-on .box{background:var(--red);border-color:var(--red)}
+  .check-row.danger .box path{stroke:#fff}
+  .note{margin:10px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .note strong{color:#3c4763}
+
+  /* ---------- Penalties ---------- */
+  .pen-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #eef1f7}
+  .pen-row:first-of-type{border-top:0;padding-top:2px}
+  .pen-row:last-of-type{padding-bottom:2px}
+  .pen-main{min-width:0}
+  .pen-title{font-size:13.5px;font-weight:800;line-height:1.3}
+  .pen-sub{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.35}
+  select.pen-select{flex:0 0 auto;appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfe url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231B2A55' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center/10px 6px;padding:9px 28px 9px 10px;font-weight:800;font-size:13px;color:var(--navy);min-width:98px;min-height:44px;cursor:pointer}
+  select.pen-select:focus{outline:2px solid var(--yellow);outline-offset:2px}
+
+  /* ---------- Result card ---------- */
+  .result-card{margin-top:14px;background:#fff;border-radius:var(--radius);padding:18px 16px 16px;border:1px solid rgba(27,42,85,.08);box-shadow:0 2px 10px rgba(27,42,85,.05)}
+  .result-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .result-badge{font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:999px;background:#e8ecf5;color:var(--navy)}
+  .result-badge.pass{background:var(--green);color:#fff}
+  .result-badge.close{background:var(--yellow);color:var(--navy)}
+  .result-badge.need{background:var(--navy);color:#fff}
+  .result-badge.blocked{background:var(--red);color:#fff}
+  .result-kicker{font-size:11.5px;font-weight:800;color:var(--muted-2);letter-spacing:.04em;text-transform:uppercase}
+  .result-title{margin:7px 0 0;font-size:19px;font-weight:800;letter-spacing:-.015em;line-height:1.3}
+  .result-sub{margin:5px 0 0;font-size:13px;color:#44506c;line-height:1.5}
+  .tips-head{margin:15px 0 0;font-size:12px;font-weight:800;color:var(--muted-2);letter-spacing:.05em;text-transform:uppercase}
+  .tips{margin:7px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .tip{display:flex;gap:10px;padding:11px 12px;border-radius:13px;background:var(--navy-soft);border:1px solid #e1e8fb}
+  .tip-num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .tip-title{font-size:13.5px;font-weight:800;line-height:1.35}
+  .tip-detail{font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+  .tip-empty{display:block;background:#f6f8fc;border-color:#e8ecf5;color:var(--muted);font-size:12.5px;font-weight:600}
+  .share-row{margin-top:14px}
+  .btn-share{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);color:#fff;border:0;border-radius:13px;padding:14px 14px;font-weight:800;font-size:14px;cursor:pointer;min-height:48px;-webkit-tap-highlight-color:transparent;transition:transform .08s,opacity .15s}
+  .btn-share:active{transform:scale(.99)}
+  .btn-share:disabled{opacity:.42;cursor:not-allowed}
+  .btn-share svg{width:16px;height:16px;flex:0 0 auto}
+  .share-preview{margin-top:8px;font-size:11.5px;line-height:1.45;color:var(--muted);background:#f1f4fa;border-radius:10px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-word;user-select:all;-webkit-user-select:all}
+  .disclaimer{margin:14px 0 0;padding:11px 12px;border-radius:12px;background:#FFF8DC;border:1px solid #f0d77c;font-size:11.5px;color:#5a4a12;line-height:1.5}
+  .checked-line{margin:10px 2px 0;font-size:11px;color:var(--muted-2);font-weight:600;line-height:1.45}
+
+  details.more{margin-top:12px;border-top:1px solid #eef1f7;padding-top:11px}
+  details.more summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--navy);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::after{content:"+";font-size:18px;font-weight:800;color:var(--muted-2);line-height:1}
+  details.more[open] summary::after{content:"–"}
+  .bd-table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12.5px}
+  .bd-table td{padding:6px 2px;border-bottom:1px solid #f0f2f7;vertical-align:top;color:#3c4763}
+  .bd-table td:last-child{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:10px}
+  .bd-table tr.sub td{font-weight:800;color:var(--ink)}
+  .bd-table tr.total td{font-size:14px;font-weight:800;color:var(--navy);border-bottom:0;padding-top:9px}
+  .bd-table td .bd-kr{display:block;font-size:10.5px;color:var(--muted-2);font-weight:600}
+  .bd-empty{margin:9px 2px 0;font-size:12px;color:var(--muted)}
+  .base-list{margin:9px 0 0;padding:0 0 0 18px;font-size:12px;color:#3c4763;line-height:1.55}
+  .base-list li{margin-top:4px}
+  .base-list strong{color:var(--ink)}
+
+  /* ---------- Next steps ---------- */
+  .next{margin-top:20px}
+  .next-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.015em}
+  .next-head p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+  .product{display:flex;align-items:center;gap:12px;margin-top:9px;padding:13px 13px;background:#fff;border-radius:15px;border:1px solid rgba(27,42,85,.08);box-shadow:0 2px 8px rgba(27,42,85,.05);text-decoration:none;color:var(--ink);transition:transform .08s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+  .product:active{transform:scale(.99)}
+  .prod-badge{flex:0 0 auto;min-width:50px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:7px 8px;border-radius:10px;background:var(--yellow-soft);color:var(--navy)}
+  .prod-badge.free{background:#e3f5ee;color:#0b6b4a}
+  .prod-badge.paid{background:var(--yellow);color:var(--navy)}
+  .prod-badge.kit{background:var(--navy);color:var(--yellow)}
+  .prod-main{flex:1;min-width:0}
+  .prod-title{display:block;font-size:13.5px;font-weight:800;line-height:1.3}
+  .prod-desc{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.4}
+  .prod-arrow{flex:0 0 auto;font-size:17px;font-weight:800;color:var(--navy);padding:0 2px}
+
+  /* ---------- Footer ---------- */
+  .site-footer{margin-top:24px;padding:20px 16px 34px;background:var(--navy);color:#c9d3ee;font-size:11.5px;line-height:1.6}
+  .site-footer .wrap{padding:0}
+  .site-footer p{margin:0 0 8px}
+  .site-footer strong{color:#fff}
+  .site-footer a{color:var(--yellow);text-decoration:none;border-bottom:1px solid rgba(245,197,24,.35)}
+  .foot-brand{display:flex;align-items:center;gap:7px;margin-top:14px!important;font-weight:800;color:#fff;font-size:12.5px}
+  .foot-brand em{font-style:normal;color:var(--yellow)}
+
+  /* ---------- Toast ---------- */
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;padding:11px 15px;border-radius:12px;box-shadow:0 10px 28px rgba(20,32,63,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:calc(100vw - 32px);text-align:center;line-height:1.4}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:680px){
+    .wrap{padding:0 20px}
+    .header-sub h1{font-size:30px}
+    .score-card{padding:16px 20px 14px}
+    .score-num{font-size:40px}
+    .card,.result-card{padding:22px 22px 20px}
+    .opt-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand" aria-label="Korea Signal">
+      <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true">
+        <circle cx="14" cy="18.2" r="6.2" fill="#F5C518"/>
+        <path d="M14 3.2v4.6M5.4 7.4l3.4 3.4M22.6 7.4l-3.4 3.4" stroke="#F5C518" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span>Korea <em>Signal</em></span>
+    </div>
+    <span class="handle">@korea__signal</span>
+  </div>
+  <div class="wrap header-sub">
+    <h1>E-7-4 (K-Point E74) Score Calculator</h1>
+    <p>Skilled Worker visa points estimator for Korea · Rules checked Dec 31, 2026 · 10-second tap-through</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Sticky live score -->
+  <section class="score-card tone-waiting" id="scoreCard" aria-label="Live score">
+    <div class="score-top">
+      <div class="score-num"><span id="scoreNum">0</span><span class="score-den"> / 300</span></div>
+      <div class="verdict-pill" id="verdictPill">START</div>
+    </div>
+    <div class="bar-track" id="barWrap" role="progressbar" aria-label="E-7-4 score out of 300" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0">
+      <div class="bar-fill" id="barFill"></div>
+      <div class="bar-passline" title="200-point pass line"></div>
+    </div>
+    <div class="bar-scale" aria-hidden="true">
+      <span style="left:50%">150</span>
+      <span style="left:66.666%">200 pass</span>
+    </div>
+    <div class="score-meta" id="scoreMeta">Base 0 · Bonus +0 · Penalty 0</div>
+    <div class="verdict-sub" id="verdictSub" aria-live="polite">Pick income, Korean level and age to see your score.</div>
+  </section>
+
+  <form id="scoreForm" autocomplete="off" novalidate>
+
+    <!-- 1. Income -->
+    <section class="card" aria-labelledby="h-income">
+      <div class="sec-head">
+        <span class="sec-num">1</span>
+        <div>
+          <h2 class="sec-title" id="h-income">Average annual income</h2>
+          <div class="sec-kr">최근 2년 연간 평균소득 · 최대 120점</div>
+          <p class="sec-hint">Average of your last 2 years, from the NTS income certificate (소득금액증명원). Overtime, bonuses and allowances on your tax record count. Agriculture / livestock / fishing / coastal shipping: KRW 24M minimum.</p>
+        </div>
+      </div>
+      <div class="opt-grid" role="radiogroup" aria-label="Average annual income">
+        <label class="opt"><input type="radio" name="income" value="below"><span class="opt-main"><span class="opt-title">Under 25M</span><span class="opt-sub">2,500만 미만</span></span><span class="opt-pts zero">0</span></label>
+        <label class="opt"><input type="radio" name="income" value="2500_3000"><span class="opt-main"><span class="opt-title">25–30M</span><span class="opt-sub">2,500–3,000만</span></span><span class="opt-pts">50</span></label>
+        <label class="opt"><input type="radio" name="income" value="3000_3500"><span class="opt-main"><span class="opt-title">30–35M</span><span class="opt-sub">3,000–3,500만</span></span><span class="opt-pts">65</span></label>
+        <label class="opt"><input type="radio" name="income" value="3500_4000"><span class="opt-main"><span class="opt-title">35–40M</span><span class="opt-sub">3,500–4,000만</span></span><span class="opt-pts">80</span></label>
+        <label class="opt"><input type="radio" name="income" value="4000_4500"><span class="opt-main"><span class="opt-title">40–45M</span><span class="opt-sub">4,000–4,500만</span></span><span class="opt-pts">95</span></label>
+        <label class="opt"><input type="radio" name="income" value="4500_5000"><span class="opt-main"><span class="opt-title">45–50M</span><span class="opt-sub">4,500–5,000만</span></span><span class="opt-pts">110</span></label>
+        <label class="opt"><input type="radio" name="income" value="5000plus"><span class="opt-main"><span class="opt-title">50M+</span><span class="opt-sub">5,000만 이상</span></span><span class="opt-pts">120</span></label>
+      </div>
+    </section>
+
+    <!-- 2. Korean -->
+    <section class="card" aria-labelledby="h-korean">
+      <div class="sec-head">
+        <span class="sec-num">2</span>
+        <div>
+          <h2 class="sec-title" id="h-korean">Korean language ability</h2>
+          <div class="sec-kr">한국어능력 · 최대 120점</div>
+          <p class="sec-hint">Pick your highest: TOPIK level, KIIP (사회통합프로그램) stage, or KIIP pre-test score. A pre-test result expires after 2 years and is not counted if oral score is under 3 (placed in stage 0). Minimum to apply: TOPIK 2 / KIIP 2 / pre-test 41–60.</p>
+        </div>
+      </div>
+      <div class="opt-grid" role="radiogroup" aria-label="Korean language ability">
+        <label class="opt"><input type="radio" name="korean" value="none"><span class="opt-main"><span class="opt-title">None / below 2</span><span class="opt-sub">TOPIK 1급 이하 · 해당 없음</span></span><span class="opt-pts zero">0</span></label>
+        <label class="opt"><input type="radio" name="korean" value="level2"><span class="opt-main"><span class="opt-title">TOPIK 2 · KIIP 2</span><span class="opt-sub">or pre-test 41–60</span></span><span class="opt-pts">50</span></label>
+        <label class="opt"><input type="radio" name="korean" value="level3"><span class="opt-main"><span class="opt-title">TOPIK 3 · KIIP 3</span><span class="opt-sub">or pre-test 61–80</span></span><span class="opt-pts">80</span></label>
+        <label class="opt"><input type="radio" name="korean" value="level4"><span class="opt-main"><span class="opt-title">TOPIK 4+ · KIIP 4+</span><span class="opt-sub">or pre-test 81+</span></span><span class="opt-pts">120</span></label>
+      </div>
+      <p class="note"><strong>Temporary Korean waiver:</strong> a 150+ total without Korean (income 50+ only) was allowed through <strong>Dec 31, 2026</strong>. A 2027 extension has not been announced as of Dec 31, 2026 <span class="verify">Verify with 1345</span></p>
+    </section>
+
+    <!-- 3. Age -->
+    <section class="card" aria-labelledby="h-age">
+      <div class="sec-head">
+        <span class="sec-num">3</span>
+        <div>
+          <h2 class="sec-title" id="h-age">Age</h2>
+          <div class="sec-kr">나이 · 최대 60점</div>
+          <p class="sec-hint">Your age on the application date (만 나이).</p>
+        </div>
+      </div>
+      <div class="opt-grid" role="radiogroup" aria-label="Age">
+        <label class="opt"><input type="radio" name="age" value="under19"><span class="opt-main"><span class="opt-title">Under 19</span><span class="opt-sub">18세 이하</span></span><span class="opt-pts zero">0</span></label>
+        <label class="opt"><input type="radio" name="age" value="19_26"><span class="opt-main"><span class="opt-title">19–26</span><span class="opt-sub">19–26세</span></span><span class="opt-pts">40</span></label>
+        <label class="opt"><input type="radio" name="age" value="27_33"><span class="opt-main"><span class="opt-title">27–33</span><span class="opt-sub">27–33세</span></span><span class="opt-pts">60</span></label>
+        <label class="opt"><input type="radio" name="age" value="34_40"><span class="opt-main"><span class="opt-title">34–40</span><span class="opt-sub">34–40세</span></span><span class="opt-pts">30</span></label>
+        <label class="opt"><input type="radio" name="age" value="41plus"><span class="opt-main"><span class="opt-title">41+</span><span class="opt-sub">41세 이상</span></span><span class="opt-pts">10</span></label>
+      </div>
+    </section>
+
+    <!-- 4. Bonus -->
+    <section class="card" aria-labelledby="h-bonus">
+      <div class="sec-head">
+        <span class="sec-num">4</span>
+        <div>
+          <h2 class="sec-title" id="h-bonus">Bonus points</h2>
+          <div class="sec-kr">가점 · 최대 +160점</div>
+          <p class="sec-hint">Tap everything that applies. All bonus items stack, except: central ministry vs. city/province recommendation (only one counts), and 3–&lt;5 years vs. 5+ years at the same workplace (only one counts).</p>
+        </div>
+      </div>
+      <div class="bonus-list">
+        <label class="check-row"><input type="checkbox" id="b-employer"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title">Employer recommendation <span class="verify">Required</span></span><span class="check-sub">고용기업 추천 · current employer, after 1+ year · mandatory to apply</span></span><span class="pts-chip">+50</span></label>
+        <label class="check-row"><input type="checkbox" id="b-central"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title">Central ministry recommendation</span><span class="check-sub">중앙부처 추천 · 고용부·산업부·농식품부·해수부·국토부·중기부</span></span><span class="pts-chip">+30</span></label>
+        <label class="check-row"><input type="checkbox" id="b-metro"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title">City / province recommendation</span><span class="check-sub">광역지자체 추천 (17개 시·도) · usually comes with a residence condition</span></span><span class="pts-chip">+30</span></label>
+        <label class="check-row"><input type="checkbox" id="b-service3"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title">3 to under 5 years at current workplace</span><span class="check-sub">현 근무처 3년 이상 5년 미만 근속 · as of application date</span></span><span class="pts-chip">+20</span></label>
+        <label class="check-row"><input type="checkbox" id="b-service5"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title">5+ years at current workplace <span class="verify">Nov 2026</span></span><span class="check-sub">현 근무처 5년 이상 근속 · replaces the +20 tier (Nov 2, 2026 update)</span></span><span class="pts-chip">+30</span></label>
+        <label class="check-row"><input type="checkbox" id="b-region"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title">3+ years in a depopulation / eup-myeon area</span><span class="check-sub">인구감소지역·읍면지역 3년 이상 근무 · E-9/E-10/H-2 within last 10 years</span></span><span class="pts-chip">+20</span></label>
+        <label class="check-row"><input type="checkbox" id="b-cert"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title">Korean certificate or Korean degree</span><span class="check-sub">자격증 또는 국내 학위 · job-related 기능사/산업기사/기사, or associate degree+</span></span><span class="pts-chip">+20</span></label>
+        <label class="check-row"><input type="checkbox" id="b-license"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title">Korean driver's license</span><span class="check-sub">국내 운전면허증 · Class 2 ordinary (제2종 보통) or higher</span></span><span class="pts-chip">+10</span></label>
+      </div>
+    </section>
+
+    <!-- 5. Penalties -->
+    <section class="card" aria-labelledby="h-pen">
+      <div class="sec-head">
+        <span class="sec-num">5</span>
+        <div>
+          <h2 class="sec-title" id="h-pen">Penalty points</h2>
+          <div class="sec-kr">감점 · 최대 −50점</div>
+          <p class="sec-hint">Only matters within 10 years of the application date. Total deduction is capped at −50.</p>
+        </div>
+      </div>
+      <div class="pen-row">
+        <div class="pen-main">
+          <div class="pen-title">Criminal fine under KRW 3M</div>
+          <div class="pen-sub">벌금 300만원 미만의 형 · −5 / −10 / −20 <span class="verify">Verify with 1345</span><br>The 2026 selection plan prints KRW 1M; the Nov 2026 manual raised the fine line to KRW 3M.</div>
+        </div>
+        <select class="pen-select" id="p-fine" aria-label="Criminal fine under KRW 3M">
+          <option value="0">None</option>
+          <option value="1">1× (−5)</option>
+          <option value="2">2× (−10)</option>
+          <option value="3">3×+ (−20)</option>
+        </select>
+      </div>
+      <div class="pen-row">
+        <div class="pen-main">
+          <div class="pen-title">Tax delinquency stay restriction</div>
+          <div class="pen-sub">체납으로 체류허가 제한을 받은 사실 · −5 / −10 / −15</div>
+        </div>
+        <select class="pen-select" id="p-tax" aria-label="Tax delinquency stay restriction">
+          <option value="0">None</option>
+          <option value="1">1× (−5)</option>
+          <option value="2">2× (−10)</option>
+          <option value="3">3×+ (−15)</option>
+        </select>
+      </div>
+      <div class="pen-row">
+        <div class="pen-main">
+          <div class="pen-title">Immigration Act administrative penalty</div>
+          <div class="pen-sub">출입국관리법 3회 이하 위반 행정처분 · −5 / −10 / −15<br>Fines (과태료) are excluded from deductions per the Nov 2026 manual.</div>
+        </div>
+        <select class="pen-select" id="p-immigration" aria-label="Immigration Act administrative penalty">
+          <option value="0">None</option>
+          <option value="1">1× (−5)</option>
+          <option value="2">2× (−10)</option>
+          <option value="3">3×+ (−15)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 6. Exclusion check -->
+    <section class="card" aria-labelledby="h-excl">
+      <div class="sec-head">
+        <span class="sec-num">6</span>
+        <div>
+          <h2 class="sec-title" id="h-excl">Exclusion check</h2>
+          <div class="sec-kr">제외 대상 · 하나라도 해당하면 신청 불가</div>
+          <p class="sec-hint">If any one of these applies, you cannot apply no matter how high your score is (items ①③④: within the last 10 years).</p>
+        </div>
+      </div>
+      <label class="check-row danger"><input type="checkbox" id="x-fine"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title">Criminal fine of KRW 3M or more</span><span class="check-sub">벌금 300만원 이상의 형 · 2026 plan prints 100만원 — Nov 2026 manual says 300만원 <span class="verify">Verify with 1345</span></span></span></label>
+      <label class="check-row danger"><input type="checkbox" id="x-tax"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title">Unpaid tax (national, local or customs)</span><span class="check-sub">조세 체납자 · you can apply once everything is paid in full</span></span></label>
+      <label class="check-row danger"><input type="checkbox" id="x-violations"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title">4 or more Immigration Act violations</span><span class="check-sub">출입국관리법 4회 이상 위반자</span></span></label>
+      <label class="check-row danger"><input type="checkbox" id="x-illegal"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg></span><span class="check-main"><span class="check-title">Illegal stay of 3 months or more</span><span class="check-sub">불법체류 경력 3개월 이상자</span></span></label>
+      <p class="note"><strong>Also not allowed:</strong> grounds to believe you may harm Korea's national interest, public safety, economic order, social order or public morals.</p>
+    </section>
+  </form>
+
+  <!-- Result -->
+  <section class="result-card" id="resultCard" aria-labelledby="resultTitle">
+    <div class="result-top">
+      <span class="result-badge" id="resultBadge">START</span>
+      <span class="result-kicker">Your E-7-4 estimate</span>
+    </div>
+    <h2 class="result-title" id="resultTitle">Start with the 3 basics</h2>
+    <p class="result-sub" id="resultSub">Pick your average income, Korean level and age to see your score.</p>
+
+    <h3 class="tips-head">2 fastest ways to add points</h3>
+    <ul class="tips" id="tipsList">
+      <li class="tip tip-empty">Pick income, Korean level and age first — then your two fastest score boosts will appear here.</li>
+    </ul>
+
+    <div class="share-row">
+      <button type="button" class="btn-share" id="shareBtn" disabled>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.24 0l2.5-2.5a3 3 0 1 0-4.24-4.24l-.9.9M9.5 6.5a3 3 0 0 0-4.24 0l-2.5 2.5a3 3 0 1 0 4.24 4.24l.9-.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span id="shareBtnLabel">Copy result text to share with friends</span>
+      </button>
+      <div class="share-preview" id="sharePreview">Your share text will appear here — no personal data included.</div>
+    </div>
+
+    <p class="disclaimer">Independent educational estimator — not official Ministry of Justice / Immigration legal advice. Always confirm eligibility with 1345 or HiKorea.</p>
+    <p class="checked-line">Rules checked Dec 31, 2026 · Ministry of Justice 2026 E-7-4 selection plan + Nov 2026 manual update · Rules and quotas can change: verify with 1345.</p>
+
+    <details class="more" id="breakdown">
+      <summary>See full point breakdown</summary>
+      <div id="breakdownBody"></div>
+    </details>
+
+    <details class="more" id="basics">
+      <summary>All 4 mandatory requirements &amp; base eligibility</summary>
+      <ol class="base-list">
+        <li><strong>Stay history:</strong> 4+ years in the last 10 years on E-9, E-10 or H-2 (combined), currently registered and working legally at your current workplace. Special case: 3+ years staying outside Seoul / Gyeonggi / Incheon with a metropolitan government recommendation.</li>
+        <li><strong>Contract &amp; salary:</strong> 2+ more years at the current employer with an annual salary of <strong>KRW 26,000,000+</strong>. Agriculture / livestock / fishing / coastal shipping: KRW 25,000,000 in the 2026 selection plan, KRW 25,890,000 in the Nov 2026 manual <span class="verify">Verify with 1345</span></li>
+        <li><strong>Employer recommendation:</strong> from the owner of the current company after working there 1+ year (mandatory and also +50 points).</li>
+        <li><strong>Score:</strong> 200+ out of 300 including bonus, with average income 50+ and Korean 50+ each (both minimums are separate from the total).</li>
+      </ol>
+      <p class="note" style="margin-top:9px"><strong>Company side:</strong> the employer must currently hire E-9/E-10/H-2 workers and stay within the E-7-4 hiring cap: 30% of Korean staff (50% in depopulation areas, root industry, agriculture/fishing/coastal shipping), and the company must not owe taxes.</p>
+      <p class="note" style="margin-top:6px"><strong>2026 quota &amp; 2027:</strong> the 2026 plan allocated 33,000 places (applications Mar 1 – Dec 31, 2026, closing early if a track fills). As of Dec 31, 2026 the 2027 plan and quota have not been published; the committee discussed 2027 quota and wage rules on Dec 23, 2026. <span class="verify">Verify with 1345</span></p>
+    </details>
+  </section>
+
+  <!-- Next steps -->
+  <section class="next" aria-labelledby="h-next">
+    <div class="next-head">
+      <h2 id="h-next">Next Steps</h2>
+      <p>Korea Signal guides to help you settle in, protect your pay, and pass EPS-TOPIK</p>
+    </div>
+    <a class="product" href="https://hwookhan.gumroad.com/l/first-30-days-korea-free" target="_blank" rel="noopener">
+      <span class="prod-badge free">FREE</span>
+      <span class="prod-main"><span class="prod-title">First 30 Days Free Checklist</span><span class="prod-desc">First 30 Days in Korea — 4-page survival checklist for E-9 workers</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="product" href="https://hwookhan.gumroad.com/l/paycheck-exit-money-guide-2027" target="_blank" rel="noopener">
+      <span class="prod-badge paid">$9</span>
+      <span class="prod-main"><span class="prod-title">2027 Paycheck &amp; Exit Money Guide</span><span class="prod-desc">Paystubs, severance, exit money and tax — know what you are owed in 2027</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="product" href="https://hwookhan.gumroad.com/l/korea-survival-kit-for-e9-workers" target="_blank" rel="noopener">
+      <span class="prod-badge kit">$12</span>
+      <span class="prod-main"><span class="prod-title">Korea Survival Kit — 91 EPS-TOPIK Quizzes</span><span class="prod-desc">55-page PDF: visa, pay, scam alerts and 91 EPS-TOPIK quizzes</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Sources (checked Dec 31, 2026):</strong> Ministry of Justice 2026 E-7-4 (K-point E74) selection plan and Q&amp;A (updated 260601) · Ministry of Justice E-7-4 residence manual, Nov 2 / Nov 16, 2026 editions · Ministry of Justice press release, Oct 22, 2026 · Changwon city E-7-4 change notice, Nov 6, 2026 · Ministry of Justice E-7-4 overview page.</p>
+    <p><a href="https://www.moj.go.kr/immigration/1521/subview.do" target="_blank" rel="noopener">moj.go.kr — E-7-4 overview</a> · <a href="https://hrdc.hrdkorea.or.kr/hrdc/197116" target="_blank" rel="noopener">2026 selection plan (HRD Korea)</a> · <a href="https://www.moj.go.kr/bbs/immigration/214/611600/artclView.do" target="_blank" rel="noopener">MOJ press release 2026-10-22</a> · <a href="https://www.changwon.go.kr/cwportal/10310/10429/10430.web?amode=view&gcode=1009&idx=887147" target="_blank" rel="noopener">Changwon notice 2026-11-06</a> · <a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">HiKorea</a> · Call <strong>1345</strong> (foreigner helpline).</p>
+    <p>Independent educational estimator — not official Ministry of Justice / Immigration legal advice. Always confirm eligibility with 1345 or HiKorea.</p>
+    <p class="foot-brand">Korea Signal · <em>@korea__signal</em></p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     AFFILIATE PLACEHOLDER (future — do not show broken links):
+     When approved affiliate programs exist, add cards under "Next Steps":
+       - Wise (international money transfer):  URL slot AFFILIATE_LINK_WISE
+       - Airalo (travel eSIM):                 URL slot AFFILIATE_LINK_AIRALO
+     Keep rel="noopener sponsored". Do NOT publish placeholder URLs.
+     ============================================================ -->
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================================
+   E-7-4 (K-Point E74) scoring core — pure functions, testable standalone.
+   Rules: MOJ 2026 E-7-4 selection plan (260601) + Nov 2 / Nov 16, 2026 manual
+   update (long-service 3-<5 yrs 20 / 5+ yrs 30; fine line KRW 3M; 과태료
+   excluded from deductions). Verify with 1345 / HiKorea.
+   ========================================================================= */
+var E74Core = (function () {
+  var INCOME = [
+    { id: 'below',     en: 'Under 25M', kr: '2,500만 미만',   pts: 0 },
+    { id: '2500_3000', en: '25–30M',    kr: '2,500–3,000만',  pts: 50 },
+    { id: '3000_3500', en: '30–35M',    kr: '3,000–3,500만',  pts: 65 },
+    { id: '3500_4000', en: '35–40M',    kr: '3,500–4,000만',  pts: 80 },
+    { id: '4000_4500', en: '40–45M',    kr: '4,000–4,500만',  pts: 95 },
+    { id: '4500_5000', en: '45–50M',    kr: '4,500–5,000만',  pts: 110 },
+    { id: '5000plus',  en: '50M+',      kr: '5,000만 이상',   pts: 120 }
+  ];
+  var KOREAN = [
+    { id: 'none',   en: 'None / below 2',     kr: 'TOPIK 1급 이하 · 해당 없음', pts: 0 },
+    { id: 'level2', en: 'TOPIK 2 · KIIP 2',    kr: 'or pre-test 41–60', pts: 50 },
+    { id: 'level3', en: 'TOPIK 3 · KIIP 3',    kr: 'or pre-test 61–80', pts: 80 },
+    { id: 'level4', en: 'TOPIK 4+ · KIIP 4+',  kr: 'or pre-test 81+',   pts: 120 }
+  ];
+  var AGE = [
+    { id: 'under19', en: 'Under 19', kr: '18세 이하', pts: 0 },
+    { id: '19_26',   en: '19–26',    kr: '19–26세',   pts: 40 },
+    { id: '27_33',   en: '27–33',    kr: '27–33세',   pts: 60 },
+    { id: '34_40',   en: '34–40',    kr: '34–40세',   pts: 30 },
+    { id: '41plus',  en: '41+',      kr: '41세 이상', pts: 10 }
+  ];
+  var BONUS_LABELS = {
+    employer: { en: 'Employer recommendation', kr: '고용기업 추천' },
+    central: { en: 'Central ministry recommendation', kr: '중앙부처 추천' },
+    metro: { en: 'City / province recommendation', kr: '광역지자체 추천' },
+    service3: { en: '3 to under 5 years at current workplace', kr: '현 근무처 3년 이상 5년 미만' },
+    service5: { en: '5+ years at current workplace', kr: '현 근무처 5년 이상' },
+    region: { en: '3+ years in depopulation / eup-myeon area', kr: '인구감소·읍면지역 3년 이상' },
+    cert: { en: 'Korean certificate or Korean degree', kr: '자격증 또는 국내 학위' },
+    license: { en: "Korean driver's license", kr: '국내 운전면허증' }
+  };
+  var PENALTY = {
+    fine:       { pts: [0, -5, -10, -20], en: 'Criminal fine under KRW 3M', kr: '벌금 300만원 미만의 형' },
+    tax:        { pts: [0, -5, -10, -15], en: 'Tax delinquency stay restriction', kr: '체납으로 체류허가 제한' },
+    immigration:{ pts: [0, -5, -10, -15], en: 'Immigration Act administrative penalty', kr: '출입국관리법 위반 행정처분' }
+  };
+  var PASS_LINE = 200;
+  var WAIVER_LINE = 150;
+  var MIN_ITEM = 50;
+  var PENALTY_CAP = -50;
+
+  function pick(list, id) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) return list[i];
+    }
+    return null;
+  }
+
+  function score(state) {
+    state = state || {};
+    var inc = pick(INCOME, state.income);
+    var kor = pick(KOREAN, state.korean);
+    var age = pick(AGE, state.age);
+    var b = state.bonus || {};
+    var p = state.penalties || {};
+
+    var incomePts = inc ? inc.pts : 0;
+    var koreanPts = kor ? kor.pts : 0;
+    var agePts = age ? age.pts : 0;
+    var base = incomePts + koreanPts + agePts;
+
+    var bonusRows = [];
+    var bonus = 0;
+    if (b.employer) {
+      bonusRows.push({ key: 'employer', label: BONUS_LABELS.employer.en, kr: BONUS_LABELS.employer.kr, pts: 50 });
+      bonus += 50;
+    }
+    if (b.central || b.metro) {
+      var both = b.central && b.metro;
+      var which = b.central ? BONUS_LABELS.central : BONUS_LABELS.metro;
+      bonusRows.push({ key: 'recommendation', label: which.en + (both ? ' (only one counts)' : ''), kr: which.kr, pts: 30 });
+      bonus += 30;
+    }
+    if (b.service5) {
+      bonusRows.push({ key: 'service', label: BONUS_LABELS.service5.en, kr: BONUS_LABELS.service5.kr, pts: 30 });
+      bonus += 30;
+    } else if (b.service3) {
+      bonusRows.push({ key: 'service', label: BONUS_LABELS.service3.en, kr: BONUS_LABELS.service3.kr, pts: 20 });
+      bonus += 20;
+    }
+    if (b.region) {
+      bonusRows.push({ key: 'region', label: BONUS_LABELS.region.en, kr: BONUS_LABELS.region.kr, pts: 20 });
+      bonus += 20;
+    }
+    if (b.cert) {
+      bonusRows.push({ key: 'cert', label: BONUS_LABELS.cert.en, kr: BONUS_LABELS.cert.kr, pts: 20 });
+      bonus += 20;
+    }
+    if (b.license) {
+      bonusRows.push({ key: 'license', label: BONUS_LABELS.license.en, kr: BONUS_LABELS.license.kr, pts: 10 });
+      bonus += 10;
+    }
+
+    var penaltyRows = [];
+    var penalty = 0;
+    ['fine', 'tax', 'immigration'].forEach(function (k) {
+      var n = parseInt(p[k], 10);
+      if (isNaN(n)) n = 0;
+      if (n < 0) n = 0;
+      if (n > 3) n = 3;
+      if (n > 0) {
+        var v = PENALTY[k].pts[n];
+        penalty += v;
+        penaltyRows.push({ key: k, label: PENALTY[k].en, kr: PENALTY[k].kr, count: n, pts: v });
+      }
+    });
+    if (penalty < PENALTY_CAP) {
+      var excess = penalty - PENALTY_CAP; // positive amount trimmed by the cap
+      penaltyRows.push({ key: 'cap', label: 'Penalty cap (max −50)', kr: '감점 상한 −50', pts: -excess });
+      penalty = PENALTY_CAP;
+    }
+
+    var raw = base + bonus + penalty;
+    var total = Math.max(0, raw);
+    var ready = !!(inc && kor && age);
+
+    return {
+      incomePts: incomePts, koreanPts: koreanPts, agePts: agePts, base: base,
+      bonus: bonus, bonusRows: bonusRows,
+      penalty: penalty, penaltyRows: penaltyRows,
+      raw: raw, total: total, ready: ready, excluded: !!state.excluded
+    };
+  }
+
+  function verdict(state, sc) {
+    state = state || {};
+    if (!sc.ready) {
+      return { code: 'WAITING', label: 'START', tone: 'waiting', title: 'Start with the 3 basics',
+        sub: 'Pick your average income, Korean level and age to see your score.' };
+    }
+    if (sc.excluded) {
+      return { code: 'NOT_ELIGIBLE', label: 'NOT ELIGIBLE', tone: 'blocked', title: 'An exclusion ground applies',
+        sub: 'A selected exclusion ground blocks the application regardless of score. Confirm the details with 1345 before preparing anything.' };
+    }
+    if (sc.incomePts < MIN_ITEM) {
+      return { code: 'NEED_POINTS', label: 'NEED POINTS', tone: 'need', title: 'Income is below the 50-point minimum',
+        sub: 'Your 2-year average must be at least KRW 25M (KRW 24M in agriculture / fishing) to earn the mandatory 50 points.' };
+    }
+    var gap = PASS_LINE - sc.total;
+    if (sc.koreanPts < MIN_ITEM) {
+      if (sc.total >= WAIVER_LINE) {
+        return { code: 'CLOSE', label: 'CLOSE', tone: 'close', title: 'Korean minimum missing — waiver only',
+          sub: 'The temporary Korean waiver (150+ without Korean) ran through Dec 31, 2026; a 2027 continuation is not announced — check 1345. TOPIK 2 / KIIP 2 adds +50 and fixes this.' };
+      }
+      return { code: 'NEED_POINTS', label: 'NEED POINTS', tone: 'need', title: 'Korean minimum missing',
+        sub: 'TOPIK 2 / KIIP 2 (or pre-test 41–60) is required for the 50-point minimum. You also need ' + Math.max(0, WAIVER_LINE - sc.total) + ' more points even for the old waiver line.' };
+    }
+    if (sc.total < PASS_LINE) {
+      if (sc.total >= WAIVER_LINE) {
+        return { code: 'CLOSE', label: 'CLOSE', tone: 'close', title: gap + ' points short of 200',
+          sub: 'You are close. The two fastest boosts below are enough to cross the 200-point pass line.' };
+      }
+      return { code: 'NEED_POINTS', label: 'NEED POINTS', tone: 'need', title: gap + ' points short of 200',
+        sub: 'Keep building points — the two fastest options for your profile are below.' };
+    }
+    if (!(state.bonus && state.bonus.employer)) {
+      return { code: 'CLOSE', label: 'CLOSE', tone: 'close', title: '200+ points, but employer recommendation missing',
+        sub: "The current employer's recommendation is a mandatory requirement (and +50). Get it before applying." };
+    }
+    return { code: 'PASS', label: 'PASS', tone: 'pass', title: 'Likely to meet the 200-point requirement',
+      sub: 'Income and Korean minimums are met and the employer recommendation is checked. Still confirm the other 3 base requirements, the hiring cap and documents with 1345.' };
+  }
+
+  function tips(state, sc, v) {
+    state = state || {};
+    var b = state.bonus || {};
+    var cand = [];
+    function add(gain, weight, title, detail) {
+      cand.push({ gain: gain, weight: weight, rank: gain * weight, title: title, detail: detail });
+    }
+
+    if (!b.employer) {
+      add(50, 1.00, 'Ask your employer for a recommendation (+50)',
+        "Mandatory for everyone: 1+ year at the current workplace and the owner's recommendation letter.");
+    }
+    if (state.korean === 'none') {
+      add(50, 0.95, 'Reach TOPIK 2 / KIIP 2 (+50)',
+        'Also clears the 50-point Korean minimum. TOPIK 2, KIIP stage 2, or KIIP pre-test 41–60.');
+    } else if (state.korean === 'level2') {
+      add(30, 0.95, 'Upgrade to TOPIK 3 / KIIP 3 (+30)',
+        'Level 4 or higher adds +70 instead. Pre-test 61–80 also works.');
+    } else if (state.korean === 'level3') {
+      add(40, 0.95, 'Upgrade to TOPIK 4 / KIIP 4 (+40)',
+        'Level 4+ scores the full 120 Korean points. Pre-test 81+ also works.');
+    }
+
+    var incIdx = -1;
+    for (var i = 0; i < INCOME.length; i++) {
+      if (INCOME[i].id === state.income) { incIdx = i; break; }
+    }
+    if (incIdx >= 0 && incIdx < INCOME.length - 1) {
+      var cur = INCOME[incIdx];
+      var next = INCOME[incIdx + 1];
+      add(next.pts - cur.pts, 0.70,
+        'Raise verified income to ' + next.en + ' (+' + (next.pts - cur.pts) + ')',
+        'Your 2-year average on the NTS income certificate (소득금액증명원) decides this tier. Overtime and bonuses on your tax record count.');
+    }
+
+    if (!b.central && !b.metro) {
+      add(30, 0.65, 'Get a central ministry or city/province recommendation (+30)',
+        'Only one counts if you have both; a city/province recommendation usually comes with a residence condition.');
+    }
+    if (!b.service3 && !b.service5) {
+      add(20, 0.40, 'Reach 3 years at the same workplace (+20)',
+        '5+ years at the same company now gives +30 (Nov 2, 2026 update).');
+    } else if (b.service3) {
+      add(10, 0.50, 'Reach 5 years at the same workplace (+10)',
+        '5+ years now gives +30 instead of +20 (Nov 2, 2026 update).');
+    }
+    if (!b.region) {
+      add(20, 0.35, 'Work 3+ years in a depopulation or eup/myeon area (+20)',
+        'Counts E-9/E-10/H-2 work within the last 10 years.');
+    }
+    if (!b.cert) {
+      add(20, 0.60, 'Add a Korean certificate or Korean degree (+20)',
+        'Job-related national certificate (기능사/산업기사/기사) or an associate degree+ from a Korean university.');
+    }
+    if (!b.license) {
+      add(10, 0.75, "Get a Korean driver's license (+10)",
+        'Class 2 ordinary (제2종 보통) or higher, issued by the Korean police.');
+    }
+
+    cand.sort(function (a, c) {
+      if (c.rank !== a.rank) return c.rank - a.rank;
+      if (c.gain !== a.gain) return c.gain - a.gain;
+      return 0;
+    });
+    return cand.slice(0, 2);
+  }
+
+  function shareText(sc, v) {
+    return 'My E-7-4 estimate: ' + sc.total + '/300 — ' + v.label + '. Check yours on Korea Signal @korea__signal';
+  }
+
+  return {
+    INCOME: INCOME, KOREAN: KOREAN, AGE: AGE, BONUS_LABELS: BONUS_LABELS, PENALTY: PENALTY,
+    PASS_LINE: PASS_LINE, WAIVER_LINE: WAIVER_LINE, MIN_ITEM: MIN_ITEM, PENALTY_CAP: PENALTY_CAP,
+    score: score, verdict: verdict, tips: tips, shareText: shareText
+  };
+})();
+globalThis.E74Core = E74Core;
+
+/* =========================================================================
+   Browser UI (skipped when run in a non-DOM test context)
+   ========================================================================= */
+if (typeof document !== 'undefined') {
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('scoreForm');
+    var scoreCard = $('scoreCard');
+    var scoreNum = $('scoreNum');
+    var verdictPill = $('verdictPill');
+    var barFill = $('barFill');
+    var barWrap = $('barWrap');
+    var scoreMeta = $('scoreMeta');
+    var verdictSub = $('verdictSub');
+    var resultBadge = $('resultBadge');
+    var resultTitle = $('resultTitle');
+    var resultSub = $('resultSub');
+    var tipsList = $('tipsList');
+    var shareBtn = $('shareBtn');
+    var shareBtnLabel = $('shareBtnLabel');
+    var sharePreview = $('sharePreview');
+    var breakdownBody = $('breakdownBody');
+    var toastEl = $('toast');
+
+    var last = null;
+    var shown = 0;
+    var rafId = null;
+    var toastTimer = null;
+
+    function checkedRadio(name) {
+      var el = document.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : '';
+    }
+    function isChecked(id) {
+      var el = $(id);
+      return !!(el && el.checked);
+    }
+    function selVal(id) {
+      var el = $(id);
+      return el ? parseInt(el.value, 10) || 0 : 0;
+    }
+
+    function readState() {
+      return {
+        income: checkedRadio('income'),
+        korean: checkedRadio('korean'),
+        age: checkedRadio('age'),
+        bonus: {
+          employer: isChecked('b-employer'),
+          central: isChecked('b-central'),
+          metro: isChecked('b-metro'),
+          service3: isChecked('b-service3'),
+          service5: isChecked('b-service5'),
+          region: isChecked('b-region'),
+          cert: isChecked('b-cert'),
+          license: isChecked('b-license')
+        },
+        penalties: {
+          fine: selVal('p-fine'),
+          tax: selVal('p-tax'),
+          immigration: selVal('p-immigration')
+        },
+        excluded: isChecked('x-fine') || isChecked('x-tax') || isChecked('x-violations') || isChecked('x-illegal')
+      };
+    }
+
+    function animateTo(target) {
+      var reduce = false;
+      try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      if (reduce || typeof requestAnimationFrame === 'undefined') {
+        shown = target;
+        scoreNum.textContent = String(target);
+        return;
+      }
+      if (rafId) cancelAnimationFrame(rafId);
+      var from = shown;
+      var start = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      var dur = 380;
+      function step(now) {
+        var t = Math.min(1, (now - start) / dur);
+        var eased = 1 - Math.pow(1 - t, 3);
+        shown = Math.round(from + (target - from) * eased);
+        scoreNum.textContent = String(shown);
+        if (t < 1) rafId = requestAnimationFrame(step);
+        else { shown = target; scoreNum.textContent = String(target); }
+      }
+      rafId = requestAnimationFrame(step);
+    }
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined && text !== null) n.textContent = text;
+      return n;
+    }
+
+    function addBreakdownRows() {
+      breakdownBody.innerHTML = '';
+      if (!last) return;
+      var state = last.state;
+      var sc = last.sc;
+      if (!sc.ready) {
+        breakdownBody.appendChild(el('p', 'bd-empty', 'Pick income, Korean level and age to see the full breakdown.'));
+        return;
+      }
+      var table = el('table', 'bd-table');
+      var tbody = document.createElement('tbody');
+      function row(label, kr, pts, cls, plusMinus) {
+        var tr = document.createElement('tr');
+        if (cls) tr.className = cls;
+        var td1 = document.createElement('td');
+        td1.appendChild(document.createTextNode(label));
+        if (kr) td1.appendChild(el('span', 'bd-kr', kr));
+        var td2 = document.createElement('td');
+        var p = pts;
+        var prefix = p > 0 && plusMinus ? '+' : '';
+        td2.textContent = (p === 0 ? '0' : prefix + String(p).replace('-', '−'));
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tbody.appendChild(tr);
+      }
+      var inc = null, kor = null, age = null;
+      for (var i = 0; i < E74Core.INCOME.length; i++) if (E74Core.INCOME[i].id === state.income) inc = E74Core.INCOME[i];
+      for (var j = 0; j < E74Core.KOREAN.length; j++) if (E74Core.KOREAN[j].id === state.korean) kor = E74Core.KOREAN[j];
+      for (var k = 0; k < E74Core.AGE.length; k++) if (E74Core.AGE[k].id === state.age) age = E74Core.AGE[k];
+
+      row('Average income · ' + (inc ? inc.en : '—'), inc ? inc.kr : '', sc.incomePts);
+      row('Korean · ' + (kor ? kor.en : '—'), kor ? kor.kr : '', sc.koreanPts);
+      row('Age · ' + (age ? age.en : '—'), age ? age.kr : '', sc.agePts);
+      row('Base subtotal', '기본항목 (max 300)', sc.base, 'sub');
+
+      for (var b = 0; b < sc.bonusRows.length; b++) {
+        row('+ ' + sc.bonusRows[b].label, sc.bonusRows[b].kr, sc.bonusRows[b].pts, '', true);
+      }
+      if (!sc.bonusRows.length) row('Bonus', '가점', 0);
+      for (var p = 0; p < sc.penaltyRows.length; p++) {
+        var pr = sc.penaltyRows[p];
+        row(pr.label + (pr.count ? ' (' + pr.count + '×)' : ''), pr.kr, pr.pts);
+      }
+      row('Total score', '총점 · pass line 200', sc.total, 'total');
+
+      table.appendChild(tbody);
+      breakdownBody.appendChild(table);
+    }
+
+    function render() {
+      var state = readState();
+      var sc = E74Core.score(state);
+      var v = E74Core.verdict(state, sc);
+      last = { state: state, sc: sc, v: v };
+
+      // Toggle selected styles
+      var opts = document.querySelectorAll('.opt input');
+      for (var i = 0; i < opts.length; i++) {
+        var lab = opts[i].parentNode;
+        if (lab && lab.classList) lab.classList.toggle('is-on', opts[i].checked);
+      }
+      var checks = document.querySelectorAll('.check-row input');
+      for (var j = 0; j < checks.length; j++) {
+        var claw = checks[j].parentNode;
+        if (claw && claw.classList) claw.classList.toggle('is-on', checks[j].checked);
+      }
+
+      // Sticky score card
+      scoreCard.className = 'score-card tone-' + v.tone;
+      verdictPill.className = 'verdict-pill ' + v.tone;
+      verdictPill.textContent = v.label;
+      animateTo(sc.total);
+      var pct = Math.min(100, Math.max(0, (sc.total / 300) * 100));
+      barFill.style.width = pct + '%';
+      barWrap.setAttribute('aria-valuenow', String(sc.total));
+      scoreMeta.textContent = 'Base ' + sc.base + ' · Bonus +' + sc.bonus + ' · Penalty ' + (sc.penalty === 0 ? '0' : '−' + Math.abs(sc.penalty));
+      verdictSub.textContent = v.sub;
+
+      // Result card
+      resultBadge.className = 'result-badge ' + v.tone;
+      resultBadge.textContent = v.label;
+      resultTitle.textContent = v.title;
+      resultSub.textContent = v.sub;
+
+      // Tips
+      tipsList.innerHTML = '';
+      if (sc.ready) {
+        var tipList = E74Core.tips(state, sc, v);
+        if (tipList.length) {
+          for (var t = 0; t < tipList.length; t++) {
+            var li = el('li', 'tip');
+            li.appendChild(el('span', 'tip-num', String(t + 1)));
+            var box = el('div', 'tip-body');
+            box.appendChild(el('div', 'tip-title', tipList[t].title));
+            box.appendChild(el('div', 'tip-detail', tipList[t].detail));
+            li.appendChild(box);
+            tipsList.appendChild(li);
+          }
+        } else {
+          tipsList.appendChild(el('li', 'tip tip-empty', 'You are already collecting every bonus and the top Korean tier — keep your documents ready.'));
+        }
+      } else {
+        tipsList.appendChild(el('li', 'tip tip-empty', 'Pick income, Korean level and age first — then your two fastest score boosts will appear here.'));
+      }
+
+      addBreakdownRows();
+
+      // Share
+      var canShare = sc.ready;
+      shareBtn.disabled = !canShare;
+      sharePreview.textContent = canShare
+        ? E74Core.shareText(sc, v)
+        : 'Your share text will appear here — no personal data included.';
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+    }
+
+    function copyText(text) {
+      return new Promise(function (resolve) {
+        var done = false;
+        function finish(ok) { if (!done) { done = true; resolve(ok); } }
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { fallback(); });
+            return;
+          }
+        } catch (e) {}
+        fallback();
+        function fallback() {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-1000px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            finish(!!ok);
+          } catch (e) { finish(false); }
+        }
+      });
+    }
+
+    form.addEventListener('change', function (e) {
+      var id = e.target && e.target.id;
+      // Mutually exclusive pairs
+      if (id === 'b-central' && e.target.checked) $('b-metro').checked = false;
+      if (id === 'b-metro' && e.target.checked) $('b-central').checked = false;
+      if (id === 'b-service3' && e.target.checked) $('b-service5').checked = false;
+      if (id === 'b-service5' && e.target.checked) $('b-service3').checked = false;
+      render();
+    });
+
+    shareBtn.addEventListener('click', function () {
+      if (!last || !last.sc.ready) return;
+      var text = E74Core.shareText(last.sc, last.v);
+      copyText(text).then(function (ok) {
+        if (ok) {
+          shareBtnLabel.textContent = 'Copied ✓';
+          showToast('Copied! Paste it into your story or chat.');
+          setTimeout(function () { shareBtnLabel.textContent = 'Copy result text to share with friends'; }, 1900);
+        } else {
+          showToast('Could not copy automatically — tap the grey box below the button to copy it.');
+        }
+      });
+    });
+
+    render();
+  })();
+}
+</script>
+</body>
+</html>
