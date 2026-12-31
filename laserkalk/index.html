@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LaserKalk — Rohlinge &amp; Stückkosten-Rechner</title>
-<meta name="description" content="Rohlinge für Lasergravuren nachbestellen und Stückkosten, Verkaufspreise und Gewinn für 10, 25 oder 50 Stück berechnen. Kostenlos und offline nutzbar.">
+<meta name="description" content="Rohlinge für Lasergravuren nachbestellen, Stückkosten, Mindestpreise und Gewinn kalkulieren. Mit Materialvorlagen, Staffelpreisen und CSV-Bestellliste. Kostenlos und offline nutzbar.">
 <link rel="canonical" href="https://hwookhan2-bit.github.io/korea-signal-e74/laserkalk/">
-<meta name="theme-color" content="#1F2933">
+<meta name="theme-color" content="#18212B">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#1F2933;--amber:#D97706;--line:#d8dfe2;--muted:#52616c;--paper:#f3f5f5}
+:root{--ink:#18212B;--amber:#D97706;--line:#d8dfe2;--muted:#52616c;--paper:#f3f5f5}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main,header div{width:min(1120px,92%);margin:auto}
+main,header div{width:min(1240px,92%);margin:auto}
 header{background:var(--ink);color:white;border-bottom:3px solid var(--amber)}
 header div,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 header div{padding:16px 0}
@@ -50,7 +50,7 @@ button:disabled{opacity:.55;cursor:default}
 fieldset{padding:0;margin:18px 0 0;border:none;min-width:0}
 legend{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:750;color:#854600;padding:0;margin-bottom:10px}
 .fields{gap:12px}
-label{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+label{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;overflow-wrap:anywhere}
 .control{display:flex;align-items:center;margin-top:5px;border:1px solid #98a5ad;padding:0 12px 0 0;border-radius:8px;gap:4px;background:white}
 .control:focus-within{outline:2px solid var(--amber);outline-offset:1px}
 .control span{font-size:13px;color:var(--muted);white-space:nowrap}
@@ -76,8 +76,8 @@ details{border-bottom:1px solid var(--line)}
 details p{padding-bottom:16px}
 footer{color:var(--muted)}
 @media(min-width:480px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:1/-1}}
-@media(min-width:850px){.layout{grid-template-columns:1.12fr 1fr;gap:22px}form{grid-column:1;grid-row:1}.results{grid-column:2;grid-row:1;position:sticky;top:12px}}
-@media screen and (max-width:740px){
+@media(min-width:850px){.layout{grid-template-columns:1fr 1.12fr;gap:22px}form{grid-column:1;grid-row:1}.results{grid-column:2;grid-row:1;position:sticky;top:10px}}
+@media screen and (max-width:890px){
 table,tbody,tr,td,th{display:block}thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
 tbody tr{border:1px solid var(--line);border-radius:9px;margin-bottom:10px;overflow:hidden}
 tbody th{background:#1f29330b}td{display:flex;justify-content:space-between;gap:10px;white-space:normal;overflow-wrap:anywhere;padding:8px 12px}td::before{content:attr(data-label);text-align:left;color:var(--muted)}td:last-child{border:0}}
@@ -91,174 +91,378 @@ h1{font-size:20pt;margin-top:10px}.layout{display:grid;grid-template-columns:1fr
 label{display:flex;flex-direction:row;align-items:center;justify-content:space-between;font-size:9pt}
 .control{border:none;margin:0;padding:0}input{width:68px;text-align:right;padding:1px;font-size:9pt}
 .breakdown div,th,td{padding:4px}.tablewrap{overflow:visible}table,.note,footer{font-size:9pt}.panel{break-inside:avoid}}
+body{background:#eef2f4}
+header{background:linear-gradient(110deg,#18212B,#273748)}
+header small{letter-spacing:.06em;font-size:12px}
+.mark{background:#ffae45;transform:rotate(-6deg)}
+.panel{box-shadow:0 5px 16px #18212b07}
+button,.control,select{transition:background .15s,border-color .15s}
+.picks{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:15px}
+.picks button{display:flex;align-items:center;gap:9px;text-align:left;font-size:13px;line-height:1.3;border-color:#ccd4db;padding:10px}
+.picks button:last-child{grid-column:1/-1}
+.picks button[aria-pressed=true]{border-color:var(--amber);background:#fff6e6;box-shadow:inset 0 0 0 1px var(--amber)}
+.sample{width:29px;height:33px;flex:none;border-radius:5px;box-shadow:inset 0 0 0 1px #0001}
+.s0{background:repeating-linear-gradient(83deg,#efce99,#f6dbaa 4px,#dcb880 6px,#ffdfad 8px)}
+.s1{background:repeating-linear-gradient(148deg,#45515b,#303a43 5px,#49545c 8px)}
+.s2{background:repeating-linear-gradient(12deg,#96582a,#c9894d 7px,#8d4c24 10px)}
+.s3{background:linear-gradient(130deg,#a8d2df,#edfaff 44%,#acd7e5 45%,#e5f8ff)}
+.s4{background:linear-gradient(90deg,#6e808a,#edf4f8,#7d919e)}
+fieldset{border-top:1px solid var(--line);padding-top:12px;margin-top:22px}
+legend{padding-right:10px;margin:0}
+select{color:inherit;background:white;border:1px solid #98a5ad;border-radius:8px;padding:11px 8px;font:inherit;width:100%;min-width:0}
+#hint{background:#f3f6f8;padding:10px;border-radius:7px;font-size:13px;margin:12px 0}
+#channel{margin:6px 0 12px}
+.tax{align-items:center;display:flex;flex-direction:row;justify-content:start;gap:8px;margin-top:10px}
+.tax input{width:18px;height:18px;accent-color:var(--amber)}
+.tax:focus-within{outline:2px solid var(--amber)}
+.metrics dd{font-size:clamp(21px,2.2vw,29px);letter-spacing:-.03em}
+.metrics dt,.strip span{font-size:13px}
+.metrics div:last-child{background:#e5f4ed;color:#155d48}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.strip>div{border-radius:9px;padding:12px;border:1px solid var(--line)}
+.strip b{display:block;font-size:20px;overflow-wrap:anywhere}
+.strip .hero{grid-column:1/-1;grid-row:1;margin:0;border:0;padding:16px 18px;background:linear-gradient(115deg,#18212B,#2b4053)}
+.hero strong{font-size:38px}
+#basis{font-size:13px;margin:9px 0 14px}
+#bar{height:15px;border-radius:5px;overflow:hidden;background:#edf1f4;display:flex;margin:10px 0}
+#legend{display:grid;gap:5px 15px;font-size:13px;margin-bottom:16px}
+#legend div{display:flex;align-items:center;gap:6px;min-width:0}
+#legend i{width:9px;height:9px;border-radius:2px;flex:none}
+#legend b{margin-left:auto;overflow-wrap:anywhere;text-align:right;min-width:0}
+.actions{gap:7px}
+.actions button{font-size:13px}
+#save{background:#ffb34f;border-color:#eb9d37}
+#save:hover{background:#ffc571}
+#history{margin:8px 0}
+#historyBox{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
+#historyBox button{padding:8px 14px}
+#historyBox small{display:block;margin-top:7px}
+#summary{scroll-margin-top:12px}
+.jump{display:block;text-align:center;margin-top:16px;color:#824500;font-weight:650}
+#stamp{font-size:13px;color:#536777}
+#tiers td{font-weight:550}
+#tiers td:nth-child(5){color:#884900;font-weight:750}
+#tiers td:last-child{color:#155d48}
+#feedback{color:#285244}
+#headline{font-size:15px}
+#printinfo{display:none}
+#mobileSummary{display:none}
+#mobileSummary:focus-visible{outline:3px solid #efbd79;outline-offset:-4px}
+.tier-select{background:none;border:0;padding:4px 0;font-size:inherit;text-align:left;text-decoration:underline;text-decoration-color:#b77720;text-underline-offset:3px}
+.tier-select:hover{background:none;color:#804200}
+@media print{.tier-select{border:0;text-decoration:none;color:black;padding:0;font:inherit}}
+@media screen and (max-width:849px){
+  main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+  #mobileSummary{display:flex;position:fixed;z-index:20;inset:auto 0 0;align-items:center;justify-content:space-between;gap:12px;padding:11px max(4vw,env(safe-area-inset-right,0px)) calc(11px + env(safe-area-inset-bottom,0px));background:#18212b;color:white;text-decoration:none;box-shadow:0 -4px 24px #18212b25;border-top:2px solid #d97706}
+  #mobileSummary span{display:block;font-size:12px;color:#e9eef2}
+  #mobilePrice{color:#ffbd65;font-size:20px;line-height:1.25}
+  #mobileOrder{text-align:right;font-weight:650;max-width:47%;overflow-wrap:anywhere}
+}
+@media(min-width:520px){#legend{grid-template-columns:1fr 1fr}.picks{grid-template-columns:1fr 1fr}.picks button:last-child{grid-column:1/-1}}
+@media(min-width:850px){.jump{display:none}.results{max-height:calc(100vh - 22px);overflow:auto;scrollbar-width:thin}.layout{gap:18px}}
+@media(max-width:849px){.results{grid-row:1}.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.sample{width:18px}.picks button{padding:9px 6px;gap:5px;font-size:12px}.strip>div{padding:10px}.strip b{font-size:18px}.metrics dt{font-size:12px}.hero strong{font-size:33px}}
+@media print{
+body{background:white}header,.strip .hero{background:white;color:black}
+#inputs,.jump,#stamp,header small,.actions,#manual,#feedback,#mobileSummary,.screen-only{display:none}
+.layout{display:block}.results{max-height:none;overflow:visible;position:static}
+#printinfo{display:block;font-size:9pt;white-space:pre-line;margin:10px 0}
+.metrics{grid-template-columns:repeat(4,1fr)}.metrics dd{font-size:14pt}
+.strip{grid-template-columns:repeat(3,1fr)}.strip .hero{grid-area:auto;padding:8px;border:1px solid #ccc}
+.hero strong{font-size:16pt}.hero small{font-size:8pt}
+#legend{grid-template-columns:repeat(3,1fr);font-size:8pt}#bar,#legend i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.tablewrap{overflow:visible}td,th{white-space:normal}h1{margin-top:4px}.note{margin-top:5px}
+}
 </style>
 </head>
 <body>
-<header><div><span class="brand"><span class="mark" aria-hidden="true">✳</span>LaserKalk</span><small>Für die Laserwerkstatt</small></div></header>
+<header><div><span class="brand"><span class="mark" aria-hidden="true">✳</span>LaserKalk</span><small>Werkstatt · Kalkulation</small></div></header>
 <main>
 <h1>Rohlinge &amp; Stückkosten-Rechner</h1>
-<p>Wie viele Rohlinge fehlen für deinen Auftrag? Und welcher Preis deckt die Kosten und deine Zielmarge?</p>
+<p>Plane den Materialbedarf und kalkuliere deine Preise für Einzelstücke und Serien.</p>
 <div class="layout">
-<section class="panel results" aria-labelledby="resultTitle">
-<h2 id="resultTitle">Deine Kalkulation</h2>
-<div aria-live="polite" aria-atomic="true">
-<div class="hero"><span>Empfohlener Verkaufspreis pro Stück</span><strong id="price">–</strong><small id="quote"></small></div>
+<form class="panel" id="inputs" autocomplete="off" novalidate>
+<div class="row"><h2>Material wählen</h2><button id="reset" type="button">Zurücksetzen</button></div>
+<p class="note">Richtwerte — bitte eigene Einkaufspreise und Bearbeitungszeiten eintragen.</p>
+<div class="picks" id="picks"></div>
+<p id="hint"></p>
+<div id="groups"></div>
+<fieldset><legend>Verkaufskanal und Marge</legend>
+<label for="channel">Gebührenbeispiel</label>
+<select id="channel">
+<option value="12.5">Etsy DE · ca. 12,5 % (Beispiel)</option>
+<option value="3">Shopify / Webshop · ca. 3 %</option>
+<option value="1.5">Direkt / Markt · 0–1,5 % (Vorgabe 1,5 %)</option>
+<option value="custom">Eigene Gebühr</option></select>
+<div class="fields" id="sale"></div>
+<p class="note">Passe die Beispielgebühr an deine tatsächlichen Konditionen an. Bei gebührenfreier Zahlung trägst du 0 ein.</p>
+</fieldset>
+<fieldset><legend>Preisanzeige</legend>
+<label class="tax"><input type="radio" name="vat" id="net" checked>Kleinunternehmer § 19 UStG — ohne USt</label>
+<label class="tax"><input type="radio" name="vat" id="gross">Bruttopreise inkl. 19 % USt</label>
+<p class="note">Reine Anzeigeoption. Im Bruttomodus werden 19 % auf die kalkulierten Nettopreise aufgeschlagen. Kosten, Gebührenbasis und Gewinn bleiben unverändert. Keine Steuerberatung.</p>
+</fieldset>
+<p id="error" role="alert"></p>
+<a class="jump" href="#summary">Zur Kalkulation ↑</a>
+<section id="historyBox">
+<label for="history">Zuletzt gespeichert</label>
+<select id="history"></select>
+<div class="row"><button type="button" id="load">Laden</button><button type="button" id="remove">Eintrag löschen</button></div>
+<small id="storageNote">Bis zu zehn Kalkulationen bleiben in diesem Browser gespeichert.</small>
+</section>
+</form>
+<section class="panel results" id="summary" aria-label="Kalkulation">
+<div class="row"><h2>Deine Kalkulation</h2><span id="stamp"></span></div>
+<p id="headline" class="note"></p>
+<p id="printinfo"></p>
+<div class="strip" aria-live="polite">
+<div><span>Mindestpreis<br>(Break-even)</span><b id="minimum">–</b></div>
+<div class="hero"><span>Empfohlener Preis je Stück</span><strong id="price">–</strong><small id="quote"></small></div>
+<div><span>Rabatt-Untergrenze<br>(halbe Marge)</span><b id="discount">–</b></div>
+</div>
+<p id="basis"></p>
 <dl class="metrics">
-<div><dt>Rohlinge inkl. Ausschuss</dt><dd id="needed">–</dd></div>
+<div><dt>Benötigte Rohlinge (inkl. Ausschuss)</dt><dd id="needed">–</dd></div>
 <div><dt>Nachzubestellen</dt><dd id="order">–</dd></div>
 <div><dt>Gesamt-Stückkosten</dt><dd id="unit">–</dd></div>
-<div><dt>Gewinn im Auftrag¹</dt><dd id="profit">–</dd></div>
+<div><dt>Reingewinn pro Stück¹</dt><dd id="profit">–</dd></div>
 </dl>
+<h3 class="note">Preisanteile je Stück ohne Umsatzsteuer</h3>
+<div id="bar" aria-hidden="true"></div><div id="legend" aria-label="Einzelne Preisanteile in Euro"></div>
+<div class="actions">
+<button id="save">Speichern</button><button id="copy">Ergebnis kopieren</button>
+<button id="csv">CSV-Bestellliste</button><button id="print">Drucken / PDF</button>
 </div>
-<dl class="breakdown">
-<div><dt>Rohlinge gesamt</dt><dd id="material">–</dd></div>
-<div><dt>Versand und Verpackung</dt><dd id="shipping">–</dd></div>
-<div><dt>Maschinenkosten</dt><dd id="machine">–</dd></div>
-<div><dt>Arbeitskosten</dt><dd id="labor">–</dd></div>
-<div><dt>Gesamtkosten vor Gebühren</dt><dd id="total">–</dd></div>
-<div><dt>Plattform- und Zahlungsgebühren</dt><dd id="fees">–</dd></div>
-</dl>
-<div class="actions"><button id="copy" type="button">Ergebnis kopieren</button><button id="print" type="button">Drucken</button></div>
-<p id="feedback" role="status"></p>
-<textarea hidden readonly rows="7" aria-label="Ergebnis zum manuellen Kopieren" id="manual"></textarea>
-<p class="note">¹ Geschätzter Gewinn nach den erfassten Kosten und Gebühren, vor Steuern.</p>
+<p id="feedback" role="status"></p><textarea id="manual" hidden readonly rows="6" aria-label="Text zum Kopieren"></textarea>
+<p class="note"><span class="screen-only">Die kopierte Zusammenfassung enthält deine interne Kalkulation. </span>¹ Geschätzter Gewinn nach den erfassten Kosten und Gebühren, vor Ertragsteuern. Verbrauchsmaterial und anteilige Anschaffungskosten sind im Balken unter „Rohlinge“ enthalten.</p>
+<a class="jump" href="#inputs">Eingaben anpassen ↓</a>
 </section>
-<form class="panel" id="inputs" autocomplete="off" novalidate>
-<div class="row"><h2>Auftragsdaten</h2><button id="reset" type="button">Beispiel laden</button></div>
-<p class="note">Änderungen werden sofort übernommen. Gib Zahlen ohne Tausendertrennzeichen ein.</p>
-<div id="groups"></div>
-<p role="alert" id="error"></p>
-</form>
 </div>
 <section class="panel">
 <h2>Staffelpreis-Vergleich</h2>
-<p class="note">Jede Zeile zeigt einen eigenen Auftrag. Versand und Verpackung fallen jeweils einmal an.</p>
-<div class="tablewrap">
-<table aria-label="Kalkulation für drei Bestellmengen">
-<thead><tr><th scope="col">Menge</th><th scope="col">Rohlinge</th><th scope="col">Gesamtkosten</th><th scope="col">Preis je Stück</th><th scope="col">Angebot gesamt</th><th scope="col">Gewinn¹</th></tr></thead>
-<tbody id="tiers"></tbody>
-</table>
-</div>
-<p class="note">Die Gesamtkosten enthalten Material, Versand, Maschine und Arbeit. Die Verkaufsgebühren sind im empfohlenen Preis und im geschätzten Gewinn berücksichtigt.</p>
+<p class="note" id="tableNote"></p>
+<div class="tablewrap"><table aria-label="Angebote nach Auftragsgröße"><thead><tr>
+<th scope="col">Menge</th><th scope="col">Rohlinge</th><th scope="col">Nachbestellen</th><th scope="col">Stückkosten</th><th scope="col">Preis je Stück</th><th scope="col">Umsatz</th><th scope="col">Gewinn¹</th>
+</tr></thead><tbody id="tiers"></tbody></table></div>
+<p class="note">Klicke auf eine Menge, um sie in die Kalkulation zu übernehmen. Jede Zeile ist ein eigener Auftrag mit demselben Lagerbestand. Die Versandpauschale und die Verpackung für ein Paket fallen jeweils einmal an.</p>
 </section>
 <!-- AFFILIATE_SLOT_LASER -->
-<aside><strong>Vor dem Nachbestellen</strong><p>Vergleiche den Preis pro Rohling einschließlich Versand. Prüfe auch, ob die Packungsgröße zur benötigten Menge passt.</p></aside>
+<aside><strong>Rohlinge und Zubehör auswählen</strong><p>Prüfe vor dem Einkauf die Materialstärke, die Packungsgröße und die Versandkosten. Vergleiche anschließend die Kosten je verwendbarem Rohling.</p></aside>
 <section class="panel faq">
 <h2>Häufige Fragen</h2>
-<details><summary>Wie wird der Ausschuss berücksichtigt?</summary><p>Die Bestellmenge wird durch den erwarteten Anteil verwendbarer Stücke geteilt und auf ganze Rohlinge aufgerundet. Bei 50 Stück und 5 % Ausschuss sind das 53 Rohlinge. Der tatsächliche Bedarf kann abweichen. Laser- und Arbeitszeit gelten pro fertigem Stück. Rechne zusätzliche Zeit für Fehlversuche bei Bedarf in die Minuten ein.</p></details>
-<details><summary>Warum senkt der Lagerbestand die Stückkosten nicht?</summary><p>Auch vorhandene Rohlinge haben einen Einkaufspreis. Deshalb zählen alle benötigten Rohlinge zu den Materialkosten. Der Bestand reduziert nur die Nachbestellmenge. Versand und Verpackung werden als Pauschale auf die fertigen Stücke verteilt. Setze die Pauschale auf 0, wenn sie entfällt.</p></details>
-<details><summary>Wie entsteht der empfohlene Verkaufspreis?</summary><p>Gebühren und Zielmarge beziehen sich auf den Verkaufspreis. Bei 12 % Gebühren und 35 % Marge bleiben 53 % für die Kosten. Der Rechner teilt die ungerundeten Stückkosten durch 0,53 und rundet den Preis auf volle Cent auf. Der geschätzte Gewinn basiert auf diesem Angebotspreis.</p></details>
+<details><summary>Wie viele Rohlinge brauche ich bei Ausschuss?</summary><p>Teile die Bestellmenge durch den erwarteten Anteil brauchbarer Stücke. Bei 50 Stück und 6 % Ausschuss ergibt das 50 geteilt durch 0,94, aufgerundet also 54 Rohlinge. Der tatsächliche Bedarf kann abweichen.</p></details>
+<details><summary>Wie wirkt sich der Lagerbestand aus?</summary><p>Vorhandene Rohlinge verringern die Bestellliste. In die Kalkulation gehen alle benötigten Rohlinge zum angegebenen Einkaufspreis ein. Wenn keine Versandkosten anfallen, setze die Einkaufspauschale auf null.</p></details>
+<details><summary>Wie verteile ich Zeit, Versand und Verpackung?</summary><p>Maschinenzeit und Arbeitszeit gelten je fertigem Stück. Berücksichtige auch Fehlversuche und anteilige Rüstzeiten. Der Rechner verteilt die Anlieferung und ein Versandpaket auf den Auftrag. Für mehrere Pakete trägst du die gesamten Verpackungskosten in das Paketfeld ein.</p></details>
+<details><summary>Was unterscheidet die drei Preise?</summary><p>Der Mindestpreis deckt Kosten und Gebühren. Für die Empfehlung werden die Stückkosten durch den verbleibenden Preisanteil nach Gebühren und Zielmarge geteilt. Die Rabatt-Untergrenze rechnet mit der halben Zielmarge. Alle drei Preise werden auf volle Cent aufgerundet.</p></details>
+<details><summary>Was ändert die Umsatzsteueranzeige?</summary><p>Die Bruttoansicht multipliziert den kalkulierten Stückpreis mit 1,19 und rundet auf Cent. Der angezeigte Bruttoumsatz ergibt sich aus diesem Preis mal Stückzahl. Gebühren und Gewinn werden weiterhin ohne Umsatzsteuer berechnet. Prüfe selbst, auf welche Beträge dein Anbieter Gebühren erhebt.</p></details>
+<details><summary>Wo finde ich gespeicherte Kalkulationen?</summary><p>Wähle unter „Zuletzt gespeichert“ einen Eintrag und klicke auf „Laden“. Die Daten liegen im lokalen Browserspeicher. Im privaten Modus oder beim direkten Öffnen der Datei kann dieser Speicher eingeschränkt sein. Durch das Löschen der Browserdaten können Einträge verloren gehen.</p></details>
 </section>
-<footer>LaserKalk ist eine unverbindliche Kalkulationshilfe. Alle Eingaben bleiben im Browser. Der Rechner enthält keine Angaben zu Laserleistung oder Sicherheitseinstellungen und bietet keine Steuer- oder Rechtsberatung. Umsatzsteuer und Kleinunternehmerregelung werden nicht berücksichtigt.</footer>
-<noscript>Bitte aktiviere JavaScript, um den Rechner zu nutzen.</noscript>
+<footer>LaserKalk dient der unverbindlichen Planung. Alle Berechnungen laufen lokal. Die Materialbeispiele enthalten keine Empfehlungen zu Laserleistung oder Sicherheitseinstellungen. Die Anzeige ersetzt keine Steuer- oder Rechtsberatung und prüft weder die Voraussetzungen des § 19 UStG noch den anwendbaren Steuersatz.</footer>
+<noscript>Bitte aktiviere JavaScript für die Berechnung.</noscript>
 </main>
+<a href="#summary" id="mobileSummary" aria-label="Zur aktuellen Kalkulation springen">
+ <div><span>Empfohlener Stückpreis</span><strong id="mobilePrice">–</strong><span id="mobileTax">ohne USt</span></div>
+ <span id="mobileOrder">–</span>
+</a>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const euro=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
-const num=new Intl.NumberFormat('de-DE');
-const money=cents=>euro.format(cents/100);
-const create=(tag,content)=>{const el=document.createElement(tag);if(content!==undefined)el.textContent=content;return el};
+const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+const fmt=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
+const euro=c=>fmt.format(c/100);
+const dec=n=>String(n).replace('.',',');
+const number=n=>n.toLocaleString('de-DE');
+const presets=[
+ ['Birken-Sperrholz 3 mm','1,80','6','3,5','2','Flach verpacken und die Kanten mit Karton schützen.'],
+ ['Schiefer-Untersetzer','2,20','8','4,5','3','Einzeln polstern und das Paketgewicht prüfen.'],
+ ['Schneidebrett Akazie','8,90','4','8','5','Ecken schützen und die Kartongröße prüfen.'],
+ ['Acryl 3 mm gegossen','3,10','7','4','2,5','Oberflächen mit weichen Zwischenlagen schützen.'],
+ ['Edelstahl-Thermobecher','7,50','5','6','4','Becher gegen Verrutschen sichern und den Deckel separat schützen.']
+];
 const groups=[
-['Menge und Material',[
- ['qty','Bestellmenge','50','Stück',1,1000000],
- ['defect','Ausschussquote','5','%',0,98.99],
- ['stock','Aktueller Lagerbestand','12','Stück',0,10000000],
- ['blank','Einkaufspreis je Rohling','2,40','€',0,1000000],
- ['ship','Versand und Verpackung je Bestellung','6,90','€',0,1000000]]],
-['Maschine und Arbeit',[
- ['laser','Laserzeit pro Stück','4','Min.',0,100000],
- ['rate','Maschinenstundensatz','18','€/h',0,100000],
- ['work','Arbeitszeit pro Stück','3','Min.',0,100000],
- ['wage','Stundensatz für Arbeit','25','€/h',0,100000]]],
-['Verkauf',[
- ['fee','Plattform- und Zahlungsgebühr','12','%',0,99.99],
- ['margin','Zielmarge','35','%',0,99.99]]]];
-for(const [heading,fields] of groups){
- const set=create('fieldset'),grid=create('div');grid.className='fields';
- set.append(create('legend',heading),grid);
- for(const [id,name,value,unit] of fields){
-  const label=create('label',name),box=create('span'),input=create('input');
-  box.className='control';if(id==='ship')label.className='wide';
-  input.id=id;input.type='text';input.inputMode=unit==='Stück'?'numeric':'decimal';
-  input.defaultValue=value;input.value=value;input.required=true;input.setAttribute('aria-describedby','error');
-  box.append(input,create('span',unit));label.append(box);grid.append(label);
- }
- $('groups').append(set);
-}
+ ['Auftrag und Einkauf',[
+ ['qty','Bestellmenge','50','Stück'],['stock','Aktueller Lagerbestand','12','Stück'],
+ ['blank','Einkaufspreis je Rohling','1,80','€'],['defect','Ausschussquote','6','%'],
+ ['ship','Anlieferung inkl. Verpackung je Bestellung','6,90','€'],['pack','Verpackung je Versandpaket','1,20','€'],
+ ['extra','Verbrauchsmaterial und Abschreibung je Stück','0,25','€']]],
+ ['Zeit und Stundensätze',[
+ ['laser','Laserzeit je Stück','3,5','Min.'],['rate','Maschinenstundensatz','18','€/h'],
+ ['work','Arbeitszeit je Stück','2','Min.'],['wage','Stundenlohn','25','€/h']]],
+ ['', [['fee','Plattform- und Zahlungsgebühr','12,5','%'],['margin','Zielmarge','35','%']]]];
 const fields=groups.flatMap(g=>g[1]);
-const keys=['price','quote','needed','order','unit','profit','material','shipping','machine','labor','total','fees'];
-let summary='';
-// Alle Eingaben außer Stückzahlen in Hundertsteln. Zeitkosten in Bruchteilen eines Cents.
-function calculate(q,v){
- const needed=Math.ceil(q*10000/(10000-v.defect));
- const material=needed*v.blank,shipping=v.ship;
- const machineRaw=q*v.laser*v.rate,laborRaw=q*v.work*v.wage;
- const raw=(material+shipping)*6000+machineRaw+laborRaw;
- const divisor=6000*q*(10000-v.fee-v.margin);
- if(!Number.isSafeInteger(raw)||!Number.isSafeInteger(raw*10000)||!Number.isSafeInteger(divisor))throw new Error('Die Beträge sind für eine genaue Berechnung zu groß. Bitte prüfe die Eingaben.');
- const price=Math.ceil(raw*10000/divisor),sales=q*price;
- if(!Number.isSafeInteger(sales*10000))throw new Error('Der Angebotspreis ist zu hoch. Bitte prüfe Kosten, Gebühren und Marge.');
- const fees=sales*v.fee/10000,total=raw/6000;
- return {q,needed,order:Math.max(0,needed-v.stock),material,shipping,machine:machineRaw/6000,labor:laborRaw/6000,total,unit:total/q,price,sales,fees,profit:sales-total-fees};
+for(const [heading,list] of groups){
+ let grid=$('sale');
+ if(heading){const set=el('fieldset');grid=el('div');grid.className='fields';set.append(el('legend',heading),grid);$('groups').append(set)}
+ for(const [id,name,value,unit] of list){
+  const label=el('label',name),box=el('span'),input=el('input');
+  if(id==='extra')label.className='wide';
+  box.className='control';input.id=id;input.type='text';input.inputMode=unit==='Stück'?'numeric':'decimal';
+  input.value=value;input.maxLength=14;input.required=true;input.setAttribute('aria-describedby','error');
+  box.append(input,el('span',unit));label.append(box);grid.append(label);
+ }
 }
-function update(){
- $('feedback').textContent='';$('manual').hidden=true;$('manual').value='';$('error').textContent='';
- $('tiers').replaceChildren();summary='';$('copy').disabled=true;
+let material=0,current=null;
+const buttons=presets.map((p,i)=>{
+ const b=el('button'),art=el('span');b.type='button';art.className='sample s'+i;art.setAttribute('aria-hidden','true');
+ b.append(art,el('span',p[0]));$('picks').append(b);
+ b.onclick=()=>{material=i;['blank','defect','laser','work'].forEach((id,k)=>$(id).value=p[k+1]);update()};
+ return b;
+});
+function read(){
  const v={},errors=[];
- for(const [id,name,,unit,min,max] of fields){
-  const el=$(id),s=el.value.trim(),whole=unit==='Stück';
-  const valid=(whole?/^\d+$/:/^\d+(?:[.,]\d{1,2})?$/).test(s);
-  const n=Number(s.replace(',','.'));
-  const bad=!valid||n<min||n>max;
-  el.setAttribute('aria-invalid',String(bad));
-  if(bad)errors.push(name+' – bitte '+(whole?'eine ganze Zahl':'eine Zahl mit höchstens zwei Nachkommastellen')+' von '+num.format(min)+' bis '+num.format(max)+' eingeben.');
+ for(const [id,name,,unit] of fields){
+  const whole=unit==='Stück',s=$(id).value.trim(),n=Number(s.replace(',','.'));
+  const max=id==='defect'?98.99:unit==='%'?99.99:1000000;
+  const min=id==='qty'?1:0;
+  const bad=!(whole?/^\d+$/:/^\d+(?:[.,]\d{1,2})?$/).test(s)||n<min||n>max;
+  $(id).setAttribute('aria-invalid',String(bad));
+  if(bad)errors.push(name+' – bitte '+(whole?'eine ganze Zahl':'eine Zahl mit maximal zwei Nachkommastellen')+' zwischen '+number(min)+' und '+number(max)+' eingeben.');
   v[id]=whole?n:Math.round(n*100);
  }
  if(!errors.length&&v.fee+v.margin>=10000){
   errors.push('Gebühr und Zielmarge müssen zusammen unter 100 % liegen.');
   for(const id of ['fee','margin'])$(id).setAttribute('aria-invalid','true');
  }
- try{
-  if(errors.length)throw new Error(errors.join(' '));
-  const r=calculate(v.qty,v),tiers=[10,25,50].map(q=>calculate(q,v));
-  for(const key of keys){
-   $(key).textContent=key==='quote'?num.format(r.q)+' Stück · Angebot gesamt '+money(r.sales):
-    ['needed','order'].includes(key)?num.format(r[key]):money(r[key]);
-  }
-  const labels=['Menge','Rohlinge','Gesamtkosten','Preis je Stück','Angebot gesamt','Gewinn¹'];
-  const lines=['LaserKalk – '+num.format(r.q)+' Stück','Rohlinge inkl. Ausschuss: '+num.format(r.needed),
-   'Lagerbestand: '+num.format(v.stock),'Nachzubestellen: '+num.format(r.order),
-   'Gesamtkosten vor Gebühren: '+money(r.total),'Stückkosten: '+money(r.unit),
-   'Verkaufspreis je Stück: '+money(r.price),'Angebot gesamt: '+money(r.sales),
-   'Gebühren: '+money(r.fees),'Geschätzter Gewinn vor Steuern: '+money(r.profit),'',labels.join(' | ')];
-  for(const a of tiers){
-   const tr=create('tr');if(a.q===v.qty)tr.className='active';
-   const values=[a.q+' Stück',num.format(a.needed),money(a.total),money(a.price),money(a.sales),money(a.profit)];
-   values.forEach((value,i)=>{const cell=create(i?'td':'th',value);if(i)cell.dataset.label=labels[i];else cell.scope='row';tr.append(cell)});
-   $('tiers').append(tr);lines.push(values.join(' | '));
-  }
-  lines.push('¹ Geschätzter Gewinn vor Steuern.');summary=lines.join('\n');$('copy').disabled=false;
- }catch(e){
-  for(const key of keys)$(key).textContent='–';
-  $('error').textContent=e.message;$('quote').textContent='Bitte prüfe die Auftragsdaten.';
-  const tr=create('tr'),cell=create('td','Keine gültige Kalkulation.');cell.colSpan=6;tr.append(cell);$('tiers').append(tr);
- }
+ if(errors.length)throw Error(errors.join(' '));
+ return v;
 }
-$('inputs').addEventListener('input',update);
-$('inputs').addEventListener('submit',e=>e.preventDefault());
-$('reset').onclick=()=>{$('inputs').reset();update()};
-$('print').onclick=()=>window.print();
+// Geld in Cent, Prozentsätze in Basispunkten, Zeiten in Hundertstelminuten.
+function calc(q,v,gross){
+ const needed=Math.ceil(q*10000/(10000-v.defect)),order=Math.max(0,needed-v.stock);
+ const raw=(BigInt(needed)*BigInt(v.blank)+BigInt(q)*BigInt(v.extra)+BigInt(v.ship+v.pack))*6000n+
+ BigInt(q)*(BigInt(v.laser)*BigInt(v.rate)+BigInt(v.work)*BigInt(v.wage));
+ const priceAt=twiceMargin=>{
+  const d=6000n*BigInt(q)*BigInt(20000-2*v.fee-twiceMargin);
+  return Number((raw*20000n+d-1n)/d);
+ };
+ const net=priceAt(2*v.margin);
+ if(net*q>1e12)throw Error('Der Auftragswert ist zu groß. Prüfe insbesondere die Mengen und Prozentsätze.');
+ const display=n=>gross?Math.round(n*119/100):n;
+ const unit=Number(raw)/6000/q,fees=net*v.fee/10000,profit=net-unit-fees;
+ const parts=[needed*v.blank/q+v.extra,(v.ship+v.pack)/q,v.laser*v.rate/6000,v.work*v.wage/6000,fees,profit];
+ return {q,needed,order,unit,net,price:display(net),minimum:display(priceAt(0)),discount:display(priceAt(v.margin)),sales:q*display(net),profit,totalProfit:profit*q,parts};
+}
+const colors=['#52677f','#8baabb','#d97706','#ecb954','#816ba1','#177b66'];
+const names=['Rohlinge','Versand & Verpackung','Maschine','Arbeit','Gebühren','Gewinn'];
+const labels=['Menge','Rohlinge','Nachbestellen','Stückkosten','Preis je Stück','Umsatz','Gewinn¹'];
+const output=['minimum','price','discount','needed','order','unit','profit'];
+function update(){
+ current=null;$('feedback').textContent='';$('manual').hidden=true;$('manual').value='';
+ const p=presets[material],gross=$('gross').checked,mode=gross?'inkl. 19 % USt':'ohne USt';
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(material===i)));
+ $('hint').textContent='Versandhinweis: '+p[5];
+ $('headline').textContent=p[0];$('error').textContent='';$('mobileTax').textContent=mode;
+ for(const id of ['bar','legend','tiers'])$(id).replaceChildren();
+ $('tableNote').textContent='Preise und Umsatz '+mode+'. Kosten und Gewinn ohne Umsatzsteuer.';
+ try{
+  const v=read(),r=calc(v.qty,v,gross),tiers=[1,10,25,50,100].map(q=>calc(q,v,gross));
+  $('stamp').textContent=number(v.qty)+' Stück';
+  $('mobileSummary').href='#summary';$('mobileSummary').setAttribute('aria-label','Zur aktuellen Kalkulation springen');$('mobilePrice').textContent=euro(r.price);$('mobileOrder').textContent=number(r.order)+' nachbestellen · Ergebnis ansehen';
+  for(const id of output)$(id).textContent=['needed','order'].includes(id)?number(r[id]):euro(r[id]);
+  $('quote').textContent='Angebot gesamt: '+euro(r.sales)+' · '+mode;
+  $('basis').textContent=(gross?'Netto je Stück: '+euro(r.net)+' · ':'')+'Gewinn im Auftrag: '+euro(r.totalProfit);
+  const inputs=fields.map(([id,name,,unit])=>name+': '+$(id).value.trim()+' '+unit);
+  $('printinfo').textContent=inputs.join(' · ');
+  r.parts.forEach((value,i)=>{
+   const part=el('span'),item=el('div'),dot=el('i');
+   part.style.background=dot.style.background=colors[i];part.style.width=(r.net?Math.max(0,value/r.net*100):0)+'%';
+   $('bar').append(part);item.append(dot,el('span',names[i]),el('b',euro(value)));$('legend').append(item);
+  });
+  for(const a of tiers){
+   const tr=el('tr');if(a.q===v.qty)tr.className='active';
+   [a.q+' Stück',a.needed,a.order,euro(a.unit),euro(a.price),euro(a.sales),euro(a.totalProfit)].forEach((x,i)=>{
+    const cell=el(i?'td':'th',i?x:undefined);
+    if(i){cell.dataset.label=labels[i]}else{
+      cell.scope='row';const button=el('button',x);button.type='button';button.className='tier-select';
+      button.setAttribute('aria-label',x+' in die Kalkulation übernehmen');
+      button.onclick=()=>{$('qty').value=String(a.q);update();$('summary').scrollIntoView({block:'start',behavior:'auto'})};
+      cell.append(button);
+    }
+    tr.append(cell);
+   });$('tiers').append(tr);
+  }
+  const summary=['LaserKalk – Angebotskalkulation',p[0]+' · '+v.qty+' Stück',mode,
+  'Empfohlener Stückpreis: '+euro(r.price),'Angebot gesamt: '+euro(r.sales),'',
+  'Interne Kalkulation','Benötigte Rohlinge: '+r.needed,'Lagerbestand: '+v.stock,'Nachzubestellen: '+r.order,
+  'Stückkosten: '+euro(r.unit),'Mindestpreis: '+euro(r.minimum),'Rabatt-Untergrenze: '+euro(r.discount),
+  'Geschätzter Gewinn vor Ertragsteuern: '+euro(r.totalProfit)].join('\n');
+  current={v,r,summary};
+ }catch(e){
+  $('error').textContent=e.message;$('quote').textContent='Bitte prüfe die Eingaben.';
+  for(const id of output)$(id).textContent='–';
+  for(const id of ['stamp','basis','printinfo'])$(id).textContent='';
+  $('tableNote').textContent='Bitte korrigiere die Auftragsdaten.';
+  $('mobileSummary').href='#inputs';$('mobileSummary').setAttribute('aria-label','Zu den Eingaben springen');$('mobilePrice').textContent='–';$('mobileOrder').textContent='Eingaben prüfen';
+ }
+ for(const id of ['copy','save','csv','print'])$(id).disabled=!current;
+}
+$('inputs').onsubmit=e=>e.preventDefault();
+$('inputs').oninput=e=>{
+ if(e.target.id==='history')return;
+ if(e.target.id==='fee')$('channel').value='custom';
+ if(e.target.id==='channel'&&$('channel').value!=='custom')$('fee').value=dec($('channel').value);
+ update();
+};
+$('reset').onclick=()=>{
+ material=0;fields.forEach(([id,,value])=>$(id).value=value);
+ $('net').checked=true;$('gross').checked=false;$('channel').value='12.5';update();
+};
 $('copy').onclick=async()=>{
- if(!summary)return;
- try{await navigator.clipboard.writeText(summary);$('feedback').textContent='Ergebnis kopiert.'}
+ if(!current)return;
+ const text=current.summary;
+ try{await navigator.clipboard.writeText(text);$('feedback').textContent='Ergebnis kopiert.'}
  catch{
-  const area=$('manual');area.value=summary;area.hidden=false;area.focus();area.select();
-  let done=false;try{done=document.execCommand('copy')}catch{}
-  area.hidden=done;$('feedback').textContent=done?'Ergebnis kopiert.':'Bitte kopiere den markierten Text manuell.';
+  const a=$('manual');a.hidden=false;a.value=text;a.focus();a.select();let done=false;
+  try{done=document.execCommand('copy')}catch{}
+  a.hidden=done;$('feedback').textContent=done?'Ergebnis kopiert.':'Bitte kopiere den markierten Text manuell.';
  }
 };
-update();
+$('print').onclick=()=>window.print();
+$('csv').onclick=()=>{
+ if(!current)return;
+ const {v,r}=current;
+ const csv=['Material;Auftragsmenge;Ausschuss (%);Bedarf;Lagerbestand;Nachzubestellen;Einkaufspreis (EUR);Warenwert Nachbestellung (EUR);Versandhinweis',
+ [presets[material][0],v.qty,dec(v.defect/100),r.needed,v.stock,r.order,dec((v.blank/100).toFixed(2)),dec((r.order*v.blank/100).toFixed(2)),presets[material][5]].join(';')].join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+ const a=el('a');a.download='LaserKalk-Bestellliste-'+v.qty+'.csv';a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+const key='laserkalk.recent.v1';
+function recent(){
+ try{
+  const list=JSON.parse(localStorage.getItem(key)||'[]');
+  return list.filter(x=>x&&Number.isInteger(x.material)&&presets[x.material]&&Array.isArray(x.values)&&x.values.length===fields.length&&x.values.every(s=>typeof s==='string'&&s.length<=14)&&Number.isFinite(x.date)&&Math.abs(x.date)<8.64e15).slice(0,10);
+ }catch{$('storageNote').textContent='Lokaler Speicher ist in diesem Browser nicht verfügbar.';return []}
+}
+let saved=recent();
+function renderHistory(){
+ const select=$('history');select.replaceChildren();
+ if(!saved.length)select.append(el('option','Noch keine Einträge'));
+ saved.forEach((x,i)=>{
+  const option=el('option',new Date(x.date).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+presets[x.material][0]+' · '+x.values[0]+' Stk.');
+  option.value=String(i);select.append(option);
+ });
+ for(const id of ['history','load','remove'])$(id).disabled=!saved.length;
+}
+function persist(list){
+ try{localStorage.setItem(key,JSON.stringify(list));saved=list;renderHistory();return true}
+ catch{$('storageNote').textContent=$('feedback').textContent='Speichern nicht möglich. Prüfe den lokalen Browserspeicher.';return false}
+}
+$('save').onclick=()=>{
+ if(!current)return;
+ const data={date:Date.now(),material,values:fields.map(([id])=>$(id).value.trim()),gross:$('gross').checked,channel:$('channel').value};
+ if(persist([data,...recent()].slice(0,10)))$('feedback').textContent='In diesem Browser gespeichert.';
+};
+$('load').onclick=()=>{
+ const x=saved[Number($('history').value)];if(!x)return;
+ material=x.material;fields.forEach(([id],i)=>$(id).value=x.values[i]);
+ $('gross').checked=!!x.gross;$('net').checked=!x.gross;$('channel').value=x.channel;
+ update();$('storageNote').textContent='Kalkulation geladen.';
+};
+$('remove').onclick=()=>{
+ const i=Number($('history').value);if(!saved[i])return;
+ if(persist(saved.filter((x,j)=>j!==i)))$('storageNote').textContent='Eintrag gelöscht.';
+};
+renderHistory();update();
 </script>
 </body>
 </html>
