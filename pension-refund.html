@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Free educational Korean National Pension lump-sum refund estimator for E-9 and EPS workers. EN, ID, VI.">
+<title>Korea Signal · Pension Refund Checker</title>
+<style>
+:root{color-scheme:light;--navy:#1B2A55;--yellow:#F5C518;--white:#FFFFFF;--gray:#F4F6FA;--ink:#24334e;--muted:#526078;--line:#dce2ec;--focus:#345eaf;--danger:#a02a28;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--gray);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+[hidden]{display:none!important}a{color:var(--navy);text-underline-offset:3px}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.topbar{background:var(--navy);color:var(--white)}.topinner{max-width:760px;margin:auto;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{color:var(--white);font-weight:800;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px}.brandmark{width:12px;height:12px;background:var(--yellow);border-radius:3px;transform:rotate(12deg);display:inline-block}.langs{display:flex;padding:3px;border-radius:10px;background:#ffffff19;gap:3px}
+.lang{border:0;border-radius:7px;background:transparent;color:#fff;padding:7px 11px;font-weight:700;font-size:13px;min-height:38px}.lang[aria-pressed="true"]{background:var(--yellow);color:var(--navy)}
+main{max-width:760px;margin:auto;padding:22px 16px 36px}.hero{background:var(--navy);color:white;border-radius:22px;padding:25px 22px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,6.2vw,40px);line-height:1.12;letter-spacing:-.035em;max-width:600px;margin:0 0 14px}.hero p{margin:0;color:#e8edf8}.hero .line{display:block;width:42px;height:5px;background:var(--yellow);border-radius:8px;margin-bottom:19px}.korean{font-size:13px;font-weight:650;color:var(--yellow);margin-bottom:6px;display:block}.privacy{font-size:13px;display:flex;gap:8px;align-items:center;margin:14px 0 0;color:#e8edf8}.privacy-dot{border:2px solid var(--yellow);width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:16px;box-shadow:0 3px 12px #1b2a5507;min-width:0}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.025em;color:var(--navy);margin:0 0 12px}
+h3{font-size:17px;line-height:1.35;color:var(--navy);margin:0 0 8px}p{margin:0 0 12px}p:last-child{margin-bottom:0}.small,.hint{font-size:13px;line-height:1.55;color:var(--muted)}.hint{display:block;margin:6px 0 0}.soft{background:var(--gray);border:1px solid var(--line);border-radius:12px;padding:13px;margin:13px 0 0}.notice{border-left:4px solid var(--yellow);background:#fffaf0;padding:13px 14px;border-radius:8px;margin-bottom:16px;color:var(--navy)}
+label{display:block;font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px}.field{min-width:0;margin-bottom:17px}input[type=text],input[type=number],input[type=date],select{display:block;width:100%;max-width:100%;min-width:0;border:1px solid #aab5c8;border-radius:10px;background:white;color:var(--ink);min-height:50px;padding:12px;font-size:16px;line-height:1.4}input[type=date]{min-width:0}input[aria-invalid="true"],select[aria-invalid="true"]{border:2px solid var(--danger)}.input-wrap{position:relative}.input-wrap input{padding-right:52px}.input-unit{position:absolute;right:12px;top:13px;color:var(--muted);font-size:14px;pointer-events:none}
+.fields-grid{display:grid;gap:0}.primary,.secondary{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 16px;border-radius:11px;text-decoration:none;text-align:center;font-weight:800;line-height:1.35}.primary{border:2px solid var(--yellow);background:var(--yellow);color:var(--navy)}.primary:hover{background:#f1bd00;border-color:#f1bd00}.secondary{border:1px solid #aab5c8;background:white;color:var(--navy)}.secondary:hover{background:#f4f6fa}.actions{display:grid;gap:9px;margin-top:15px}.error{color:var(--danger);font-weight:650;font-size:14px;margin:10px 0}
+.result-card{border:2px solid var(--navy);padding:0;overflow:hidden}.result-head{background:var(--navy);color:#fff;padding:19px 20px}.result-head h2{color:white;margin-bottom:9px}.result-amount{color:var(--yellow);font-size:clamp(23px,5.4vw,36px);font-weight:850;line-height:1.22;letter-spacing:-.035em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.result-body{padding:18px 20px}.result-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:11px 0}.result-row span:first-child{font-size:14px;color:var(--muted)}.result-row strong{font-size:15px;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.result-row:last-of-type{border:0}.disclaimer{margin-top:10px;background:#fff5d5;color:var(--navy);padding:12px;border-radius:9px;font-weight:650;font-size:14px}.table-wrap{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:8px 5px;text-align:right}th:first-child,td:first-child{text-align:left}thead th{color:var(--navy);font-weight:700;vertical-align:bottom}tbody tr:last-child td{border-bottom:0}
+details{margin-top:14px}summary{color:var(--navy);font-weight:750;cursor:pointer;padding:4px 0}.scenario-label{font-size:15px;margin:15px 0 2px;color:var(--navy);font-weight:700}
+.doc-list{margin:0;padding:0;list-style:none}.doc-list li{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:flex-start}.doc-list li:last-child{border:0}.doc-list input{margin:4px 0 0;width:20px;height:20px;flex:0 0 20px;accent-color:var(--navy)}.doc-list label{margin:0;color:var(--ink);font-weight:500;cursor:pointer;flex:1}.step{padding:13px 0;border-top:1px solid var(--line)}.step:first-of-type{border-top:0;padding-top:3px}.nps-call{background:#fff5d5;border:1px solid #dec267;border-radius:14px;margin-top:15px;padding:15px}.nps-call a{font-weight:850;font-size:24px;color:var(--navy)}.nps-call p{font-size:14px;color:var(--navy);margin:5px 0 0}
+.paid{background:white;border:1px solid var(--line);padding:19px;border-radius:var(--radius);margin-top:16px}.paid-label{font-size:12px;font-weight:750;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}.paid h2{font-size:21px;margin-bottom:6px}.paid p{font-size:14px;color:var(--muted);margin-bottom:15px}.paid a{width:100%}
+.footer{margin-top:21px;color:var(--muted);font-size:13px;padding:0 3px}.footer a{display:inline-block;margin:4px 0}.source-list{padding-left:18px;margin:6px 0 10px}.source-list li{margin:4px 0;overflow-wrap:anywhere}.share-field{margin-top:12px;font-size:14px;overflow-wrap:anywhere}.share-field input{font-size:14px;margin-top:5px}.copy-status{min-height:1.5em;margin-top:7px;color:var(--navy);font-size:14px;font-weight:650}
+@media(min-width:580px){main{padding:30px 24px 48px}.hero{padding:32px}.card{padding:24px}.result-card{padding:0}.result-head,.result-body{padding:24px}.fields-grid{grid-template-columns:1fr 1fr;gap:0 14px}.fields-grid .wide{grid-column:1/-1}.actions{grid-template-columns:1fr 1fr}.paid{padding:24px}.paid a{max-width:300px}}
+@media(print){.topbar,.actions,.paid,.footer .hub-link,.langs,.share-field,.copy-status{display:none!important}body{background:white}.card,.hero{break-inside:avoid;box-shadow:none}.hero,.result-head{background:var(--navy);print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="topinner">
+<a class="brand" href="https://hwookhan2-bit.github.io/korea-signal-e74/" rel="noreferrer"><span class="brandmark" aria-hidden="true"></span>Korea Signal</a>
+<div class="langs" role="group" aria-label="Language">
+<button type="button" class="lang" data-lang="en" aria-pressed="true" lang="en">EN</button>
+<button type="button" class="lang" data-lang="id" aria-pressed="false" lang="id">ID</button>
+<button type="button" class="lang" data-lang="vi" aria-pressed="false" lang="vi">VI</button>
+</div>
+</div>
+</header>
+<main>
+<section class="hero">
+<span class="line" aria-hidden="true"></span><span class="korean" lang="ko">국민연금 반환일시금</span>
+<h1 data-i="title">Pension Refund Checker</h1>
+<p data-i="intro">For E-9 / EPS workers leaving Korea. Estimate the National Pension contributions you may be able to claim.</p>
+<div class="privacy"><span class="privacy-dot" aria-hidden="true"></span><span data-i="privacy">Free · No login · Your inputs stay on this device</span></div>
+</section>
+<section class="card" aria-labelledby="eligibility-heading">
+<h2 id="eligibility-heading" data-i="eligibility">1. Check your situation</h2>
+<div class="notice" data-i="e9note">E-9 periods actually covered by National Pension have a visa-based refund route, regardless of nationality. This does not mean every E-9 worker is enrolled or eligible automatically.</div>
+<label for="country" data-i="nationality">Nationality group / country</label>
+<select id="country" aria-describedby="country-hint country-confirm"></select>
+<span class="hint" id="country-hint" data-i="nationalityHint">Country groups are for reference only, not eligibility categories.</span>
+<div id="country-confirm" class="soft" role="status" data-i="confirmDefault">For all countries, confirm your NPS coverage, paid months, visa history and any reciprocity or social security agreement rules with 1355. Nationality alone does not decide eligibility.</div>
+</section>
+<section class="card" aria-labelledby="estimate-heading">
+<h2 id="estimate-heading" data-i="estimate">2. Estimate your refund</h2>
+<form id="calc-form" novalidate autocomplete="off">
+<div class="fields-grid">
+<div class="field wide">
+<label for="income" data-i="income">Average monthly insured income</label>
+<div class="input-wrap"><input type="text" id="income" inputmode="numeric" placeholder="2,500,000" aria-describedby="income-hint" maxlength="18"><span class="input-unit">KRW</span></div>
+<span class="hint" id="income-hint" data-i="incomeHint">Use your NPS standard monthly income (기준소득월액), not your take-home pay or total gross salary. Actual insured income may be different and is limited by NPS rules.</span>
+</div>
+<div class="field">
+<label for="months" data-i="months">Total contributed months</label>
+<input type="number" id="months" min="1" max="600" step="1" inputmode="numeric" placeholder="36" aria-describedby="months-hint">
+<span id="months-hint" class="hint" data-i="monthsHint">Paid months by departure. Include future months only if you expect to contribute for them.</span>
+</div>
+<div class="field">
+<label for="departure" data-i="departure">Expected departure date</label>
+<input type="date" id="departure" min="1999-02-01" max="2100-12-31" aria-describedby="departure-hint">
+<span id="departure-hint" class="hint" data-i="departureHint">Used to estimate which calendar-year rates apply; not an official departure record.</span>
+</div>
+</div>
+<p class="small" data-i="assumption">The estimator assumes continuous, paid workplace contributions at the same average insured income. It compares ending in the month before departure versus including the departure month. Employment gaps or different insured earnings can change the real result.</p>
+<div id="error" class="error" role="alert" hidden></div>
+<button class="primary" type="submit" data-i="calculate">Calculate estimated refund</button>
+</form>
+</section>
+<section id="result" class="card result-card" aria-labelledby="result-heading" aria-live="polite" hidden>
+<div class="result-head">
+<h2 id="result-heading" data-i="resultTitle">Estimated principal range</h2>
+<div id="range" class="result-amount"></div>
+<p class="small" style="color:#e7edf8;margin:8px 0 0" data-i="beforeInterest">Before NPS interest · not a guaranteed refund</p>
+</div>
+<div class="result-body">
+<div class="result-row"><span data-i="employee">Employee contributions</span><strong id="employee-amount"></strong></div>
+<div class="result-row"><span data-i="employer">Employer contributions</span><strong id="employer-amount"></strong></div>
+<div class="result-row"><span data-i="weighted">Weighted combined rate</span><strong id="weighted-rate"></strong></div>
+<div class="disclaimer" data-i="officialDisclaimer">Rough Estimate Only — Official amount is calculated by National Pension Service (NPS).</div>
+<p class="small" data-i="rangeMeaning" style="margin-top:12px">The range compares two possible final contribution months, not a statistical confidence interval or a minimum/maximum entitlement. If both scenarios use the same rates, the range is one value. Interest is excluded.</p>
+<details id="breakdown">
+<summary data-i="breakdown">Show year-by-year calculation</summary>
+<div id="scenario-a"></div><div id="scenario-b"></div>
+</details>
+</div>
+</section>
+<section class="card" aria-labelledby="formula-heading">
+<h2 id="formula-heading" data-i="formula">How the estimate works</h2>
+<p data-i="formulaText">For each assumed contribution month: insured monthly income × (employee rate + employer rate). Add the amounts across all months. The employer normally pays the same rate for workplace-insured workers.</p>
+<div class="table-wrap">
+<table><thead><tr><th data-i="year">Year</th><th data-i="employee">Employee contributions</th><th data-i="employer">Employer contributions</th><th data-i="combined">Total rate</th></tr></thead><tbody id="rate-table"></tbody></table>
+</div>
+<p class="small" data-i="rateNote">Rates reflect the current law as checked on 31 December 2026. The 2026 rate is 9.5% combined (4.75% each); 2027 is 10% (5% each). Rates rise by 0.5 percentage points per year in total until 2033. The estimator uses 13% thereafter under current law and does not cover years before 1999.</p>
+</section>
+<section class="card" aria-labelledby="docs-heading">
+<h2 id="docs-heading" data-i="documents">3. Prepare your documents</h2>
+<p class="small" data-i="docIntro">Common documents for applying in Korea. Check the latest requirements with NPS.</p>
+<ul class="doc-list">
+<li><input type="checkbox" id="doc1"><label for="doc1" data-i="doc1">Passport (original)</label></li>
+<li><input type="checkbox" id="doc2"><label for="doc2" data-i="doc2">Residence Card / ARC</label></li>
+<li><input type="checkbox" id="doc3"><label for="doc3" data-i="doc3">Proof of a bank account in your own name (bankbook copy or statement)</label></li>
+<li><input type="checkbox" id="doc4"><label for="doc4" data-i="doc4">Flight ticket or proof of departure within one month of application</label></li>
+<li><input type="checkbox" id="doc5"><label for="doc5" data-i="doc5">NPS lump-sum refund claim form</label></li>
+</ul>
+<div class="soft small" data-i="docsAbroad">Applying from abroad may also require an overseas remittance form, notarization, translation, Apostille/consular authentication or a power of attorney. Ask NPS which documents apply to you.</div>
+</section>
+<section class="card" aria-labelledby="when-heading">
+<h2 id="when-heading" data-i="when">4. When and where to apply</h2>
+<div class="step"><h3 data-i="before">Before leaving Korea</h3><p data-i="beforeText">With proof of departure within one month, apply at a local NPS office. Payment normally requires confirmation that you have left Korea. Ask NPS about bank transfer.</p></div>
+<div class="step"><h3 data-i="airport">Incheon Airport payment</h3><p data-i="airportText">If eligible, request airport payment in advance at a local NPS office within one month before departure (not only at the airport on departure day). Your employer must report loss of coverage by the day before departure. Airport service is subject to flight times, operating days and other conditions; provide a backup bank account. Confirm availability with NPS first.</p></div>
+<div class="step"><h3 data-i="home">After returning home</h3><p data-i="homeText">You may apply by post from abroad, through an authorized representative in Korea, or through a participating home-country institution where available. Do not delay: the general claim deadline is five years from entitlement. Ask NPS about your case and any exceptions.</p></div>
+<div class="nps-call"><h3 data-i="npsTitle">NPS Call Center: 1355 (foreign language support)</h3><a href="tel:1355" aria-label="NPS 1355">1355</a><p data-i="npsHours">In Korea: weekdays 09:00–18:00, paid call. Ask for foreign-language assistance and availability. From overseas: +82-63-713-6900.</p></div>
+</section>
+<section class="card" aria-labelledby="share-heading">
+<h2 id="share-heading" data-i="shareHeading">Share this free tool</h2>
+<p class="small" data-i="shareHint">Only the public page URL is copied. Your country, income, dates and results are never included.</p>
+<div class="actions">
+<button type="button" class="primary" id="share" data-i="share">Copy tool link</button>
+<a class="secondary" href="https://hwookhan2-bit.github.io/korea-signal-e74/" rel="noreferrer" data-i="hub">All free Korea Signal tools</a>
+</div>
+<div id="share-fallback" class="share-field" hidden><label for="share-url" data-i="manualCopy">Copy this public URL manually:</label><input type="text" id="share-url" readonly autocomplete="off"></div>
+<div class="copy-status" id="copy-status" role="status" aria-live="polite"></div>
+</section>
+<aside class="paid" aria-labelledby="paid-heading">
+<div class="paid-label" data-i="paidLabel">OPTIONAL PAID GUIDE</div>
+<h2 id="paid-heading" data-i="paidTitle">Paycheck & Exit Money Guide 2027</h2>
+<p data-i="paidText">A paid educational guide for workers who want to review their pay and money before leaving Korea. This is separate from the free calculator.</p>
+<a class="primary" href="https://hwookhan.gumroad.com/l/paycheck-exit-money-guide-2027" target="_blank" rel="noopener noreferrer">English PDF · $9</a>
+</aside>
+<footer class="footer">
+<p data-i="footer">Korea Signal is independent and is not an official NPS, government or legal service. This tool does not determine eligibility or claim amounts. No login, storage, analytics, or automatic data transmission.</p>
+<details><summary data-i="sources">Official sources (checked 31 Dec 2026)</summary>
+<ul class="source-list">
+<li><a href="https://www.nps.or.kr/eng/ntnlpnsplan/frgnrlpsmrfnd/getOHAI0015M0.do?menuId=MN24001368" target="_blank" rel="noopener noreferrer" data-i="sourceRefund">NPS — Foreigners and lump-sum refund (English)</a></li>
+<li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001108" target="_blank" rel="noopener noreferrer" data-i="sourceRates">NPS — Workplace contribution rates (Korean)</a></li>
+<li><a href="https://www.nps.or.kr/pbcpgdnc/ognzprsn/getOHAG0012M0.do" target="_blank" rel="noopener noreferrer" data-i="sourceContact">NPS — Contact and consultation centers</a></li>
+</ul>
+</details>
+<p><a class="hub-link" href="https://hwookhan2-bit.github.io/korea-signal-e74/" rel="noreferrer" data-i="back">← Back to Korea Signal</a></p>
+</footer>
+</main>
+<noscript><p style="padding:16px">JavaScript is required for this offline calculator. / JavaScript diperlukan untuk kalkulator ini. / Cần bật JavaScript để sử dụng công cụ.</p></noscript>
+<script>
+"use strict";
+const PUBLIC_URL = "https://hwookhan2-bit.github.io/korea-signal-e74/pension-refund.html";
+const $ = id => document.getElementById(id);
+const L = {
+en:{
+title:"Pension Refund Checker",intro:"For E-9 / EPS workers leaving Korea. Estimate the National Pension contributions you may be able to claim.",privacy:"Free · No login · Your inputs stay on this device",
+eligibility:"1. Check your situation",e9note:"E-9 periods actually covered by National Pension have a visa-based refund route, regardless of nationality. This does not mean every E-9 worker is enrolled or eligible automatically.",nationality:"Nationality group / country",nationalityHint:"Country groups are for reference only, not eligibility categories.",confirmDefault:"For all countries, confirm your NPS coverage, paid months, visa history and any reciprocity or social security agreement rules with 1355. Nationality alone does not decide eligibility.",confirmCountry:"{country}: Confirm your actual coverage, paid months and visa history. For non-E-9 insured periods or exemptions, reciprocity and social security agreements may affect the rules. Ask NPS 1355; this tool does not confirm entitlement.",
+estimate:"2. Estimate your refund",income:"Average monthly insured income",incomeHint:"Use your NPS standard monthly income (기준소득월액), not your take-home pay or total gross salary. Actual insured income may be different and is limited by NPS rules.",months:"Total contributed months",monthsHint:"Paid months by departure. Include future months only if you expect to contribute for them.",departure:"Expected departure date",departureHint:"Used to estimate which calendar-year rates apply; not an official departure record.",assumption:"The estimator assumes continuous, paid workplace contributions at the same average insured income. It compares ending in the month before departure versus including the departure month. Employment gaps or different insured earnings can change the real result.",calculate:"Calculate estimated refund",
+resultTitle:"Estimated principal range",beforeInterest:"Before NPS interest · not a guaranteed refund",employee:"Employee contributions",employer:"Employer contributions",weighted:"Weighted combined rate",officialDisclaimer:"Rough Estimate Only — Official amount is calculated by National Pension Service (NPS).",rangeMeaning:"The range compares two possible final contribution months, not a statistical confidence interval or a minimum/maximum entitlement. If both scenarios use the same rates, the range is one value. Interest is excluded.",breakdown:"Show year-by-year calculation",
+formula:"How the estimate works",formulaText:"For each assumed contribution month: insured monthly income × (employee rate + employer rate). Add the amounts across all months. The employer normally pays the same rate for workplace-insured workers.",year:"Year",combined:"Total rate",rateNote:"Rates reflect the current law as checked on 31 December 2026. The 2026 rate is 9.5% combined (4.75% each); 2027 is 10% (5% each). Rates rise by 0.5 percentage points per year in total until 2033. The estimator uses 13% thereafter under current law and does not cover years before 1999.",
+documents:"3. Prepare your documents",docIntro:"Common documents for applying in Korea. Check the latest requirements with NPS.",doc1:"Passport (original)",doc2:"Residence Card / ARC",doc3:"Proof of a bank account in your own name (bankbook copy or statement)",doc4:"Flight ticket or proof of departure within one month of application",doc5:"NPS lump-sum refund claim form",docsAbroad:"Applying from abroad may also require an overseas remittance form, notarization, translation, Apostille/consular authentication or a power of attorney. Ask NPS which documents apply to you.",
+when:"4. When and where to apply",before:"Before leaving Korea",beforeText:"With proof of departure within one month, apply at a local NPS office. Payment normally requires confirmation that you have left Korea. Ask NPS about bank transfer.",airport:"Incheon Airport payment",airportText:"If eligible, request airport payment in advance at a local NPS office within one month before departure (not only at the airport on departure day). Your employer must report loss of coverage by the day before departure. Airport service is subject to flight times, operating days and other conditions; provide a backup bank account. Confirm availability with NPS first.",home:"After returning home",homeText:"You may apply by post from abroad, through an authorized representative in Korea, or through a participating home-country institution where available. Do not delay: the general claim deadline is five years from entitlement. Ask NPS about your case and any exceptions.",npsTitle:"NPS Call Center: 1355 (foreign language support)",npsHours:"In Korea: weekdays 09:00–18:00, paid call. Ask for foreign-language assistance and availability. From overseas: +82-63-713-6900.",
+shareHeading:"Share this free tool",shareHint:"Only the public page URL is copied. Your country, income, dates and results are never included.",share:"Copy tool link",hub:"All free Korea Signal tools",manualCopy:"Copy this public URL manually:",copied:"Link copied.",copyError:"Automatic copying is unavailable. Copy the public URL below.",paidLabel:"OPTIONAL PAID GUIDE",paidTitle:"Paycheck & Exit Money Guide 2027",paidText:"A paid educational guide for workers who want to review their pay and money before leaving Korea. This is separate from the free calculator.",
+footer:"Korea Signal is independent and is not an official NPS, government or legal service. This tool does not determine eligibility or claim amounts. No login, storage, analytics, or automatic data transmission.",sources:"Official sources (checked 31 Dec 2026)",sourceRefund:"NPS — Foreigners and lump-sum refund (English)",sourceRates:"NPS — Workplace contribution rates (Korean)",sourceContact:"NPS — Contact and consultation centers",back:"← Back to Korea Signal",
+selectCountry:"Select your country",seAsia:"Southeast Asia",southAsia:"South Asia",centralAsia:"Central / East Asia",otherGroup:"Other / not listed",other:"Other country / prefer not to say",
+incomeError:"Enter a positive whole amount in KRW, using digits and optional commas or spaces.",monthsError:"Enter a whole number of contributed months from 1 to 600.",dateError:"Enter a valid departure date between February 1999 and December 2100.",historyError:"The assumed contribution period includes a month before 1999. This estimator cannot calculate that period.",
+scenarioA:"Scenario A: final paid month before departure month",scenarioB:"Scenario B: including departure month",monthsCol:"Months",principal:"Principal (KRW)",through:"1999–2025",after:"2033 onward"
+},
+id:{
+title:"Cek Pengembalian Iuran Pensiun",intro:"Untuk pekerja E-9 / EPS yang akan meninggalkan Korea. Hitung perkiraan iuran pensiun nasional yang mungkin bisa kamu klaim.",privacy:"Gratis · Tanpa login · Data tetap di perangkatmu",
+eligibility:"1. Cek situasimu",e9note:"Masa kepesertaan pensiun nasional saat menggunakan visa E-9 memiliki jalur pencairan sekaligus berdasarkan visa, tanpa membedakan kewarganegaraan. Namun, tidak semua pekerja E-9 otomatis terdaftar atau berhak.",nationality:"Kelompok negara / kewarganegaraan",nationalityHint:"Pengelompokan negara hanya untuk referensi, bukan kategori kelayakan.",confirmDefault:"Untuk semua negara, konfirmasi status kepesertaan NPS, bulan iuran yang dibayar, riwayat visa, serta aturan timbal balik atau perjanjian jaminan sosial ke 1355. Kewarganegaraan saja tidak menentukan hak.",confirmCountry:"{country}: Konfirmasi kepesertaan, jumlah bulan iuran yang dibayar, dan riwayat visa. Untuk masa kepesertaan selain E-9 atau pengecualian, aturan timbal balik dan perjanjian jaminan sosial dapat berpengaruh. Tanyakan ke NPS 1355; alat ini tidak memastikan hak pencairan.",
+estimate:"2. Hitung perkiraan pengembalian",income:"Rata-rata penghasilan bulanan dasar iuran",incomeHint:"Gunakan penghasilan bulanan yang dijadikan dasar iuran NPS (기준소득월액), bukan gaji bersih atau seluruh gaji kotor. Nilai dasar iuran bisa berbeda dan mengikuti batas NPS.",months:"Total bulan iuran",monthsHint:"Bulan iuran yang dibayar hingga keberangkatan. Sertakan bulan mendatang hanya jika diperkirakan akan dibayar.",departure:"Perkiraan tanggal keberangkatan",departureHint:"Untuk memperkirakan tarif iuran per tahun kalender, bukan catatan keberangkatan resmi.",assumption:"Perhitungan mengasumsikan iuran pekerja di tempat kerja dibayar terus-menerus dengan rata-rata penghasilan dasar iuran yang sama. Hasil membandingkan bulan terakhir sebelum bulan keberangkatan dengan skenario yang mencakup bulan keberangkatan. Jeda kerja atau penghasilan dasar iuran yang berbeda dapat mengubah hasil sebenarnya.",calculate:"Hitung perkiraan pengembalian",
+resultTitle:"Perkiraan kisaran pokok iuran",beforeInterest:"Belum termasuk bunga NPS · bukan jaminan pencairan",employee:"Iuran pekerja",employer:"Iuran perusahaan",weighted:"Tarif total rata-rata tertimbang",officialDisclaimer:"Hanya perkiraan kasar — jumlah resmi dihitung oleh National Pension Service (NPS).",rangeMeaning:"Kisaran membandingkan dua kemungkinan bulan iuran terakhir, bukan rentang keyakinan statistik atau hak minimum/maksimum. Jika kedua skenario memakai tarif yang sama, hasilnya satu nilai. Bunga tidak dihitung.",breakdown:"Lihat perhitungan per tahun",
+formula:"Cara perhitungan",formulaText:"Untuk setiap bulan yang diasumsikan: penghasilan bulanan dasar iuran × (tarif pekerja + tarif perusahaan). Jumlahkan semua bulan. Untuk peserta melalui tempat kerja, perusahaan biasanya membayar tarif yang sama.",year:"Tahun",combined:"Tarif total",rateNote:"Tarif mengikuti aturan yang diperiksa pada 31 Desember 2026. Tahun 2026 total 9,5% (masing-masing 4,75%); 2027 total 10% (masing-masing 5%). Tarif total naik 0,5 poin persentase per tahun hingga 2033. Setelah itu perhitungan memakai 13% sesuai aturan saat ini. Tahun sebelum 1999 tidak dihitung.",
+documents:"3. Siapkan dokumen",docIntro:"Dokumen umum untuk mengajukan klaim di Korea. Konfirmasi persyaratan terbaru ke NPS.",doc1:"Paspor asli",doc2:"Kartu izin tinggal / ARC",doc3:"Bukti rekening bank atas nama sendiri (salinan buku tabungan atau rekening koran)",doc4:"Tiket pesawat atau bukti keberangkatan dalam satu bulan sejak pengajuan",doc5:"Formulir permohonan pengembalian iuran sekaligus NPS",docsAbroad:"Pengajuan dari luar Korea mungkin juga memerlukan formulir transfer internasional, legalisasi notaris, terjemahan, Apostille/legalisasi konsuler atau surat kuasa. Tanyakan dokumen yang berlaku untuk kasusmu ke NPS.",
+when:"4. Kapan dan di mana mengajukan",before:"Sebelum meninggalkan Korea",beforeText:"Jika memiliki bukti keberangkatan dalam satu bulan, ajukan klaim di kantor NPS setempat. Pembayaran biasanya memerlukan konfirmasi bahwa kamu sudah meninggalkan Korea. Tanyakan opsi transfer bank ke NPS.",airport:"Pembayaran di Bandara Incheon",airportText:"Jika memenuhi syarat, ajukan pilihan pembayaran bandara terlebih dahulu di kantor NPS setempat dalam satu bulan sebelum keberangkatan, bukan baru datang ke bandara pada hari keberangkatan. Perusahaan harus melaporkan berakhirnya kepesertaan paling lambat sehari sebelum berangkat. Layanan bergantung pada jam penerbangan, hari operasional dan syarat lain; siapkan rekening cadangan. Konfirmasi ke NPS.",home:"Setelah kembali ke negara asal",homeText:"Klaim dapat diajukan lewat pos dari luar Korea, melalui kuasa di Korea, atau lembaga negara asal yang bekerja sama jika tersedia. Jangan menunda: batas umum pengajuan adalah lima tahun sejak hak muncul. Tanyakan kasus dan pengecualianmu ke NPS.",npsTitle:"Pusat layanan NPS: 1355 (bantuan bahasa asing)",npsHours:"Di Korea: hari kerja 09.00–18.00, panggilan berbayar. Tanyakan bantuan bahasa asing dan ketersediaannya. Dari luar Korea: +82-63-713-6900.",
+shareHeading:"Bagikan alat gratis ini",shareHint:"Hanya tautan halaman publik yang disalin. Negara, penghasilan, tanggal, dan hasil tidak disertakan.",share:"Salin tautan alat",hub:"Semua alat gratis Korea Signal",manualCopy:"Salin tautan publik ini secara manual:",copied:"Tautan disalin.",copyError:"Salin otomatis tidak tersedia. Salin tautan publik di bawah.",paidLabel:"PANDUAN BERBAYAR OPSIONAL",paidTitle:"Paycheck & Exit Money Guide 2027",paidText:"Panduan edukatif berbayar bagi pekerja yang ingin meninjau gaji dan keuangan sebelum pulang dari Korea. Terpisah dari kalkulator gratis ini.",
+footer:"Korea Signal bersifat independen, bukan layanan resmi NPS, pemerintah, atau hukum. Alat ini tidak menentukan hak atau nominal klaim. Tanpa login, penyimpanan, analitik, atau pengiriman data otomatis.",sources:"Sumber resmi (diperiksa 31 Des 2026)",sourceRefund:"NPS — Pengembalian iuran sekaligus untuk warga asing (Inggris)",sourceRates:"NPS — Tarif iuran peserta di tempat kerja (Korea)",sourceContact:"NPS — Kontak dan pusat konsultasi",back:"← Kembali ke Korea Signal",
+selectCountry:"Pilih negara",seAsia:"Asia Tenggara",southAsia:"Asia Selatan",centralAsia:"Asia Tengah / Timur",otherGroup:"Lainnya / tidak tercantum",other:"Negara lain / tidak ingin menjawab",
+incomeError:"Masukkan nominal KRW bulat positif, dengan angka dan koma atau spasi jika perlu.",monthsError:"Masukkan jumlah bulan iuran bulat antara 1 dan 600.",dateError:"Masukkan tanggal keberangkatan yang valid antara Februari 1999 dan Desember 2100.",historyError:"Periode iuran yang diasumsikan mencakup bulan sebelum 1999. Alat ini tidak menghitung periode tersebut.",
+scenarioA:"Skenario A: bulan iuran terakhir sebelum bulan keberangkatan",scenarioB:"Skenario B: termasuk bulan keberangkatan",monthsCol:"Bulan",principal:"Pokok (KRW)",through:"1999–2025",after:"Mulai 2033"
+},
+vi:{
+title:"Kiểm tra hoàn trả bảo hiểm hưu trí",intro:"Dành cho người lao động E-9 / EPS sắp rời Hàn Quốc. Ước tính khoản đóng bảo hiểm hưu trí quốc gia có thể được nhận lại.",privacy:"Miễn phí · Không đăng nhập · Dữ liệu chỉ ở trên thiết bị",
+eligibility:"1. Kiểm tra trường hợp của bạn",e9note:"Thời gian thực tế tham gia bảo hiểm hưu trí quốc gia bằng visa E-9 có diện nhận hoàn trả một lần theo loại visa, không phân biệt quốc tịch. Tuy nhiên, không phải mọi lao động E-9 đều tự động tham gia hoặc đủ điều kiện.",nationality:"Nhóm quốc gia / quốc tịch",nationalityHint:"Nhóm quốc gia chỉ để tham khảo, không phải nhóm xác định điều kiện.",confirmDefault:"Với mọi quốc gia, hãy xác nhận tình trạng tham gia NPS, số tháng đã đóng, lịch sử visa, quy định có đi có lại và hiệp định an sinh xã hội tại 1355. Quốc tịch không phải yếu tố duy nhất quyết định quyền hưởng.",confirmCountry:"{country}: Hãy xác nhận tình trạng tham gia, số tháng đã đóng và lịch sử visa. Với thời gian tham gia không thuộc E-9 hoặc trường hợp miễn đóng, quy định có đi có lại và hiệp định an sinh xã hội có thể ảnh hưởng. Hỏi NPS qua 1355; công cụ này không xác nhận quyền hưởng.",
+estimate:"2. Ước tính số tiền hoàn trả",income:"Thu nhập bình quân tháng làm căn cứ đóng",incomeHint:"Dùng mức thu nhập tháng làm căn cứ đóng NPS (기준소득월액), không phải lương thực nhận hay toàn bộ lương trước khấu trừ. Mức này có thể khác và chịu giới hạn của NPS.",months:"Tổng số tháng đóng bảo hiểm",monthsHint:"Số tháng đóng tính đến khi xuất cảnh. Chỉ tính thêm các tháng tương lai nếu dự kiến sẽ đóng.",departure:"Ngày xuất cảnh dự kiến",departureHint:"Dùng để ước tính tỷ lệ đóng theo năm dương lịch, không phải thông tin xuất cảnh chính thức.",assumption:"Công cụ giả định các tháng đóng bảo hiểm tại nơi làm việc liên tục, đã thanh toán và có cùng mức thu nhập bình quân làm căn cứ đóng. So sánh trường hợp kết thúc trước tháng xuất cảnh với trường hợp tính cả tháng xuất cảnh. Thời gian gián đoạn hoặc mức thu nhập khác nhau có thể làm kết quả thực tế thay đổi.",calculate:"Tính khoản hoàn trả dự kiến",
+resultTitle:"Khoảng tiền gốc ước tính",beforeInterest:"Chưa tính lãi NPS · không bảo đảm được hoàn trả",employee:"Phần người lao động đóng",employer:"Phần doanh nghiệp đóng",weighted:"Tỷ lệ đóng tổng bình quân gia quyền",officialDisclaimer:"Chỉ là ước tính sơ bộ — số tiền chính thức do Cơ quan Hưu trí Quốc gia (NPS) tính.",rangeMeaning:"Khoảng kết quả so sánh hai khả năng về tháng đóng cuối cùng, không phải khoảng tin cậy thống kê hay mức quyền lợi tối thiểu/tối đa. Nếu hai trường hợp cùng tỷ lệ đóng, kết quả là một giá trị. Chưa tính lãi.",breakdown:"Xem cách tính theo từng năm",
+formula:"Cách tính ước tính",formulaText:"Với mỗi tháng đóng giả định: thu nhập tháng làm căn cứ đóng × (tỷ lệ người lao động + tỷ lệ doanh nghiệp). Cộng tất cả các tháng. Với người tham gia qua nơi làm việc, doanh nghiệp thường đóng theo tỷ lệ bằng người lao động.",year:"Năm",combined:"Tỷ lệ tổng",rateNote:"Tỷ lệ theo quy định được kiểm tra ngày 31/12/2026. Năm 2026 tổng 9,5% (mỗi bên 4,75%); năm 2027 là 10% (mỗi bên 5%). Tỷ lệ tổng tăng 0,5 điểm phần trăm mỗi năm đến năm 2033. Sau đó công cụ dùng 13% theo quy định hiện tại. Không tính thời gian trước năm 1999.",
+documents:"3. Chuẩn bị giấy tờ",docIntro:"Giấy tờ thường cần khi nộp hồ sơ tại Hàn Quốc. Hãy xác nhận yêu cầu mới nhất với NPS.",doc1:"Hộ chiếu (bản gốc)",doc2:"Thẻ cư trú / ARC",doc3:"Giấy tờ chứng minh tài khoản ngân hàng đứng tên bạn (bản sao sổ tài khoản hoặc sao kê)",doc4:"Vé máy bay hoặc giấy tờ chứng minh sẽ xuất cảnh trong vòng một tháng kể từ khi nộp hồ sơ",doc5:"Đơn đề nghị hoàn trả một lần của NPS",docsAbroad:"Nộp hồ sơ từ nước ngoài có thể cần thêm đơn chuyển tiền quốc tế, công chứng, bản dịch, Apostille/chứng nhận lãnh sự hoặc giấy ủy quyền. Hãy hỏi NPS về giấy tờ áp dụng cho trường hợp của bạn.",
+when:"4. Khi nào và nộp ở đâu",before:"Trước khi rời Hàn Quốc",beforeText:"Nếu có giấy tờ chứng minh sẽ xuất cảnh trong vòng một tháng, bạn có thể nộp hồ sơ tại văn phòng NPS địa phương. Việc chi trả thường cần xác nhận bạn đã rời Hàn Quốc. Hỏi NPS về chuyển khoản ngân hàng.",airport:"Nhận tiền tại sân bay Incheon",airportText:"Nếu đủ điều kiện, hãy đăng ký nhận tiền tại sân bay trước tại văn phòng NPS địa phương trong vòng một tháng trước khi xuất cảnh, không phải chỉ đến sân bay vào ngày bay. Chủ lao động phải báo chấm dứt tham gia chậm nhất một ngày trước khi xuất cảnh. Dịch vụ phụ thuộc vào giờ bay, ngày làm việc và điều kiện khác; hãy cung cấp tài khoản ngân hàng dự phòng. Xác nhận trước với NPS.",home:"Sau khi về nước",homeText:"Bạn có thể nộp qua bưu điện từ nước ngoài, qua người được ủy quyền ở Hàn Quốc hoặc cơ quan tại nước mình có hợp tác, nếu có. Đừng trì hoãn: thời hạn yêu cầu chung là năm năm kể từ khi phát sinh quyền hưởng. Hỏi NPS về trường hợp và ngoại lệ.",npsTitle:"Tổng đài NPS: 1355 (hỗ trợ ngoại ngữ)",npsHours:"Tại Hàn Quốc: ngày làm việc 09:00–18:00, cuộc gọi tính phí. Hãy hỏi về hỗ trợ ngoại ngữ và thời gian phục vụ. Từ nước ngoài: +82-63-713-6900.",
+shareHeading:"Chia sẻ công cụ miễn phí",shareHint:"Chỉ sao chép đường dẫn công khai. Không kèm quốc tịch, thu nhập, ngày tháng hoặc kết quả.",share:"Sao chép đường dẫn",hub:"Tất cả công cụ miễn phí Korea Signal",manualCopy:"Sao chép thủ công đường dẫn công khai này:",copied:"Đã sao chép đường dẫn.",copyError:"Không thể tự động sao chép. Hãy sao chép đường dẫn công khai bên dưới.",paidLabel:"TÀI LIỆU TRẢ PHÍ TÙY CHỌN",paidTitle:"Paycheck & Exit Money Guide 2027",paidText:"Tài liệu giáo dục trả phí dành cho người lao động muốn kiểm tra tiền lương và tài chính trước khi rời Hàn Quốc. Tách biệt với công cụ tính miễn phí này.",
+footer:"Korea Signal là dịch vụ độc lập, không phải dịch vụ chính thức của NPS, chính phủ hoặc tư vấn pháp lý. Công cụ không xác định quyền hưởng hay số tiền yêu cầu. Không đăng nhập, lưu trữ, phân tích truy cập hoặc tự động truyền dữ liệu.",sources:"Nguồn chính thức (kiểm tra 31/12/2026)",sourceRefund:"NPS — Hoàn trả một lần cho người nước ngoài (tiếng Anh)",sourceRates:"NPS — Tỷ lệ đóng qua nơi làm việc (tiếng Hàn)",sourceContact:"NPS — Liên hệ và trung tâm tư vấn",back:"← Trở về Korea Signal",
+selectCountry:"Chọn quốc gia",seAsia:"Đông Nam Á",southAsia:"Nam Á",centralAsia:"Trung Á / Đông Á",otherGroup:"Khác / không có trong danh sách",other:"Quốc gia khác / không muốn trả lời",
+incomeError:"Nhập số nguyên dương bằng KRW, dùng chữ số và dấu phẩy hoặc khoảng trắng nếu cần.",monthsError:"Nhập số tháng đóng là số nguyên từ 1 đến 600.",dateError:"Nhập ngày xuất cảnh hợp lệ từ tháng 2/1999 đến tháng 12/2100.",historyError:"Thời gian đóng giả định có tháng trước năm 1999. Công cụ này không tính giai đoạn đó.",
+scenarioA:"Trường hợp A: tháng đóng cuối trước tháng xuất cảnh",scenarioB:"Trường hợp B: tính cả tháng xuất cảnh",monthsCol:"Số tháng",principal:"Tiền gốc (KRW)",through:"1999–2025",after:"Từ 2033"
+}
+};
+const countryGroups = [
+{key:"seAsia",countries:["ID","VN","PH","TH","MM","KH","LA","TL","MY"]},
+{key:"southAsia",countries:["NP","LK","BD","PK","IN"]},
+{key:"centralAsia",countries:["UZ","KG","MN","KZ","CN"]},
+{key:"otherGroup",countries:["other"]}
+];
+const countryNames = {
+ID:["Indonesia","Indonesia","Indonesia"],VN:["Vietnam","Vietnam","Việt Nam"],PH:["Philippines","Filipina","Philippines"],TH:["Thailand","Thailand","Thái Lan"],MM:["Myanmar","Myanmar","Myanmar"],KH:["Cambodia","Kamboja","Campuchia"],LA:["Laos","Laos","Lào"],TL:["Timor-Leste","Timor-Leste","Timor-Leste"],MY:["Malaysia","Malaysia","Malaysia"],NP:["Nepal","Nepal","Nepal"],LK:["Sri Lanka","Sri Lanka","Sri Lanka"],BD:["Bangladesh","Bangladesh","Bangladesh"],PK:["Pakistan","Pakistan","Pakistan"],IN:["India","India","Ấn Độ"],UZ:["Uzbekistan","Uzbekistan","Uzbekistan"],KG:["Kyrgyzstan","Kirgizstan","Kyrgyzstan"],MN:["Mongolia","Mongolia","Mông Cổ"],KZ:["Kazakhstan","Kazakhstan","Kazakhstan"],CN:["China","Tiongkok","Trung Quốc"]
+};
+let lang="en", lastResult=null, errorState=null, copyState=null;
+const t=key=>L[lang][key] || L.en[key] || key;
+const locale=()=>({en:"en-US",id:"id-ID",vi:"vi-VN"}[lang]);
+function br(value){return "₩"+Math.round(value).toLocaleString(locale());}
+function pct(basis){return (basis/100).toLocaleString(locale(),{minimumFractionDigits:0,maximumFractionDigits:2})+"%";}
+function text(id,value){$(id).textContent=value;}
+function countryName(code){return code==="other"?t("other"):(countryNames[code]||[])[["en","id","vi"].indexOf(lang)]||"";}
+function make(tag,value){const el=document.createElement(tag);if(value!==undefined)el.textContent=value;return el;}
+function rebuildCountries(){
+ const select=$("country"),previous=select.value;select.replaceChildren();
+ const first=make("option",t("selectCountry"));first.value="";select.append(first);
+ for(const group of countryGroups){const optgroup=make("optgroup");optgroup.label=t(group.key);
+  for(const code of group.countries){const option=make("option",countryName(code));option.value=code;optgroup.append(option);}
+  select.append(optgroup);
+ }
+ select.value=previous||"";updateCountry();
+}
+function updateCountry(){
+ const code=$("country").value;
+ text("country-confirm",code?t("confirmCountry").replace("{country}",countryName(code)):t("confirmDefault"));
+}
+function rateBps(year){return year<=2025?900:Math.min(1300,950+(year-2026)*50);}
+function buildRateTable(){
+ const rows=[{label:t("through"),bps:900},...Array.from({length:7},(_,i)=>({label:String(2026+i),bps:rateBps(2026+i)})),{label:t("after"),bps:1300}];
+ const target=$("rate-table");target.replaceChildren();
+ for(const r of rows){const tr=make("tr");const th=make("th",r.label);th.scope="row";tr.append(th);for(const value of [r.bps/2,r.bps/2,r.bps])tr.append(make("td",pct(value)));target.append(tr);}
+}
+function switchLanguage(next){
+ if(!L[next])return;lang=next;document.documentElement.lang=lang;
+ document.title="Korea Signal · "+t("title");
+ document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i);});
+ document.querySelectorAll("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));
+ rebuildCountries();buildRateTable();
+ if(lastResult)renderResult(lastResult);
+ if(errorState)text("error",t(errorState.key));
+ if(copyState)text("copy-status",t(copyState));
+}
+function estimateScenario(income,months,endMonth){
+ const years=new Map();let sumBps=0;
+ for(let i=0;i<months;i++){
+  const index=endMonth-i, year=Math.floor(index/12);
+  if(year<1999)return null;
+  const rate=rateBps(year);sumBps+=rate;years.set(year,(years.get(year)||0)+1);
+ }
+ const entries=[...years.entries()].sort((a,b)=>a[0]-b[0]).map(([year,count])=>({year,count,rate:rateBps(year),principal:income*count*rateBps(year)/10000}));
+ return {entries,principal:income*sumBps/10000,share:income*sumBps/20000,weighted:sumBps/months};
+}
+function getEstimate(income,months,departureMonth){
+ const a=estimateScenario(income,months,departureMonth-1),b=estimateScenario(income,months,departureMonth);
+ if(!a||!b)return null;
+ return {a,b};
+}
+function range(a,b,format){
+ const low=Math.min(a,b),high=Math.max(a,b);
+ const left=format(low),right=format(high);
+ return left===right?left:left+" – "+right;
+}
+function scenarioTable(target,title,scenario){
+ const box=$(target);box.replaceChildren();box.append(make("p",title));box.firstChild.className="scenario-label";
+ const wrap=make("div");wrap.className="table-wrap";const table=make("table"),thead=make("thead"),header=make("tr");
+ for(const label of [t("year"),t("monthsCol"),t("combined"),t("principal")]){const th=make("th",label);th.scope="col";header.append(th);}
+ thead.append(header);const body=make("tbody");
+ for(const item of scenario.entries){const row=make("tr"),th=make("th",String(item.year));th.scope="row";row.append(th);row.append(make("td",String(item.count)),make("td",pct(item.rate)),make("td",br(item.principal)));body.append(row);}
+ table.append(thead,body);wrap.append(table);box.append(wrap);
+}
+function renderResult(result){
+ const {a,b}=result;
+ text("range",range(a.principal,b.principal,br));
+ text("employee-amount",range(a.share,b.share,br));text("employer-amount",range(a.share,b.share,br));
+ text("weighted-rate",range(a.weighted,b.weighted,pct));
+ scenarioTable("scenario-a",t("scenarioA"),a);scenarioTable("scenario-b",t("scenarioB"),b);
+ $("result").hidden=false;
+}
+function clearResult(){
+ lastResult=null;$("result").hidden=true;
+}
+function clearError(){
+ errorState=null;$("error").hidden=true;text("error","");
+ ["income","months","departure"].forEach(id=>$(id).removeAttribute("aria-invalid"));
+}
+function fail(field,key){
+ clearResult();clearError();errorState={field,key};text("error",t(key));$("error").hidden=false;
+ $(field).setAttribute("aria-invalid","true");$(field).focus();
+}
+$("calc-form").addEventListener("submit",event=>{
+ event.preventDefault();clearError();
+ const raw=$("income").value.trim(),clean=raw.replace(/[ ,]/g,"");
+ const income=Number(clean);
+ if(!/^[0-9][0-9 ,]*$/.test(raw)||!/^[0-9]+$/.test(clean)||!Number.isSafeInteger(income)||income<=0||income>1000000000)return fail("income","incomeError");
+ const months=Number($("months").value);
+ if(!Number.isInteger(months)||months<1||months>600)return fail("months","monthsError");
+ const date=$("departure").value,match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+ if(!match || date<"1999-02-01" || date>"2100-12-31" || !$("departure").validity.valid)return fail("departure","dateError");
+ const year=Number(match[1]),month=Number(match[2]);
+ if(month<1||month>12)return fail("departure","dateError");
+ const result=getEstimate(income,months,year*12+month-1);
+ if(!result)return fail("months","historyError");
+ lastResult=result;renderResult(result);
+ $("result").scrollIntoView({block:"nearest",behavior:"auto"});
+});
+["income","months","departure"].forEach(id=>$(id).addEventListener("input",()=>{clearError();clearResult();}));
+$("country").addEventListener("change",updateCountry);
+document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener("click",()=>switchLanguage(button.dataset.lang)));
+$("share").addEventListener("click",async()=>{
+ $("share-fallback").hidden=true;copyState=null;text("copy-status","");
+ let ok=false;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(PUBLIC_URL);ok=true;}}catch(_){}
+ if(!ok){
+  const field=$("share-url");field.value=PUBLIC_URL;$("share-fallback").hidden=false;field.focus();field.select();
+  try{ok=document.execCommand("copy");}catch(_){}
+  if(ok){$("share-fallback").hidden=true;$("share").focus();}
+ }
+ copyState=ok?"copied":"copyError";text("copy-status",t(copyState));
+});
+switchLanguage("en");
+</script>
+</body>
+</html>
