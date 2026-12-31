@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDF9F6">
+<meta name="description" content="Calculadora gratuita de preço para lash designers e designers de sobrancelhas. Simule custos, taxas, margem e preço por atendimento.">
+<title>Calculadora Lash &amp; Brow — Preço do atendimento</title>
+<style>
+:root{
+  --rose:#9E5A63;
+  --gold:#C9A15D;
+  --ivory:#FDF9F6;
+  --espresso:#2B1F22;
+  --white:#FFFFFF;
+  --muted:#6F5D61;
+  --line:#E6D7D7;
+  --rose-light:#F5E6E7;
+  --gold-light:#F8EED9;
+  --good:#27664E;
+  --good-bg:#E7F4EB;
+  --bad:#9C3440;
+  --bad-bg:#FCEBED;
+  --radius:19px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--espresso);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+button,input,a{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+[hidden]{display:none!important}
+.wrapper{max-width:1040px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:#fffdfb;padding:20px 0 25px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--espresso);font-size:.9rem;font-weight:750;letter-spacing:.015em}
+.brand-icon{display:grid;place-items:center;width:35px;height:35px;border:1px solid #c9a15d;border-radius:50%;background:var(--gold-light);color:var(--espresso);font-family:Georgia,serif;font-size:17px}
+.share{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:white;color:var(--espresso);border:1px solid var(--line);border-radius:100px;min-height:44px;font-size:.79rem;font-weight:700;padding:8px 12px;white-space:nowrap}
+.share:hover,.secondary:hover{background:var(--rose-light);border-color:var(--rose)}
+.hero{padding-top:26px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,8vw,3.55rem);font-weight:500;letter-spacing:-.055em;line-height:1.08;margin:0 0 12px;max-width:680px}
+.hero p{font-size:1rem;color:var(--muted);margin:0;max-width:650px}
+.hero-line{width:42px;height:3px;background:var(--gold);margin:0 0 16px}
+main{padding:18px 0 32px}
+.presets{padding:0 0 17px}
+.section-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 11px}
+.section-top h2{font-size:.93rem;margin:0;color:var(--espresso)}
+.section-top span{font-size:.72rem;color:var(--muted);text-align:right}
+.preset-grid{display:grid;grid-template-columns:1fr;gap:7px}
+.preset{display:flex;align-items:center;gap:12px;min-height:64px;width:100%;padding:10px 12px;text-align:left;border:1px solid var(--line);border-radius:13px;background:white;color:var(--espresso)}
+.preset[aria-pressed=true]{background:var(--rose-light);border:2px solid var(--rose);padding:9px 11px}
+.preset:hover{border-color:var(--rose)}
+.preset-num{height:35px;width:35px;border-radius:50%;border:1px solid #ddc8bd;background:#faf5ef;display:grid;place-items:center;flex:none;color:#75434c;font-family:Georgia,serif;font-size:16px;font-weight:700}
+.preset-num::before{content:"";width:10px;height:10px;border:1px solid #A57A82;border-radius:50%}
+.preset[aria-pressed=true] .preset-num{background:var(--espresso);border-color:var(--espresso);color:white}
+.preset[aria-pressed=true] .preset-num::before{content:"✓";width:auto;height:auto;border:0;font:700 17px system-ui}
+.preset-label{display:block;font-size:.94rem;font-weight:750;line-height:1.25}
+.preset-sub{display:block;font-size:.75rem;color:var(--muted);margin-top:4px}
+.preset-arrow{margin-left:auto;color:var(--rose);font-size:18px}
+.layout{display:grid;gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 24px rgba(43,31,34,.04);min-width:0}
+.form-panel{padding:16px}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:5px}
+.panel-title h2{font-size:1.12rem;margin:0;letter-spacing:-.02em}
+.helper{margin:0 0 16px;font-size:.84rem;color:var(--muted)}
+fieldset{padding:0;margin:0 0 19px;min-width:0;border:0}
+fieldset:last-of-type{margin-bottom:10px}
+legend{font-size:.82rem;color:#7B454E;font-weight:800;padding:0;margin:0 0 10px;letter-spacing:.04em}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:.82rem;margin-bottom:6px;line-height:1.3}
+.inp{display:flex;align-items:center;gap:5px;border:1px solid #D7C8CA;border-radius:11px;background:#fff;min-height:49px;overflow:hidden}
+.inp:focus-within{border-color:var(--rose);box-shadow:0 0 0 2px #f1dfe2}
+.inp:has(input[aria-invalid=true]){border-color:var(--bad);box-shadow:0 0 0 1px #F9C5CA}
+.inp .unit{flex:none;font-size:.76rem;color:var(--muted);font-weight:650;padding:0 9px}
+.inp input{min-width:0;width:100%;border:0;outline:0!important;background:transparent;color:var(--espresso);font-size:16px;font-weight:650;padding:12px 0;min-height:47px}
+.inp input:not(:first-child){padding-left:0}
+.inp input:first-child{padding-left:10px}
+.field p{margin:5px 0 0;color:var(--muted);font-size:.73rem;line-height:1.36}
+.field .error{color:var(--bad);font-size:.74rem;font-weight:650}
+.field input::placeholder{color:#96868a;font-weight:400}
+.field-divider{height:1px;background:var(--line);margin:0 0 15px}
+.btnrow{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between}
+.secondary{border:1px solid var(--line);color:var(--espresso);background:white;min-height:44px;border-radius:10px;padding:10px 14px;font-weight:700;font-size:.82rem}
+.jump{display:inline-flex;align-items:center;text-decoration:none}.form-note{font-size:.73rem;color:var(--muted);max-width:230px;line-height:1.25}
+.results{overflow:hidden;align-self:start}
+.results-head{background:var(--espresso);color:#fff;padding:20px 17px 21px}
+.results-head-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}
+.results-head h2{font-size:.86rem;margin:0;font-weight:750;color:#FDF9F6}
+.live{display:inline-flex;align-items:center;gap:6px;color:#F8EED9;font-size:.72rem;white-space:nowrap}
+.live::before{content:"";display:block;width:7px;height:7px;background:var(--gold);border-radius:50%}
+.main-result-label{margin:0;font-size:.83rem;font-weight:650;color:#f9e5d4}
+.main-number{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(2rem,9vw,3.4rem);line-height:1.06;letter-spacing:-.045em;margin:7px 0 7px;overflow-wrap:anywhere}
+.result-sub{font-size:.77rem;color:#e0d5d6;margin:0}
+.result-body{padding:17px}
+.alert{background:var(--bad-bg);color:#772531;padding:14px;border:1px solid #e9a8af;border-radius:12px;font-size:.86rem;margin-bottom:15px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.metric{background:#FAF6F4;border:1px solid #EDE2DE;border-radius:13px;padding:12px 9px}
+.metric span{font-size:.76rem;color:var(--muted);font-weight:650;display:block;line-height:1.3}
+.metric strong{font-size:clamp(.98rem,5vw,1.28rem);font-weight:800;letter-spacing:-.035em;display:block;margin:5px 0 0;overflow-wrap:anywhere}
+.comparison{padding:14px 13px;border:1px solid var(--line);border-radius:13px;margin:0 0 20px;background:#fff}
+.comparison.bad{background:var(--bad-bg);border-color:#f0c2c7}
+.comparison.good{background:var(--good-bg);border-color:#B8DCC7}
+.comparison.equal{background:var(--gold-light);border-color:#E7D4AD}
+.compare-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.compare-top h3{margin:0;font-size:.82rem;font-weight:750}
+.badge{font-size:.75rem;font-weight:800;max-width:100%;line-height:1.3;color:var(--espresso);padding:4px 8px;border:1px solid #d9cccc;background:white;border-radius:7px}
+.comparison.bad .badge{color:var(--bad);border-color:#edbbc2}
+.comparison.good .badge{color:var(--good);border-color:#b4d9c3}
+.comparison.equal .badge{border-color:#dfc58d}
+#compareText{font-size:.85rem;line-height:1.45;margin:9px 0 5px}
+#compareBalance{font-size:.76rem;color:var(--muted);margin:0}
+.breakdown-title{margin:0 0 5px;font-size:.94rem;letter-spacing:-.015em}
+.breakdown-sub{font-size:.74rem;color:var(--muted);margin:0 0 11px}
+.bar{display:flex;overflow:hidden;height:19px;border:1px solid var(--line);border-radius:100px;background:#f1ecea;gap:0}
+.segment{width:0;min-width:0;height:100%;transition:width .16s ease-out}
+.segment.mat,.swatch.mat{background:var(--rose)}
+.segment.work,.swatch.work{background:var(--espresso)}
+.segment.extra,.swatch.extra{background:var(--gold)}
+.legend-list{display:grid;gap:10px;margin:14px 0 15px}
+.legend-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.81rem}
+.legend-left{display:flex;align-items:center;gap:8px;min-width:0}
+.swatch{width:9px;height:9px;border-radius:3px;flex:none}
+.legend-row strong{font-variant-numeric:tabular-nums;font-size:.83rem;text-align:right;word-break:break-word}
+.copy{background:var(--rose);color:#fff;border:1px solid var(--rose);border-radius:12px;width:100%;min-height:48px;padding:12px 10px;font-weight:800;font-size:.92rem}
+.copy:hover:not(:disabled){background:#874650;border-color:#874650}
+.explain{margin-top:15px;border:1px solid var(--line);border-radius:12px;background:#FFFCFA;overflow:hidden}
+.explain summary{font-weight:750;font-size:.86rem;cursor:pointer;padding:14px 12px}
+.explain-content{padding:0 13px 14px;color:var(--muted);font-size:.8rem;line-height:1.5}
+.explain-content p{margin:9px 0}
+.formula{padding:10px 8px;background:var(--rose-light);color:var(--espresso);border-radius:9px;font-size:.77rem;overflow-wrap:anywhere}
+.formula code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.bottom{margin-top:19px}
+.banner{background:white;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:13px;color:var(--espresso);text-decoration:none;display:flex;gap:13px;align-items:center;padding:14px 13px}
+.banner-label{display:block;font-weight:750;font-size:.93rem;line-height:1.35}
+.banner span:last-child{margin-left:auto;font-size:20px;color:#88554C}
+.banner:hover{border-color:var(--gold)}
+.disclaimer{margin:14px 0 0;font-size:.77rem;color:var(--muted);text-align:center;line-height:1.45}
+.toast{position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,430px);padding:13px 15px;border-radius:12px;background:var(--espresso);color:#fff;box-shadow:0 8px 25px #2b1f2245;font-size:.88rem;text-align:center}
+@media(min-width:580px){.wrapper{padding:0 23px}.preset-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.preset{min-height:85px;gap:8px}.preset-num{width:29px;height:29px;font-size:14px}.preset-arrow{display:none}.preset-label{font-size:.86rem}.form-panel,.result-body{padding:22px}.results-head{padding:23px}.field-grid{gap:15px}.layout{gap:18px}}
+@media(min-width:870px){header{padding:20px 0 29px}.hero{padding-top:30px}.layout{grid-template-columns:1.07fr .93fr;align-items:start}.preset{min-height:74px}.preset-num{width:35px;height:35px}.preset-arrow{display:block}.preset-label{font-size:.94rem}.preset-sub{font-size:.79rem}.results{position:sticky;top:14px}.section-top h2{font-size:1rem}.main-number{font-size:3.2rem}.form-panel{padding:23px}.metric strong{font-size:1.22rem}}
+@media(max-width:355px){.wrapper{padding:0 11px}.form-panel,.result-body{padding:13px}.results-head{padding:16px 13px}.field-grid{gap:12px 8px}.inp .unit{padding:0 6px;font-size:.68rem}.brand{font-size:.79rem}.share{font-size:.72rem;padding:8px}.metric{padding:9px 7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrapper">
+    <div class="top">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">L&amp;B</span> Calculadora Lash &amp; Brow</div>
+      <button type="button" class="share" id="share"><span aria-hidden="true">↗</span> Compartilhar</button>
+    </div>
+    <div class="hero">
+      <div class="hero-line" aria-hidden="true"></div>
+      <h1>Quanto cobrar pelo seu atendimento?</h1>
+      <p>Calcule seus custos, o valor do seu tempo e uma margem possível para cílios ou sobrancelhas. Grátis, sem cadastro.</p>
+    </div>
+  </div>
+</header>
+<main class="wrapper">
+  <section class="presets" aria-labelledby="presetTitle">
+    <div class="section-top"><h2 id="presetTitle">Comece pelo seu serviço</h2><span>Valores ilustrativos, edite à vontade.</span></div>
+    <div class="preset-grid" id="presetGrid">
+      <button type="button" class="preset" data-preset="fio" aria-pressed="true"><span class="preset-num" aria-hidden="true"></span><span><span class="preset-label">Extensão de cílios (fio a fio)</span><span class="preset-sub">120 min · R$90 atuais</span></span><span class="preset-arrow" aria-hidden="true">›</span></button>
+      <button type="button" class="preset" data-preset="russo" aria-pressed="false"><span class="preset-num" aria-hidden="true"></span><span><span class="preset-label">Volume russo</span><span class="preset-sub">150 min · R$120 atuais</span></span><span class="preset-arrow" aria-hidden="true">›</span></button>
+      <button type="button" class="preset" data-preset="henna" aria-pressed="false"><span class="preset-num" aria-hidden="true"></span><span><span class="preset-label">Design de sobrancelha (henna)</span><span class="preset-sub">45 min · R$35 atuais</span></span><span class="preset-arrow" aria-hidden="true">›</span></button>
+    </div>
+  </section>
+  <div class="layout">
+    <section class="panel form-panel" aria-labelledby="formTitle">
+      <div class="panel-title"><h2 id="formTitle">Seus valores</h2></div>
+      <p class="helper" id="activeExample">Exemplo: extensão de cílios (fio a fio). Ajuste à sua realidade.</p>
+      <form id="calcForm" novalidate autocomplete="off">
+        <fieldset>
+          <legend>Atendimento</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="M">Materiais por atendimento</label>
+              <div class="inp"><span class="unit" aria-hidden="true">R$</span><input id="M" name="M" type="text" inputmode="decimal" maxlength="24" value="18" aria-describedby="MHelp MError"></div>
+              <p id="MHelp">Cola, fios, henna, descartáveis e outros insumos.</p><p class="error" id="MError" hidden></p>
+            </div>
+            <div class="field">
+              <label for="t">Duração do atendimento</label>
+              <div class="inp"><input id="t" name="t" type="text" inputmode="decimal" maxlength="24" value="120" aria-describedby="tHelp tError"><span class="unit" aria-hidden="true">min</span></div>
+              <p id="tHelp">Inclua preparação e higienização.</p><p class="error" id="tError" hidden></p>
+            </div>
+            <div class="field">
+              <label for="W">Quanto vale sua hora?</label>
+              <div class="inp"><span class="unit" aria-hidden="true">R$</span><input id="W" name="W" type="text" inputmode="decimal" maxlength="24" value="30" aria-describedby="WHelp WError"><span class="unit" aria-hidden="true">/h</span></div>
+              <p id="WHelp">Sua remuneração desejada por hora.</p><p class="error" id="WError" hidden></p>
+            </div>
+            <div class="field">
+              <label for="current">Preço que cobra hoje (opcional)</label>
+              <div class="inp"><span class="unit" aria-hidden="true">R$</span><input id="current" name="current" type="text" inputmode="decimal" maxlength="24" value="90" aria-describedby="currentHelp currentError"></div>
+              <p id="currentHelp">Para comparar com seu preço mínimo.</p><p class="error" id="currentError" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+        <div class="field-divider" aria-hidden="true"></div>
+        <fieldset>
+          <legend>Custos do negócio</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="F">Custos fixos mensais</label>
+              <div class="inp"><span class="unit" aria-hidden="true">R$</span><input id="F" name="F" type="text" inputmode="decimal" maxlength="24" value="800" aria-describedby="FHelp FError"></div>
+              <p id="FHelp">Aluguel, energia, internet, despesas fixas. Não duplique a sua remuneração.</p><p class="error" id="FError" hidden></p>
+            </div>
+            <div class="field">
+              <label for="H">Horas faturáveis por mês</label>
+              <div class="inp"><input id="H" name="H" type="text" inputmode="decimal" maxlength="24" value="100" aria-describedby="HHelp HError"><span class="unit" aria-hidden="true">h</span></div>
+              <p id="HHelp">Horas que realmente serão vendidas, não todas as horas disponíveis.</p><p class="error" id="HError" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+        <div class="field-divider" aria-hidden="true"></div>
+        <fieldset>
+          <legend>Taxas e margem</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="f">Taxas sobre a venda</label>
+              <div class="inp"><input id="f" name="f" type="text" inputmode="decimal" maxlength="24" value="4" aria-describedby="fHelp fError"><span class="unit" aria-hidden="true">%</span></div>
+              <p id="fHelp">Ex.: maquininha e outras taxas proporcionais.</p><p class="error" id="fError" hidden></p>
+            </div>
+            <div class="field">
+              <label for="m">Margem desejada</label>
+              <div class="inp"><input id="m" name="m" type="text" inputmode="decimal" maxlength="24" value="15" aria-describedby="mHelp mError"><span class="unit" aria-hidden="true">%</span></div>
+              <p id="mHelp">Percentual do preço de venda, não acréscimo sobre o custo.</p><p class="error" id="mError" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+        <div class="btnrow">
+          <button type="button" class="secondary" id="restore">↺ Restaurar exemplo</button>
+          <a class="secondary jump" href="#results">Ver resultado ↓</a>
+          <span class="form-note">Os valores são calculados no seu dispositivo e não são salvos.</span>
+        </div>
+      </form>
+    </section>
+    <section class="panel results" id="results" aria-labelledby="resultTitle">
+      <div class="results-head">
+        <div class="results-head-top"><h2 id="resultTitle">Seu preço por atendimento</h2><span class="live">Cálculo em tempo real</span></div>
+        <p class="main-result-label">Preço sugerido</p>
+        <p id="suggested" class="main-number" aria-live="polite">—</p>
+        <p id="suggestedSub" class="result-sub">Inclui materiais, tempo, fixos, taxas e margem desejada.</p>
+      </div>
+      <div class="result-body">
+        <div role="alert" class="alert" id="invalid" hidden></div>
+        <div id="validResults">
+          <div class="metrics">
+            <div class="metric"><span>Custo estimado do serviço</span><strong id="cost">—</strong></div>
+            <div class="metric"><span>Preço mínimo</span><strong id="minimum">—</strong></div>
+          </div>
+          <div class="comparison" id="comparison">
+            <div class="compare-top"><h3>Seu preço atual</h3><span class="badge" id="compareBadge">—</span></div>
+            <p id="compareText"></p>
+            <p id="compareBalance"></p>
+          </div>
+          <h3 class="breakdown-title">Composição do preço sugerido</h3>
+          <p class="breakdown-sub">Valores aproximados por atendimento.</p>
+          <div class="bar" id="bar" role="img" aria-label="Composição do preço sugerido">
+            <div class="segment mat" id="barMat"></div><div class="segment work" id="barWork"></div><div class="segment extra" id="barExtra"></div>
+          </div>
+          <div class="legend-list">
+            <div class="legend-row"><span class="legend-left"><span class="swatch mat" aria-hidden="true"></span>Materiais</span><strong id="legendMat">—</strong></div>
+            <div class="legend-row"><span class="legend-left"><span class="swatch work" aria-hidden="true"></span>Tempo + fixos</span><strong id="legendWork">—</strong></div>
+            <div class="legend-row"><span class="legend-left"><span class="swatch extra" aria-hidden="true"></span>Taxas + margem</span><strong id="legendExtra">—</strong></div>
+          </div>
+          <button class="copy" id="copy" type="button">Copiar resultado</button>
+        </div>
+        <details class="explain">
+          <summary>Como o preço é calculado?</summary>
+          <div class="explain-content">
+            <div class="formula"><code>C = M + (t/60) × (W + F/H)<br>P_min = C ÷ (1 − f)<br>P_sug = C ÷ (1 − f − m)</code></div>
+            <p><strong>C</strong> = custo por atendimento; <strong>M</strong> = materiais; <strong>t</strong> = minutos; <strong>W</strong> = remuneração por hora; <strong>F</strong> = custos fixos mensais; <strong>H</strong> = horas faturáveis por mês; <strong>f</strong> = taxas; <strong>m</strong> = margem (ambas em fração decimal).</p>
+            <p>Preço mínimo cobre os custos e as taxas informadas, sem margem adicional. Preço sugerido considera a margem desejada sobre o valor da venda. Os preços mínimo e sugerido são arredondados <strong>para cima</strong> ao centavo quando necessário; a barra é aproximada.</p>
+            <p>A estimativa depende dos seus dados e não garante vendas ou lucro. Inclua as despesas aplicáveis ao seu negócio e confirme o tratamento tributário com sua contabilidade.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+  <footer class="bottom">
+    <!-- Substitua #LINK_KIT_LASH pela URL real do produto quando disponível. -->
+    <a class="banner" id="kitLink" href="#LINK_KIT_LASH" aria-disabled="true"><span class="banner-label">Kit completo em breve — planilhas e mensagens para WhatsApp</span><span aria-hidden="true">→</span></a>
+    <p class="disclaimer">Simulação educativa — não substitui orientação contábil.</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p style="margin:16px;text-align:center">Ative o JavaScript do navegador para usar a calculadora.</p></noscript>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const presets = {
+  fio: {name:"Extensão de cílios (fio a fio)",M:18,t:120,W:30,F:800,H:100,f:4,m:15,current:90},
+  russo: {name:"Volume russo",M:25,t:150,W:30,F:800,H:100,f:4,m:15,current:120},
+  henna: {name:"Design de sobrancelha (henna)",M:8,t:45,W:25,F:800,H:100,f:4,m:15,current:35}
+};
+const keys=["M","t","W","F","H","f","m","current"];
+const brl = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+const decimal = new Intl.NumberFormat("pt-BR",{maximumFractionDigits:2});
+let base="fio", latest=null, toastTimer=null;
+function parseValue(raw,optional=false){
+  const s=String(raw).trim();
+  if(s==="")return optional?null:NaN;
+  // Inteiro, vírgula decimal, ponto decimal (1–2 casas), ou agrupamento brasileiro.
+  let n;
+  if(/^\d+$/.test(s))n=Number(s);
+  else if(/^\d+,\d{1,2}$/.test(s))n=Number(s.replace(",","."));
+  else if(/^\d+\.\d{1,2}$/.test(s))n=Number(s);
+  else if(/^[1-9]\d{0,2}(?:\.\d{3})+(?:,\d{1,2})?$/.test(s))n=Number(s.replace(/\./g,"").replace(",","."));
+  else return NaN;
+  return Number.isFinite(n)&&n>=0&&n<=1000000000?n:NaN;
+}
+function ceilMoney(value){
+  // Corrige apenas a imprecisão de ponto flutuante em uma fronteira de centavo.
+  const cents=value*100, near=Math.round(cents);
+  return (Math.abs(cents-near)<=Math.max(1,Math.abs(cents))*Number.EPSILON*4?near:Math.ceil(cents))/100;
+}
+function calculate(data){
+  const errors={};
+  for(const k of keys){
+    const v=data[k];
+    if(k==="current"&&v===null)continue;
+    if(!Number.isFinite(v)||v<0||v>1000000000)errors[k]="Informe um valor válido, não negativo.";
+  }
+  if(!errors.t&&data.t<=0)errors.t="A duração precisa ser maior que zero.";
+  if(!errors.H&&data.H<=0)errors.H="As horas faturáveis precisam ser maiores que zero.";
+  if(!errors.f&&data.f>=100)errors.f="A taxa deve ser menor que 100%.";
+  if(!errors.m&&data.m>=100)errors.m="A margem deve ser menor que 100%.";
+  const rateBps=Math.round(data.f*100), marginBps=Math.round(data.m*100);
+  if(!errors.f&&!errors.m&&rateBps+marginBps>=10000){
+    errors.f=errors.m="Taxas + margem devem somar menos de 100%.";
+  }
+  if(Object.keys(errors).length)return {valid:false,errors};
+  const rate=rateBps/10000, margin=marginBps/10000;
+  const work=(data.t/60)*(data.W+data.F/data.H);
+  const cost=data.M+work;
+  const rawMin=cost/(1-rate), rawSuggested=cost/(1-(rateBps+marginBps)/10000);
+  // Limita montantes fora de uma faixa numericamente segura para cálculos em centavos.
+  if(![cost,rawMin,rawSuggested].every(x=>Number.isFinite(x)&&x>=0&&x<=1e12))
+    return {valid:false,errors:{},message:"O resultado ficou grande demais. Revise as horas, valores e percentuais."};
+  const minimum=ceilMoney(rawMin), suggested=ceilMoney(rawSuggested);
+  const extra=Math.max(0,suggested-cost);
+  let state="none", difference=null, balance=null, meetsTarget=null;
+  if(data.current!==null){
+    const currentCents=Math.round(data.current*100);
+    const minCents=Math.round(minimum*100),targetCents=Math.round(suggested*100);
+    state=currentCents<minCents?"bad":currentCents===minCents?"equal":"good";
+    difference=(currentCents-minCents)/100;
+    balance=data.current*(1-rate)-cost;
+    meetsTarget=currentCents>=targetCents;
+  }
+  return {valid:true,data,rate,margin,cost,minimum,suggested,work,extra,state,difference,balance,meetsTarget};
+}
+function readValues(){
+  return Object.fromEntries(keys.map(k=>[k,parseValue($(k).value,k==="current")]));
+}
+function showError(id,message){
+  const input=$(id), el=$(id+"Error");
+  input.setAttribute("aria-invalid",String(Boolean(message)));
+  el.textContent=message||"";
+  el.hidden=!message;
+}
+function money(value){return brl.format(Math.abs(value)<.0000001?0:value)}
+function notify(message){
+  const el=$("toast");el.textContent=message;el.hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true;},4300);
+}
+function setPreset(id){
+  if(!Object.prototype.hasOwnProperty.call(presets,id))return;
+  base=id;
+  const p=presets[id];
+  for(const k of keys)$(k).value=String(p[k]).replace(".",",");
+  document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===base)));
+  update();
+}
+function updatedExample(data){
+  const p=presets[base];
+  const changed=keys.some(k=>data[k]!==p[k]);
+  $("activeExample").textContent=(changed?"Base personalizada: ":"Exemplo: ")+p.name+". Ajuste à sua realidade.";
+}
+function update(){
+  const data=readValues(), result=calculate(data);
+  updatedExample(data);
+  for(const k of keys)showError(k,result.errors&&result.errors[k]);
+  latest=result.valid?result:null;
+  $("invalid").hidden=result.valid;
+  $("validResults").hidden=!result.valid;
+  $("copy").disabled=!result.valid;
+  if(!result.valid){
+    $("suggested").textContent="—";
+    $("suggestedSub").textContent="Corrija os campos para calcular o preço.";
+    $("invalid").textContent=result.message||"Revise os campos destacados. O cálculo é atualizado automaticamente.";
+    for(const id of ["barMat","barWork","barExtra"])$(id).style.width="0%";
+    return;
+  }
+  $("suggested").textContent=money(result.suggested);
+  $("suggestedSub").textContent=result.cost===0?"Sem custos informados, a fórmula retorna zero. Revise seus valores.":"Inclui materiais, tempo, fixos, taxas e margem desejada.";
+  $("cost").textContent=money(result.cost);
+  $("minimum").textContent=money(result.minimum);
+  const compare=$("comparison");
+  compare.className="comparison"+(result.state!=="none"?" "+result.state:"");
+  if(result.state==="none"){
+    $("compareBadge").textContent="Não informado";
+    $("compareText").textContent="Informe seu preço atual para comparar com o mínimo.";
+    $("compareBalance").textContent="";
+  }else{
+    const badges={bad:"Abaixo do mínimo",equal:"No preço mínimo",good:"Acima do mínimo"};
+    $("compareBadge").textContent=badges[result.state];
+    const prefix="Você cobra "+money(data.current)+". ";
+    if(result.state==="bad"){
+      $("compareText").textContent=prefix+"Faltam "+money(-result.difference)+" para alcançar o preço mínimo.";
+    }else if(result.state==="equal"){
+      $("compareText").textContent=prefix+"Está no preço mínimo calculado.";
+    }else{
+      $("compareText").textContent=prefix+"São "+money(result.difference)+" acima do mínimo.";
+    }
+    const target=result.meetsTarget?"Atinge o preço sugerido.":"Ainda abaixo do preço sugerido.";
+    $("compareBalance").textContent="Saldo estimado após custos e taxas: "+money(result.balance)+". "+target;
+  }
+  const parts=[data.M,result.work,result.extra];
+  const sum=parts.reduce((a,b)=>a+b,0);
+  const percentages=sum>0?parts.map(x=>x/sum*100):[0,0,0];
+  ["barMat","barWork","barExtra"].forEach((id,i)=>{$(id).style.width=percentages[i]+"%";});
+  $("legendMat").textContent=money(data.M);
+  $("legendWork").textContent=money(result.work);
+  $("legendExtra").textContent=money(result.extra);
+  $("bar").setAttribute("aria-label","Composição do preço sugerido: materiais "+money(data.M)+", tempo e fixos "+money(result.work)+", taxas e margem "+money(result.extra)+".");
+}
+function summary(r){
+  const p=presets[base].name;
+  const lines=[
+    "Calculadora Lash & Brow — "+p,
+    "Custo estimado por atendimento: "+money(r.cost),
+    "Preço mínimo: "+money(r.minimum),
+    "Preço sugerido: "+money(r.suggested),
+    "Materiais: "+money(r.data.M)+" | Tempo + fixos: "+money(r.work)+" | Taxas + margem: "+money(r.extra),
+    "Taxas: "+decimal.format(r.data.f)+"% | Margem desejada: "+decimal.format(r.data.m)+"%"
+  ];
+  if(r.data.current!==null){
+    const label={bad:"Abaixo do mínimo",equal:"No preço mínimo",good:"Acima do mínimo"}[r.state];
+    lines.push("Preço atual: "+money(r.data.current)+" — "+label,"Saldo estimado após custos e taxas: "+money(r.balance));
+  }
+  lines.push("Simulação educativa — não substitui orientação contábil.");
+  return lines.join("\n");
+}
+async function copyText(text,success,manualLabel){
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);notify(success);return;}
+  }catch(e){}
+  let ok=false;
+  const old=document.activeElement;
+  const area=document.createElement("textarea");
+  area.value=text;area.setAttribute("readonly","");
+  area.style.cssText="position:fixed;left:10px;top:10px;opacity:0;width:1px;height:1px;pointer-events:none";
+  document.body.append(area);
+  try{area.focus();area.select();area.setSelectionRange(0,text.length);ok=document.execCommand("copy");}catch(e){}
+  area.remove();if(old&&typeof old.focus==="function")old.focus();
+  if(ok)notify(success);else window.prompt(manualLabel,text);
+}
+$("calcForm").addEventListener("submit",e=>e.preventDefault());
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>setPreset(b.dataset.preset)));
+for(const k of keys)$(k).addEventListener("input",update);
+$("restore").addEventListener("click",()=>{setPreset(base);notify("Exemplo restaurado.");});
+$("copy").addEventListener("click",()=>{if(latest)copyText(summary(latest),"Resultado copiado!","Copie o resultado:");});
+$("share").addEventListener("click",()=>{
+  if(!/^https?:$/.test(location.protocol)){notify("Você está usando o arquivo local. Envie o HTML ou publique na web para obter um link compartilhável.");return;}
+  const page=new URL(location.href);page.search="";page.hash="";page.username="";page.password="";
+  copyText(page.href,"Link copiado!","Copie o link:");
+});
+$("kitLink").addEventListener("click",e=>{
+  if($("kitLink").getAttribute("href")==="#LINK_KIT_LASH"){e.preventDefault();notify("O kit ainda está em preparação.");}
+});
+if($("kitLink").getAttribute("href")!=="#LINK_KIT_LASH")$("kitLink").removeAttribute("aria-disabled");
+setPreset("fio");
+</script>
+</body>
+</html>
