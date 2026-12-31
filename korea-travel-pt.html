@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B2A55">
+<meta name="description" content="Coreano de Sobrevivência: frases úteis em coreano para brasileiros viajando pela Coreia do Sul.">
+<title>Coreano de Sobrevivência | Coreia na palma da mão</title>
+<style>
+:root{--navy:#1B2A55;--gold:#F5C518;--cream:#FAF8F5;--white:#fff;--ink:#20283F;--muted:#58627A;--line:#e3e4e8;--shadow:0 8px 25px rgba(27,42,85,.07);--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+button,input,a{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ad8000;outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed}
+a{color:var(--navy)}
+[hidden]{display:none!important}
+.ko,[lang=ko]{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
+.wrap{max-width:880px;margin:auto;padding:0 18px}
+.header{background:var(--navy);color:var(--white);padding:16px 0 29px;border-bottom:5px solid var(--gold)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-size:.94rem;letter-spacing:.01em;font-weight:750}
+.brandmark{display:grid;place-items:center;width:36px;height:36px;background:var(--gold);color:var(--navy);font-weight:900;border-radius:10px;font-size:19px}
+.share{border:1px solid #ffffff65;border-radius:100px;background:transparent;color:#fff;padding:9px 12px;min-height:44px;font-size:.85rem;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.share:hover{background:#ffffff18}
+.hero{margin-top:29px;display:flex;flex-direction:column;gap:8px}
+.eyebrow{color:#f5d956;text-transform:uppercase;font-size:.74rem;font-weight:800;letter-spacing:.11em;margin:0}
+h1{font-size:clamp(2rem,7vw,3.15rem);line-height:1.08;letter-spacing:-.045em;margin:0;max-width:650px}
+.hero p:not(.eyebrow){color:#e3e6ef;max-width:530px;margin:2px 0 0;font-size:.99rem}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px;align-items:center;color:#fff;font-size:.86rem;font-weight:650}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.dot{height:4px;width:4px;background:#f5c518;border-radius:50%}
+main{padding:22px 0 32px}
+.searcharea{position:relative;display:flex;gap:8px;align-items:stretch}
+.searchbox{position:relative;flex:1;min-width:0}
+.searchicon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:20px}
+.searchbox input{border:1px solid var(--line);width:100%;background:white;min-height:52px;border-radius:13px;padding:12px 44px 12px 43px;color:var(--ink);font-size:16px;box-shadow:0 2px 8px rgba(27,42,85,.04)}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.searchbox input::placeholder{color:#657087}
+.clear{position:absolute;right:4px;top:4px;min-width:44px;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:22px}
+.savedfilter{border:1px solid var(--line);color:var(--navy);background:#fff;border-radius:13px;min-height:52px;padding:0 12px;white-space:nowrap;display:flex;align-items:center;gap:5px;font-weight:750;font-size:.88rem}
+.savedfilter[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.savedfilter .star{font-size:20px;line-height:1}
+.count{font-variant-numeric:tabular-nums;font-size:.75rem;color:inherit}
+.cat-label{margin:22px 0 10px;font-size:.77rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cat{border:1px solid var(--line);border-radius:12px;min-height:67px;background:#fff;color:var(--navy);padding:10px 9px;display:flex;align-items:center;text-align:left;gap:9px;font-size:.86rem;font-weight:750;line-height:1.2;transition:background .12s,border-color .12s}
+.cat .emoji{font-size:21px;width:28px;flex-shrink:0;text-align:center}
+.cat[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 13px #1b2a551b}
+.cat[aria-pressed=true] .emoji{filter:none}
+.cat:not([aria-pressed=true]):hover,.savedfilter:not([aria-pressed=true]):hover{border-color:#9babc7}
+.listhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 11px}
+.listhead h2{font-size:1.22rem;letter-spacing:-.025em;line-height:1.3;margin:0;color:var(--navy)}
+.listhead span{font-size:.79rem;color:var(--muted);white-space:nowrap}
+.hint{font-size:.83rem;color:var(--muted);margin:0 0 13px}
+.emergency{background:#fff5cd;border:1px solid #ecd77e;border-radius:14px;padding:14px;margin-bottom:13px}
+.emergency h3{margin:0 0 9px;font-size:.91rem;color:var(--navy)}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.phone{display:flex;flex-direction:column;align-items:center;text-decoration:none;font-size:.74rem;color:var(--navy);padding:8px 3px;background:#fff;border:1px solid #eadb9c;border-radius:9px;text-align:center;line-height:1.2;min-height:62px;justify-content:center}
+.phone strong{font-size:1.32rem;font-variant-numeric:tabular-nums}
+.emergency p{font-size:.77rem;margin:9px 0 0;color:#3b3e43}
+.phrases{display:grid;gap:11px}
+.card{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 15px rgba(27,42,85,.045);overflow:hidden;position:relative}
+.cardbody{padding:17px 52px 14px 17px;display:block;text-align:left;border:0;background:transparent;color:inherit;width:100%;min-height:133px;outline-offset:-4px}
+.cardbody:hover{background:#fbfaf7}
+.card .pt{display:block;margin:0 0 9px;font-size:.99rem;font-weight:750;line-height:1.35}
+.card .ko{display:block;font-size:clamp(1.33rem,5.6vw,1.64rem);font-weight:800;line-height:1.45;color:var(--navy);margin:0 0 5px}
+.card .reading{display:block;color:var(--muted);font-size:.86rem;line-height:1.4}
+.fav{position:absolute;right:9px;top:10px;border:0;background:var(--cream);color:var(--navy);width:41px;height:44px;border-radius:12px;font-size:24px;line-height:1}
+.fav[aria-pressed=true]{background:#fff0a8;color:#6b4e00}
+.cardactions{padding:0 12px 12px;display:flex;gap:8px}
+.cardactions button{flex:1;min-height:42px;border-radius:10px;font-size:.80rem;font-weight:750;white-space:normal;padding:9px 5px;line-height:1.2}
+.listen{border:1px solid #dbe0ea;background:#fff;color:var(--navy)}
+.listen:hover{background:#f1f3f8}
+.show{color:var(--navy);background:#fff3b9;border:1px solid #f3e2a0}
+.show:hover{background:var(--gold);border-color:var(--gold)}
+.empty{padding:30px 16px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.empty h3{margin:0 0 6px;color:var(--navy);font-size:1.04rem}
+.empty p{margin:0;font-size:.9rem;color:var(--muted)}
+.footer{padding:8px 0 28px;color:var(--muted);font-size:.78rem}
+.footnote{padding:15px 0;border-top:1px solid var(--line);line-height:1.55}
+.footnote p{margin:0 0 9px}
+.banner{display:flex;align-items:center;gap:12px;text-decoration:none;background:white;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 12px;margin:3px 0 21px;color:var(--navy)}
+.banner span:first-child{flex:1}
+.banner strong{display:block;font-size:.94rem}
+.banner small{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}
+.toast{position:fixed;z-index:1000;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,480px);background:var(--navy);color:white;padding:13px 16px;border-radius:13px;box-shadow:0 8px 25px #0003;font-size:.9rem;text-align:center}
+dialog{padding:0;border:0;margin:0;background:white;color:var(--navy);width:100%;height:100%;max-height:none;max-width:none;position:fixed;inset:0}
+dialog::backdrop{background:white}
+dialog[open]{display:flex;flex-direction:column}
+.dialog-top{padding:max(15px,env(safe-area-inset-top)) 18px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ececf0;gap:12px}
+.dialog-top p{margin:0;font-size:.85rem;font-weight:750;color:var(--muted)}
+.close{display:flex;gap:7px;align-items:center;border:1px solid var(--line);background:white;border-radius:12px;padding:10px 13px;font-size:.87rem;font-weight:750;color:var(--navy);min-height:44px}
+.dialog-main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:25px clamp(19px,5vw,60px)}
+.dialog-text{width:min(100%,820px);margin:auto}
+.dialog-label{font-size:.94rem;text-transform:uppercase;font-weight:800;letter-spacing:.07em;color:var(--muted);margin:0 0 20px}
+.dialog-ko{font-size:clamp(2.5rem,10.5vw,6rem);font-weight:900;line-height:1.32;margin:0;color:#111a2f}
+.dialog-pt{margin:24px 0 4px;font-size:clamp(1rem,4vw,1.5rem);line-height:1.45;color:var(--navy);font-weight:700}
+.dialog-read{margin:0;color:var(--muted);font-size:clamp(.88rem,3.5vw,1.05rem)}
+.dialog-actions{display:flex;justify-content:center;gap:9px;padding:14px 15px max(18px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.dialog-actions button{min-height:48px;min-width:0;flex:1;max-width:260px;border-radius:12px;font-weight:800;font-size:.9rem;padding:10px 5px}
+.dialog-actions .listen{background:var(--navy);color:white;border-color:var(--navy)}
+.dialog-save[aria-pressed=true]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.dialog-note{text-align:center;color:var(--muted);font-size:.8rem;margin:0 15px 10px}
+@media(min-width:620px){.wrap{padding:0 27px}.header{padding:20px 0 37px}.hero{margin-top:34px}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.cat{min-height:60px;font-size:.94rem;padding:13px}.phrases{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.cardbody{min-height:151px}.card .ko{font-size:1.5rem}.listhead h2{font-size:1.45rem}.cardactions button{font-size:.86rem}}
+@media(max-width:360px){.wrap{padding:0 12px}.share{font-size:.78rem;padding:8px}.cat{font-size:.78rem;gap:5px;min-height:60px}.cat .emoji{font-size:19px;width:26px}.savedfilter{padding:0 8px;font-size:.8rem}.searchbox input{padding-left:36px}.searchicon{left:10px}.brand{font-size:.85rem}.brandmark{width:34px;height:34px}.cardactions button{font-size:.76rem}}
+@media(max-height:450px) and (orientation:landscape){.dialog-ko{font-size:clamp(2rem,7vw,3.6rem)}.dialog-label{margin:0 0 8px}.dialog-pt{margin:12px 0 0}.dialog-main{padding:10px 24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><span class="brandmark" lang="ko" aria-hidden="true">한</span> Coreano de Sobrevivência</div>
+      <button id="share" class="share" type="button" aria-label="Compartilhar link da ferramenta"><span aria-hidden="true">↗</span> Compartilhar</button>
+    </div>
+    <div class="hero">
+      <p class="eyebrow">Seu guia de bolso na Coreia</p>
+      <h1>Coreano na palma da sua mão.</h1>
+      <p>Encontre uma frase, ouça a pronúncia ou mostre a tela para quem estiver atendendo você.</p>
+      <div class="meta"><span><strong id="total">54</strong> frases</span><span class="dot" aria-hidden="true"></span><span>Sem cadastro</span><span class="dot" aria-hidden="true"></span><span>Offline*</span></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="searcharea">
+    <div class="searchbox">
+      <span class="searchicon" aria-hidden="true">⌕</span>
+      <input type="search" id="search" aria-label="Buscar frase em português ou coreano" placeholder="Buscar em português ou 한글" autocomplete="off" enterkeyhint="search">
+      <button type="button" id="clear" class="clear" aria-label="Limpar busca" hidden>×</button>
+    </div>
+    <button type="button" id="savedFilter" class="savedfilter" aria-pressed="false"><span class="star" aria-hidden="true">☆</span> Salvos <span class="count" id="savedCount">0</span></button>
+  </div>
+  <nav aria-label="Situações de viagem"><p class="cat-label">Escolha a situação</p><div class="categories" id="categories"></div></nav>
+  <section aria-labelledby="listTitle">
+    <div class="listhead"><h2 id="listTitle">Aeroporto &amp; Transporte</h2><span id="resultCount" role="status" aria-live="polite"></span></div>
+    <p class="hint" id="listHint">Toque na frase para abrir o cartão em tela cheia.</p>
+    <aside class="emergency" id="emergency" hidden>
+      <h3>Telefones úteis na Coreia do Sul</h3>
+      <div class="phones">
+        <a class="phone" href="tel:112"><strong>112</strong><span>Polícia</span></a>
+        <a class="phone" href="tel:119"><strong>119</strong><span>Ambulância e bombeiros</span></a>
+        <a class="phone" href="tel:1330"><strong>1330</strong><span>Informações turísticas</span></a>
+      </div>
+      <p>Em risco imediato, ligue 112 ou 119. O 1330 oferece orientação turística, mas não substitui os serviços de emergência; português não é garantido.</p>
+    </aside>
+    <div class="phrases" id="phrases"></div>
+    <div class="empty" id="empty" hidden><h3 id="emptyTitle"></h3><p id="emptyText"></p></div>
+    <noscript><p>Ative o JavaScript no navegador para usar as frases, a busca e os favoritos.</p></noscript>
+  </section>
+</main>
+<footer class="wrap footer">
+  <!-- Troque #LINK_GUIA_PT pela URL real quando o guia estiver publicado. Remova o elemento para ocultar o banner. -->
+  <a href="#LINK_GUIA_PT" class="banner" id="guideBanner" aria-disabled="true">
+    <span><strong>Guia completo de viagem &amp; K-Beauty em breve</strong><small>Mais recursos para preparar sua viagem.</small></span><span aria-hidden="true">→</span>
+  </a>
+  <div class="footnote">
+    <p><strong>Sobre a pronúncia:</strong> a leitura em português é aproximada, não uma transcrição fonética exata. “ô” e “ó” aproximam sons coreanos; “û” representa o som de ㅡ, sem arredondar os lábios. Use o áudio quando houver voz coreana disponível no aparelho.</p>
+    <p>* Salve e abra este arquivo HTML no navegador para consultar as frases sem internet. O áudio depende de uma voz coreana local instalada. Os favoritos ficam neste navegador e podem ser apagados ao limpar os dados.</p>
+    <p>Os números de emergência foram conferidos no site oficial <a href="https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?menuSn=376&amp;vcontsId=140042" target="_blank" rel="noopener noreferrer">VISITKOREA</a> em 31/12/2026. O link abre somente se você tocar nele e estiver online.</p>
+    <p>Projeto de um coreano que vive na Coreia do Sul, desenvolvido com apoio de IA para viajantes brasileiros. Ferramenta independente; não é um serviço oficial nem substitui um intérprete profissional.</p>
+  </div>
+</footer>
+<dialog id="phraseDialog" aria-labelledby="dialogKorean" aria-describedby="dialogPortuguese">
+  <div class="dialog-top"><p>Mostrar ao atendente</p><button id="closeDialog" class="close" type="button"><span aria-hidden="true">×</span> Fechar</button></div>
+  <div class="dialog-main">
+    <div class="dialog-text">
+      <p class="dialog-label" id="dialogCategory"></p>
+      <p class="dialog-ko ko" lang="ko" id="dialogKorean"></p>
+      <p class="dialog-pt" id="dialogPortuguese"></p>
+      <p class="dialog-read" id="dialogReading"></p>
+    </div>
+  </div>
+  <p class="dialog-note" id="dialogNote" aria-live="polite"></p>
+  <div class="dialog-actions">
+    <button type="button" class="listen" id="dialogListen">▶ Ouvir</button>
+    <button type="button" class="listen dialog-save" id="dialogSave" aria-pressed="false">☆ Salvar</button>
+  </div>
+</dialog>
+<div role="status" id="toast" class="toast" aria-live="polite" hidden></div>
+<script>
+"use strict";
+// Cada ID é permanente para preservar os favoritos mesmo se a ordem mudar.
+const categories = [
+  {id:"transport",icon:"✈️",name:"Aeroporto & Transporte"},
+  {id:"food",icon:"🍜",name:"Restaurante & Café"},
+  {id:"shopping",icon:"🛍️",name:"Compras & K-Beauty"},
+  {id:"hotel",icon:"🏨",name:"Hotel & Check-in"},
+  {id:"emergency",icon:"🚨",name:"Emergência & Saúde"},
+  {id:"essentials",icon:"💬",name:"Essenciais & Educação"}
+];
+// [id, categoria, português, coreano, leitura aproximada, palavras-chave opcionais]
+const rows = [
+["t1","transport","Onde posso comprar um cartão T-money?","티머니 카드는 어디서 살 수 있어요?","ti-mó-ni kha-dû-nûn ó-di-só sal ssu i-ssó-yô?","cartão transporte recarregável"],
+["t2","transport","Quero recarregar este cartão.","이 카드 충전해 주세요.","i kha-dû tchung-djôn-hê dju-se-yô.","saldo t money 티머니"],
+["t3","transport","Como chego ao aeroporto?","공항에 어떻게 가요?","kong-hang-e ó-tó-kê ka-yô?","Incheon Gimpo voo"],
+["t4","transport","Onde fica a estação de metrô?","지하철역이 어디예요?","dji-ha-tchól-lyó-gi ó-di-yê-yô?","estação subway"],
+["t5","transport","Qual linha do metrô devo pegar?","지하철 몇 호선을 타야 해요?","dji-ha-tchól myó-tô-só-nûl tha-ya hê-yô?","linha trem"],
+["t6","transport","Onde faço a baldeação?","어디서 갈아타야 해요?","ó-di-só ka-ra-tha-ya hê-yô?","troca conexão transferência"],
+["t7","transport","Por favor, pare aqui.","여기서 세워 주세요.","yó-gi-só se-uó dju-se-yô.","táxi descer motorista"],
+["t8","transport","Por favor, me leve a este endereço.","이 주소로 가 주세요.","i dju-so-ro ka dju-se-yô.","táxi endereço motorista"],
+["t9","transport","Onde pego o ônibus para o aeroporto?","공항버스는 어디서 타요?","kong-hang-bó-ssû-nûn ó-di-só tha-yô?","airport limusine bus ponto"],
+["f1","food","Tem cardápio em inglês?","영어 메뉴 있어요?","yóng-ó me-nyu i-ssó-yô?","menu restaurante"],
+["f2","food","Quero este, por favor.","이거 주세요.","i-gó dju-se-yô.","pedido escolher apontar"],
+["f3","food","Por favor, prepare sem carne de porco.","돼지고기 없이 만들어 주세요.","duê-dji-go-gi óp-ssi man-dû-ró dju-se-yô.","porco bacon alimentação"],
+["f4","food","Por favor, não deixe apimentado.","맵지 않게 해 주세요.","mép-tchi an-kê hê dju-se-yô.","sem pimenta picante"],
+["f5","food","Por favor, um pouco de água.","물 좀 주세요.","mul djom dju-se-yô.","bebida"],
+["f6","food","Tem alguma opção sem carne?","고기 없는 메뉴 있어요?","ko-gi óm-nûn me-nyu i-ssó-yô?","vegetariano sem carne"],
+["f7","food","Para levar, por favor.","포장해 주세요.","pho-djang-hê dju-se-yô.","viagem embrulhar comida"],
+["f8","food","A conta, por favor.","계산해 주세요.","kye-san-hê dju-se-yô.","pagar restaurante"],
+["f9","food","Isto contém carne de porco?","여기에 돼지고기가 들어가나요?","yó-gi-e duê-dji-go-gi-ga dû-ró-ga-na-yô?","ingredientes caldo molho comida"],
+["s1","shopping","Onde fica a Olive Young mais próxima?","가장 가까운 올리브영이 어디예요?","ka-djang ka-kka-un ol-li-bû-yóng-i ó-di-yê-yô?","cosméticos skincare maquiagem loja oliveyoung"],
+["s2","shopping","É possível pedir o Tax Free?","텍스 리펀드 받을 수 있어요?","thek-ssû ri-phón-dû pa-dûl ssu i-ssó-yô?","tax free reembolso imposto"],
+["s3","shopping","Tem este tamanho?","이 사이즈 있어요?","i sa-i-djû i-ssó-yô?","roupa calçado tamanho"],
+["s4","shopping","Posso experimentar?","입어 봐도 돼요?","i-bó buá-dô duê-yô?","roupa provador testar"],
+["s5","shopping","Tem um tamanho maior?","더 큰 사이즈 있어요?","tó khûn sa-i-djû i-ssó-yô?","roupa maior"],
+["s6","shopping","Posso usar o tester?","테스터 써 봐도 돼요?","the-ssû-thó ssó buá-dô duê-yô?","amostra provar cosmético maquiagem"],
+["s7","shopping","Aceita cartão?","카드로 결제할 수 있어요?","kha-dû-rô kyól-djê-hal ssu i-ssó-yô?","pagamento crédito débito"],
+["s8","shopping","Tem algum produto para pele sensível?","민감한 피부용 제품 있어요?","min-gam-han phi-bu-yong djê-phum i-ssó-yô?","skincare pele sensível cosmético"],
+["s9","shopping","Pode me dar o comprovante, por favor?","영수증 주세요.","yóng-su-djûng dju-se-yô.","recibo nota compra"],
+["h1","hotel","Tenho uma reserva.","예약했어요.","yê-yak-he-ssó-yô.","reserva booking"],
+["h2","hotel","Posso fazer o check-in agora?","지금 체크인할 수 있어요?","dji-gûm tché-kû-in-hal ssu i-ssó-yô?","entrada recepção"],
+["h3","hotel","Que horas é o check-out?","체크아웃은 몇 시예요?","tché-kû-a-u-sûn myót sshi-yê-yô?","saída horário"],
+["h4","hotel","Podem guardar minha mala?","짐을 맡아 주실 수 있어요?","dji-mûl ma-tha dju-shil ssu i-ssó-yô?","bagagem guarda mochila"],
+["h5","hotel","Qual é a senha do Wi-Fi?","와이파이 비밀번호가 뭐예요?","uá-i-pha-i bi-mil-bón-ho-ga muó-yê-yô?","internet senha wifi"],
+["h6","hotel","Tem adaptador de tomada?","콘센트 어댑터 있어요?","khon-sen-thû ó-dép-thó i-ssó-yô?","eletricidade adaptador tomada"],
+["h7","hotel","Posso fazer o check-in mais tarde?","늦게 체크인해도 될까요?","nût-kkê tché-kû-in-hê-dô tuêl-kka-yô?","atraso chegada noite"],
+["h8","hotel","Pode me dar mais uma toalha?","수건 하나 더 주세요.","su-gón ha-na tó dju-se-yô.","banheiro toalha extra"],
+["h9","hotel","Por favor, pode me ajudar com o quarto?","객실 문제 좀 도와주세요.","kék-sshil mun-djê djom tô-uá-dju-se-yô.","problema quarto hotel"],
+["e1","emergency","Por favor, chame a polícia (112).","112에 전화해 주세요.","il-il-i-e djón-uá-hê dju-se-yô.","polícia perigo ligar ajuda crime 신고"],
+["e2","emergency","Por favor, chame uma ambulância (119).","119에 전화해서 구급차를 불러 주세요.","il-il-gu-e djón-uá-hê-só ku-gûp-tcha-rûl pul-ló dju-se-yô.","ambulância socorro bombeiros hospital"],
+["e3","emergency","Pode ligar para a central de informações turísticas (1330)?","1330 관광안내전화에 전화해 주실래요?","il-sam-sam-gong kuang-guang-an-nê-djón-uá-e djón-uá-hê dju-shil-lê-yô?","1330 visitante turismo informação intérprete"],
+["e4","emergency","Onde fica a farmácia mais próxima?","가장 가까운 약국이 어디예요?","ka-djang ka-kka-un yak-kku-gi ó-di-yê-yô?","farmácia remédio saúde"],
+["e5","emergency","Perdi meu passaporte.","여권을 잃어버렸어요.","yó-gguó-nûl i-ró-bó-ryó-ssó-yô.","passaporte perdido documentos consulado"],
+["e6","emergency","Preciso ir ao hospital.","병원에 가야 해요.","byóng-uón-e ka-ya hê-yô.","hospital médico saúde"],
+["e7","emergency","Preciso de um intérprete de português.","포르투갈어 통역이 필요해요.","pho-rû-thu-ga-ró thong-yó-gi phi-ryo-hê-yô.","tradução fala português comunicacao"],
+["e8","emergency","Tenho alergia.","알레르기가 있어요.","al-lê-rû-gi-ga i-ssó-yô.","alergia alérgico comida medicamento"],
+["e9","emergency","Por favor, me ajude.","도와주세요.","tô-uá-dju-se-yô.","ajuda socorro perigo"],
+["x1","essentials","Olá!","안녕하세요!","an-nyông ha-se-yô!","oi bom dia boa tarde cumprimento"],
+["x2","essentials","Muito obrigado(a).","감사합니다.","kam-sa-ham-ni-dá.","agradecer gratidão obrigado obrigada"],
+["x3","essentials","Desculpe.","죄송합니다.","tchuê-song-ham-ni-dá.","perdão desculpa"],
+["x4","essentials","Quanto custa?","얼마예요?","ól-ma-yê-yô?","preço valor dinheiro"],
+["x5","essentials","Onde fica o banheiro?","화장실이 어디예요?","huá-djang-shi-ri ó-di-yê-yô?","toalete banheiro wc"],
+["x6","essentials","Não falo coreano muito bem.","한국어를 잘 못해요.","han-gu-gó-rûl djal mo-thê-yô.","idioma não entendo"],
+["x7","essentials","Você fala inglês?","영어 할 수 있어요?","yóng-ó hal ssu i-ssó-yô?","inglês idioma"],
+["x8","essentials","Pode falar mais devagar, por favor?","천천히 말해 주세요.","tchón-tchón-hi mal-hê dju-se-yô.","devagar repetir lento"],
+["x9","essentials","Com licença.","실례합니다.","shil-lyê-ham-ni-dá.","educação cortesia licença"]
+];
+const phrases=rows.map(([id,cat,pt,ko,read,keywords=""])=>({id,cat,pt,ko,read,keywords}));
+const catMap=new Map(categories.map(c=>[c.id,c]));
+const phraseMap=new Map(phrases.map(p=>[p.id,p]));
+const $=id=>document.getElementById(id);
+const search=$("search"), clear=$("clear"), dialog=$("phraseDialog"), toast=$("toast");
+const storeKey="coreano-sobrevivencia.favoritos.v1";
+let active="transport", savedOnly=false, selected=null, returnFocus=null, displayed=[], favorites=new Set(), storageAvailable=true, toastTimer=null, voiceTimer=null, utterance=null, speakGeneration=0;
+try {
+  const raw=JSON.parse(localStorage.getItem(storeKey)||"[]");
+  if(Array.isArray(raw)) favorites=new Set(raw.filter(id=>phraseMap.has(id)));
+} catch(e){ storageAvailable=false; }
+function make(tag,css,content) {
+  const node=document.createElement(tag);
+  if(css) node.className=css;
+  if(content!==undefined) node.textContent=content;
+  return node;
+}
+function normal(s) {return s.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").normalize("NFC").replace(/[-‐–—]/g," ");}
+function notify(message){
+  if(dialog.open){$("dialogNote").textContent=message;return;}
+  toast.textContent=message;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true;},4500);
+}
+function persist(){
+  try{localStorage.setItem(storeKey,JSON.stringify([...favorites]));storageAvailable=true;}
+  catch(e){storageAvailable=false;}
+}
+function toggleFavorite(id){
+  if(favorites.has(id)) favorites.delete(id);else favorites.add(id);
+  persist();
+  syncFavButtons();syncSavedFilter();
+  if(savedOnly){render();if(!dialog.open)$("savedFilter").focus();}
+  if(!storageAvailable) notify("Não foi possível salvar neste navegador. Os favoritos ficam disponíveis apenas nesta sessão.");
+  else notify(favorites.has(id)?"Frase salva nos favoritos.":"Frase removida dos favoritos.");
+}
+function setFavButton(button,id,full=false){
+  const isSaved=favorites.has(id);
+  button.setAttribute("aria-pressed",String(isSaved));
+  const pt=phraseMap.get(id).pt;
+  button.setAttribute("aria-label",(isSaved?"Remover dos salvos: ":"Salvar: ")+pt);
+  button.textContent=full?(isSaved?"★ Salvo":"☆ Salvar"):(isSaved?"★":"☆");
+}
+function syncFavButtons(){
+  document.querySelectorAll("[data-favorite-id]").forEach(b=>setFavButton(b,b.dataset.favoriteId,b=== $("dialogSave")));
+}
+function syncSavedFilter(){
+  $("savedFilter").setAttribute("aria-pressed",String(savedOnly));
+  $("savedFilter").querySelector(".star").textContent=savedOnly?"★":"☆";
+  $("savedCount").textContent=String(favorites.size);
+  $("savedFilter").setAttribute("aria-label","Salvos, "+favorites.size+" frases");
+}
+function syncCategories(){
+  document.querySelectorAll("[data-cat]").forEach(b=>b.setAttribute("aria-pressed",String(!savedOnly&&!search.value.trim()&&b.dataset.cat===active)));
+}
+function buildCategories(){
+  const nav=$("categories");
+  categories.forEach(c=>{
+    const b=make("button","cat");b.type="button";b.dataset.cat=c.id;
+    const emoji=make("span","emoji",c.icon);emoji.setAttribute("aria-hidden","true");
+    b.append(emoji,make("span","",c.name));
+    b.addEventListener("click",()=>{active=c.id;search.value="";savedOnly=false;render();});
+    nav.append(b);
+  });
+}
+function makeCard(p){
+  const card=make("article","card");
+  const body=make("button","cardbody");body.type="button";
+  body.setAttribute("aria-label","Mostrar ao atendente: "+p.pt);
+  body.append(make("span","pt",p.pt));
+  const ko=make("span","ko",p.ko);ko.lang="ko";body.append(ko,make("span","reading",p.read));
+  body.addEventListener("click",()=>openCard(p,body));
+  const fav=make("button","fav");fav.type="button";fav.dataset.favoriteId=p.id;setFavButton(fav,p.id);
+  fav.addEventListener("click",()=>toggleFavorite(p.id));
+  const actions=make("div","cardactions");
+  const listen=make("button","listen","▶ Ouvir");listen.type="button";listen.setAttribute("aria-label","Ouvir: "+p.pt);listen.addEventListener("click",()=>speak(p.ko));
+  const show=make("button","show","Mostrar ao atendente");show.type="button";show.addEventListener("click",()=>openCard(p,show));
+  actions.append(listen,show);card.append(body,fav,actions);return card;
+}
+function getFiltered(){
+  const q=normal(search.value.trim());
+  const tokens=q.split(/\s+/).filter(Boolean);
+  return phrases.filter(p=>{
+    if(savedOnly&&!favorites.has(p.id))return false;
+    if(q){const hay=normal([p.pt,p.ko,p.read,p.keywords,catMap.get(p.cat).name].join(" "));return tokens.every(t=>hay.includes(t));}
+    return savedOnly||p.cat===active;
+  });
+}
+function render(){
+  const q=search.value.trim();
+  displayed=getFiltered();
+  clear.hidden=!q;
+  syncCategories();syncSavedFilter();
+  $("listTitle").textContent=savedOnly?(q?"Busca nos salvos":"Minhas frases salvas"):(q?"Resultados da busca":catMap.get(active).name);
+  $("resultCount").textContent=displayed.length+(displayed.length===1?" frase":" frases");
+  $("listHint").hidden=displayed.length===0;
+  $("emergency").hidden=!(active==="emergency"&&!q&&!savedOnly);
+  const container=$("phrases");
+  const frag=document.createDocumentFragment();displayed.forEach(p=>frag.append(makeCard(p)));container.replaceChildren(frag);
+  $("empty").hidden=displayed.length!==0;
+  if(displayed.length===0){
+    $("emptyTitle").textContent=savedOnly&&!favorites.size?"Nenhuma frase salva ainda.":"Nenhuma frase encontrada.";
+    $("emptyText").textContent=savedOnly&&!favorites.size?"Toque na estrela de uma frase para guardá-la aqui.":"Tente outra palavra em português ou coreano.";
+  }
+}
+function openCard(p,trigger){
+  selected=p;returnFocus=trigger;
+  $("dialogCategory").textContent=catMap.get(p.cat).name;
+  $("dialogKorean").textContent=p.ko;
+  $("dialogPortuguese").textContent=p.pt;
+  $("dialogReading").textContent=p.read;
+  $("dialogNote").textContent="";
+  $("dialogSave").dataset.favoriteId=p.id;setFavButton($("dialogSave"),p.id,true);
+  if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
+  document.body.style.overflow="hidden";
+  $("closeDialog").focus();
+}
+function stopSpeech(){
+  speakGeneration++;clearTimeout(voiceTimer);
+  try{if("speechSynthesis" in window)window.speechSynthesis.cancel();}catch(e){}
+  utterance=null;
+}
+function afterClose(){
+  selected=null;document.body.style.overflow="";stopSpeech();
+  if(returnFocus&&returnFocus.isConnected)returnFocus.focus();else $("savedFilter").focus();
+  returnFocus=null;
+}
+function closeCard(){
+  if(typeof dialog.close==="function")dialog.close();
+  else{dialog.removeAttribute("open");afterClose();}
+}
+dialog.addEventListener("close",afterClose);
+dialog.addEventListener("cancel",e=>{e.preventDefault();closeCard();});
+$("closeDialog").addEventListener("click",closeCard);
+$("dialogListen").addEventListener("click",()=>{if(selected)speak(selected.ko);});
+$("dialogSave").addEventListener("click",()=>{if(selected)toggleFavorite(selected.id);});
+function speak(ko){
+  stopSpeech();
+  if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){notify("Áudio indisponível neste navegador. Use a leitura aproximada ou mostre a frase na tela.");return;}
+  const engine=window.speechSynthesis, generation=speakGeneration;
+  // Prioriza somente vozes locais, sem enviar o conteúdo a serviços de voz remotos.
+  let voices=[];try{voices=engine.getVoices();}catch(e){}
+  const voice=voices.find(v=>/^ko(?:[-_]|$)/i.test(v.lang)&&v.localService===true);
+  if(!voice){notify("Nenhuma voz coreana offline disponível. Instale uma voz de coreano nas configurações do aparelho ou use a leitura aproximada. Se já estiver instalada, tente novamente.");return;}
+  try{
+    utterance=new SpeechSynthesisUtterance(ko);utterance.lang="ko-KR";utterance.voice=voice;utterance.rate=.86;
+    utterance.onstart=()=>{if(generation===speakGeneration){clearTimeout(voiceTimer);if(dialog.open)$("dialogNote").textContent="Reproduzindo a pronúncia…";}};
+    utterance.onend=()=>{if(generation===speakGeneration){clearTimeout(voiceTimer);utterance=null;if(dialog.open)$("dialogNote").textContent="";}};
+    utterance.onerror=e=>{if(generation===speakGeneration){clearTimeout(voiceTimer);utterance=null;if(e.error!=="canceled"&&e.error!=="interrupted")notify("Não foi possível reproduzir a voz coreana. Veja a leitura aproximada.");}};
+    voiceTimer=setTimeout(()=>{if(generation===speakGeneration){stopSpeech();notify("A voz coreana não respondeu. Use a leitura aproximada.");}},6500);
+    engine.speak(utterance);
+  }catch(e){stopSpeech();notify("Não foi possível reproduzir a voz coreana. Veja a leitura aproximada.");}
+}
+try{if("speechSynthesis" in window)window.speechSynthesis.getVoices();}catch(e){}
+function fallbackCopy(url){
+  const field=make("textarea","",url);field.value=url;field.setAttribute("readonly","");
+  field.style.cssText="position:fixed;opacity:0;width:1px;height:1px;left:10px;top:10px";
+  document.body.append(field);field.focus();field.select();field.setSelectionRange(0,url.length);
+  let ok=false;try{ok=document.execCommand("copy");}catch(e){}
+  field.remove();$("share").focus();return ok;
+}
+$("share").addEventListener("click",async()=>{
+  if(!/^https?:$/.test(location.protocol)){
+    notify("Este é um arquivo local. Envie o próprio HTML ou publique-o na web para copiar um link compartilhável.");return;
+  }
+  const page=new URL(location.href);page.search="";page.hash="";page.username="";page.password="";
+  const url=page.href;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);notify("Link copiado!");return;}}catch(e){}
+  if(fallbackCopy(url))notify("Link copiado!");
+  else window.prompt("Copie o endereço desta página:",url);
+});
+$("guideBanner").addEventListener("click",e=>{
+  if($("guideBanner").getAttribute("href")==="#LINK_GUIA_PT"){e.preventDefault();notify("O guia completo ainda está em preparação.");}
+});
+if($("guideBanner").getAttribute("href")!=="#LINK_GUIA_PT")$("guideBanner").removeAttribute("aria-disabled");
+$("savedFilter").addEventListener("click",()=>{savedOnly=!savedOnly;render();});
+search.addEventListener("input",render);
+clear.addEventListener("click",()=>{search.value="";render();search.focus();});
+$("total").textContent=String(phrases.length);
+buildCategories();render();
+</script>
+</body>
+</html>
