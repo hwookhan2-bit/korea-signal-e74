@@ -168,12 +168,16 @@ dialog[open]{display:flex;flex-direction:column}
   </section>
 </main>
 <div class="wrap">
-<section class="klook-box" lang="pt-BR" aria-labelledby="klook-title">
-  <h2 id="klook-title">Passeios, AREX e ingressos na Coreia (Klook)</h2>
-  <p>Reserve com antecedência o trem AREX do aeroporto, ingressos para atrações e passeios na Coreia do Sul.</p>
-  <a class="klook-btn" href="https://affiliate.klook.com/redirect?aid=151451&aff_adid=1726439&k_site=https%3A%2F%2Fwww.klook.com%2F" target="_blank" rel="sponsored noopener noreferrer">Ver passeios e ingressos na Coreia →</a>
+
+<section id="arrivalCard" class="klook-box" lang="pt-BR" aria-labelledby="klook-title">
+  <h2 id="klook-title">Vai de Incheon à Estação de Seul?</h2>
+  <p>Na Klook, busque “AREX”. Confira o sentido da viagem, a data e as instruções de uso antes de reservar.</p>
+  <a class="klook-btn" href="https://affiliate.klook.com/redirect?aid=151451&aff_adid=1726439&k_site=https%3A%2F%2Fwww.klook.com%2F" target="_blank" rel="sponsored noopener noreferrer">Abrir a Klook e buscar AREX →</a>
   <p class="klook-note">Link de afiliado: podemos receber uma pequena comissão sem custo extra para você.</p>
 </section>
+<a href="https://hwookhan.gumroad.com/l/guia-coreia-na-pratica" class="banner" id="guideBanner" target="_blank" rel="noopener noreferrer">
+    <span><strong>Guia Coreia na Prática · R$ 29,90</strong><small>Como sair de Incheon, recarregar o T-money e pedir comida? Consulte o passo a passo em 7 capítulos. PDF em português · pagamento único.</small><strong>Ver o guia na Gumroad →</strong></span>
+  </a>
 <section class="seo-faq" lang="pt-BR" aria-labelledby="tool-faq-title">
   <h2 id="tool-faq-title">Perguntas frequentes</h2>
   <details>
@@ -191,10 +195,7 @@ dialog[open]{display:flex;flex-direction:column}
 </section>
 </div>
 <footer class="wrap footer">
-  <!-- Troque https://hwookhan.gumroad.com/l/guia-coreia-na-pratica pela URL real quando o guia estiver publicado. Remova o elemento para ocultar o banner. -->
-  <a href="https://hwookhan.gumroad.com/l/guia-coreia-na-pratica" class="banner" id="guideBanner" aria-disabled="true">
-    <span><strong>Guia completo de viagem &amp; K-Beauty em breve</strong><small>Mais recursos para preparar sua viagem.</small></span><span aria-hidden="true">→</span>
-  </a>
+
   <div class="footnote">
     <p><strong>Sobre a pronúncia:</strong> a leitura em português é aproximada, não uma transcrição fonética exata. “ô” e “ó” aproximam sons coreanos; “û” representa o som de ㅡ, sem arredondar os lábios. Use o áudio quando houver voz coreana disponível no aparelho.</p>
     <p>* Salve e abra este arquivo HTML no navegador para consultar as frases sem internet. O áudio depende de uma voz coreana local instalada. Os favoritos ficam neste navegador e podem ser apagados ao limpar os dados.</p>
@@ -376,6 +377,8 @@ function getFiltered(){
 function render(){
   const q=search.value.trim();
   displayed=getFiltered();
+  $("arrivalCard").hidden=active!=="transport" || !!q || savedOnly;
+  $("guideBanner").style.display=(active==="emergency" || !!q || savedOnly)?"none":"";
   clear.hidden=!q;
   syncCategories();syncSavedFilter();
   $("listTitle").textContent=savedOnly?(q?"Busca nos salvos":"Minhas frases salvas"):(q?"Resultados da busca":catMap.get(active).name);
@@ -456,10 +459,6 @@ $("share").addEventListener("click",async()=>{
   if(fallbackCopy(url))notify("Link copiado!");
   else window.prompt("Copie o endereço desta página:",url);
 });
-$("guideBanner").addEventListener("click",e=>{
-  if($("guideBanner").getAttribute("href")==="https://hwookhan.gumroad.com/l/guia-coreia-na-pratica"){e.preventDefault();notify("O guia completo ainda está em preparação.");}
-});
-if($("guideBanner").getAttribute("href")!=="https://hwookhan.gumroad.com/l/guia-coreia-na-pratica")$("guideBanner").removeAttribute("aria-disabled");
 $("savedFilter").addEventListener("click",()=>{savedOnly=!savedOnly;render();});
 search.addEventListener("input",render);
 clear.addEventListener("click",()=>{search.value="";render();search.focus();});

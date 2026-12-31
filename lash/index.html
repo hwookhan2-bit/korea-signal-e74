@@ -492,10 +492,7 @@ $("share").addEventListener("click",()=>{
   const page=new URL(location.href);page.search="";page.hash="";page.username="";page.password="";
   copyText(page.href,"Link copiado!","Copie o link:");
 });
-$("kitLink").addEventListener("click",e=>{
-  if($("kitLink").getAttribute("href")==="https://hwookhan.gumroad.com/l/kit-lash-e-sobrancelha"){e.preventDefault();notify("O kit ainda está em preparação.");}
-});
-if($("kitLink").getAttribute("href")!=="https://hwookhan.gumroad.com/l/kit-lash-e-sobrancelha")$("kitLink").removeAttribute("aria-disabled");
+$("kitLink").removeAttribute("aria-disabled");
 setPreset("fio");
 </script>
 </body>

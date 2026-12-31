@@ -81,19 +81,20 @@
 <div class="fallback" id="fallback" hidden><label for="fallback-text">Copie manualmente</label><textarea id="fallback-text" readonly rows="4"></textarea></div>
 <details class="formula-details"><summary>Como o cálculo funciona</summary><p>Somamos a hospedagem do grupo (valor por noite × noites), as despesas diárias por pessoa (alimentação e transporte × dias × viajantes) e os gastos da viagem em reais por pessoa (passagem, chip/ingressos e compras × viajantes). Os gastos em won são divididos pelo câmbio informado. As médias usam o total do grupo, incluindo passagem aérea.</p><p>O total em won é o total em reais multiplicado pela taxa informada. A apresentação é arredondada para centavos em reais e won inteiros; os cálculos usam os valores sem arredondamento intermediário.</p></details>
 </section>
+<section class="klook-box" lang="pt-BR" aria-labelledby="klook-title">
+  <h2 id="klook-title">Quanto reservar para passeios em Seul?</h2>
+  <p><span id="tripAllowance"></span> Busque “Seoul” na Klook e confira o preço por pessoa na sua data. Ao voltar, ajuste o campo “Chip/eSIM + ingressos” sem contar a mesma despesa duas vezes.</p>
+  <a class="klook-btn" href="https://affiliate.klook.com/redirect?aid=151451&aff_adid=1726439&k_site=https%3A%2F%2Fwww.klook.com%2F" target="_blank" rel="sponsored noopener noreferrer">Abrir a Klook e buscar passeios →</a>
+  <p class="klook-note">Link de afiliado: podemos receber uma pequena comissão sem custo extra para você.</p>
+</section>
 <section class="card cta" aria-labelledby="more-title"><h2 id="more-title">Mais ajuda para sua viagem</h2>
 <div class="cta-block"><h3>54 frases úteis em coreano</h3><p>Busque frases em português e mostre o coreano ao atendente. Ferramenta gratuita.</p><a class="button" href="https://hwookhan2-bit.github.io/korea-signal-e74/korea-travel-pt.html" target="_blank" rel="noopener noreferrer">Abrir frases grátis →</a></div>
-<div class="cta-block paid"><h3>Guia Coreia na Prática</h3><p>Organize chegada, transporte, alimentação, K-Beauty e roteiro em Seul com um guia digital.</p><span class="price">R$ 29,90 · pagamento único · PDF</span><a class="button dark" href="https://hwookhan.gumroad.com/l/guia-coreia-na-pratica" target="_blank" rel="noopener noreferrer">Conhecer o guia →</a></div>
+<div class="cta-block paid"><h3>Guia Coreia na Prática</h3><p>Já calculou os gastos? Planeje a chegada a Incheon, o transporte e as refeições com 7 capítulos em português.</p><span class="price">R$ 29,90 · pagamento único · PDF</span><a class="button dark" href="https://hwookhan.gumroad.com/l/guia-coreia-na-pratica" target="_blank" rel="noopener noreferrer">Ver o guia na Gumroad →</a></div>
 </section>
 </div>
 </main>
 <div class="wrap">
-<section class="klook-box" lang="pt-BR" aria-labelledby="klook-title">
-  <h2 id="klook-title">Passeios, AREX e ingressos na Coreia (Klook)</h2>
-  <p>Reserve com antecedência o trem AREX do aeroporto, ingressos para atrações e passeios na Coreia do Sul.</p>
-  <a class="klook-btn" href="https://affiliate.klook.com/redirect?aid=151451&aff_adid=1726439&k_site=https%3A%2F%2Fwww.klook.com%2F" target="_blank" rel="sponsored noopener noreferrer">Ver passeios e ingressos na Coreia →</a>
-  <p class="klook-note">Link de afiliado: podemos receber uma pequena comissão sem custo extra para você.</p>
-</section>
+
 <section class="seo-faq" lang="pt-BR" aria-labelledby="tool-faq-title">
   <h2 id="tool-faq-title">Perguntas frequentes</h2>
   <details>
@@ -150,9 +151,9 @@
  function update(){
    const errors=[]; const days=readValue('days','integer',1,365,errors); const travelers=readValue('travelers','integer',1,100,errors);const nights=readValue('nights','integer',0,365,errors); const rate=readValue('rate','decimal',0.000001,1000000,errors);
    const costs=fields.map(id=>readValue(id,'decimal',0,1000000000,errors));
-   if(errors.length){last=null; $('error').hidden=false; setText('error','Revise os campos destacados: '+errors.join('; ')+'. Use valores não negativos, taxa maior que zero e números inteiros para dias, noites e viajantes. Campos de gastos podem ser zero.');resultIds.forEach(id=>setText(id,'—'));items.forEach(x=>{x.segment.style.width='0%';x.value.textContent='—';});$('copy').disabled=true;setText('breakdown-note','Corrija os valores para atualizar a distribuição.');return;}
+   if(errors.length){$('tripAllowance').textContent='';last=null; $('error').hidden=false; setText('error','Revise os campos destacados: '+errors.join('; ')+'. Use valores não negativos, taxa maior que zero e números inteiros para dias, noites e viajantes. Campos de gastos podem ser zero.');resultIds.forEach(id=>setText(id,'—'));items.forEach(x=>{x.segment.style.width='0%';x.value.textContent='—';});$('copy').disabled=true;setText('breakdown-note','Corrija os valores para atualizar a distribuição.');return;}
    const [flight,lodging,food,transport,extras,shopping]=costs;const amounts=[flight*travelers,lodging*nights/rate,food*days*travelers/rate,transport*days*travelers/rate,extras*travelers,shopping*travelers]; const total=amounts.reduce((a,b)=>a+b,0);
-   last={days,travelers,nights,rate,amounts,total}; $('error').hidden=true; $('error').textContent=''; $('copy').disabled=false;
+   $('tripAllowance').textContent='Você incluiu '+brl.format(extras)+' por pessoa para chip/eSIM e ingressos na viagem inteira.';last={days,travelers,nights,rate,amounts,total}; $('error').hidden=true; $('error').textContent=''; $('copy').disabled=false;
    setPair('total',total,rate);setPair('day',total/days,rate);setPair('person',total/travelers,rate);setPair('person-day',total/(travelers*days),rate);
    setText('trip-detail',days+' '+(days===1?'dia':'dias')+' · '+nights+' '+(nights===1?'noite':'noites')+' · '+travelers+' '+(travelers===1?'viajante':'viajantes')+' · R$ 1 = '+number.format(rate)+' won');
    amounts.forEach((amount,i)=>{const share=total>0?amount/total:0;items[i].segment.style.width=(share*100)+'%';items[i].value.textContent=brl.format(amount)+' · '+percent.format(share);});
