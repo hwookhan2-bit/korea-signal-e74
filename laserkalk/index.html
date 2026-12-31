@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaserKalk — Rohlinge &amp; Stückkosten-Rechner</title>
+<meta name="description" content="Rohlinge für Lasergravuren nachbestellen und Stückkosten, Verkaufspreise und Gewinn für 10, 25 oder 50 Stück berechnen. Kostenlos und offline nutzbar.">
+<link rel="canonical" href="https://hwookhan2-bit.github.io/korea-signal-e74/laserkalk/">
+<meta name="theme-color" content="#1F2933">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1F2933;--amber:#D97706;--line:#d8dfe2;--muted:#52616c;--paper:#f3f5f5}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header div{width:min(1120px,92%);margin:auto}
+header{background:var(--ink);color:white;border-bottom:3px solid var(--amber)}
+header div,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header div{padding:16px 0}
+.brand{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:800;letter-spacing:-.8px}
+.mark{display:grid;place-items:center;width:34px;height:34px;background:#ffb348;color:var(--ink);border-radius:7px;font:bold 24px monospace}
+header small{color:#dae2e6}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;line-height:1.15;margin:30px 0 9px}
+h2{font-size:20px;letter-spacing:-.5px}
+p,small{color:var(--muted)}
+main{padding-bottom:36px}
+.layout,.fields,.metrics,.actions{display:grid;gap:16px}
+.layout{margin:24px 0;align-items:start}
+.panel{padding:clamp(16px,3vw,26px);border:1px solid var(--line);background:white;border-radius:14px;box-shadow:0 3px 6px #1f293305;min-width:0}
+.hero{background:var(--ink);color:white;border-radius:10px;padding:18px;margin:16px 0}
+.hero strong{display:block;color:#ffb348;font-size:clamp(34px,6vw,50px);line-height:1.2;letter-spacing:-.04em;overflow-wrap:anywhere}
+.hero small{color:#d6e0e5}
+.metrics,.actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metrics div{background:#f1f4f5;border-radius:9px;padding:12px}
+.metrics div:nth-child(2){background:#fff1d9}
+dt,label,.hero span{font-size:14px;font-weight:600}
+.metrics dd{font-size:23px;font-weight:750;overflow-wrap:anywhere}
+.breakdown{margin:20px 0}
+.breakdown div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #e8edef}
+.breakdown dt{font-weight:400;color:var(--muted)}
+.breakdown dd{font-size:14px;font-weight:650;text-align:right;overflow-wrap:anywhere}
+.breakdown div:last-child{border:0}
+button,input{font:inherit;color:inherit}
+button{background:white;border:1px solid #9caab2;border-radius:8px;padding:11px 8px;font-weight:650;font-size:14px;cursor:pointer}
+button:hover{background:#f6f8f9}
+#copy{background:var(--ink);color:white;border-color:var(--ink)}
+#copy:hover{background:#394957}
+#reset{border:0;text-decoration:underline;text-underline-offset:4px;padding:6px 0;color:#804200}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+fieldset{padding:0;margin:18px 0 0;border:none;min-width:0}
+legend{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:750;color:#854600;padding:0;margin-bottom:10px}
+.fields{gap:12px}
+label{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.control{display:flex;align-items:center;margin-top:5px;border:1px solid #98a5ad;padding:0 12px 0 0;border-radius:8px;gap:4px;background:white}
+.control:focus-within{outline:2px solid var(--amber);outline-offset:1px}
+.control span{font-size:13px;color:var(--muted);white-space:nowrap}
+input{padding:11px;width:100%;min-width:0;border:0;background:none;outline:0!important;font-size:16px}
+.control:has([aria-invalid=true]){border:2px solid #a72219;background:#fff5f3}
+.note,#feedback,#error,footer{font-size:14px;margin-top:14px}
+#error:not(:empty){color:#93240e;background:#fff0e9;padding:10px;border-radius:6px}
+#feedback:empty,#error:empty{margin:0}
+textarea{width:100%;margin-top:10px;font:inherit}
+.tablewrap{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:13px 10px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+thead{background:#edf1f2}
+.active{background:#fff3df}
+.active th{box-shadow:inset 3px 0 var(--amber)}
+aside,section.faq{margin-top:20px}
+aside{border-left:4px solid var(--amber);padding:10px 16px}
+summary{padding:15px 0;cursor:pointer;font-weight:650;flex-wrap:nowrap;list-style:none}
+summary::after{content:'+';color:#854600;font-size:20px}
+details[open] summary::after{content:'−'}
+details{border-bottom:1px solid var(--line)}
+details p{padding-bottom:16px}
+footer{color:var(--muted)}
+@media(min-width:480px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:1/-1}}
+@media(min-width:850px){.layout{grid-template-columns:1.12fr 1fr;gap:22px}form{grid-column:1;grid-row:1}.results{grid-column:2;grid-row:1;position:sticky;top:12px}}
+@media screen and (max-width:740px){
+table,tbody,tr,td,th{display:block}thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+tbody tr{border:1px solid var(--line);border-radius:9px;margin-bottom:10px;overflow:hidden}
+tbody th{background:#1f29330b}td{display:flex;justify-content:space-between;gap:10px;white-space:normal;overflow-wrap:anywhere;padding:8px 12px}td::before{content:attr(data-label);text-align:left;color:var(--muted)}td:last-child{border:0}}
+@media print{
+@page{margin:12mm}
+body{background:white;font-size:10pt}header,header small,.hero,.hero strong,.hero small{color:black;background:white}
+main,header div{width:100%}header div{padding:0}.mark,.actions,#feedback,#manual,#reset,aside,.faq,header small{display:none}
+h1{font-size:20pt;margin-top:10px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.panel{box-shadow:none;padding:10px}.hero{padding:0;margin:8px 0}.hero strong{font-size:23pt}.metrics div{padding:6px}.metrics dd{font-size:14pt}
+.fields{grid-template-columns:1fr;gap:2px}fieldset{margin-top:6px}legend{margin:2px 0}
+label{display:flex;flex-direction:row;align-items:center;justify-content:space-between;font-size:9pt}
+.control{border:none;margin:0;padding:0}input{width:68px;text-align:right;padding:1px;font-size:9pt}
+.breakdown div,th,td{padding:4px}.tablewrap{overflow:visible}table,.note,footer{font-size:9pt}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div><span class="brand"><span class="mark" aria-hidden="true">✳</span>LaserKalk</span><small>Für die Laserwerkstatt</small></div></header>
+<main>
+<h1>Rohlinge &amp; Stückkosten-Rechner</h1>
+<p>Wie viele Rohlinge fehlen für deinen Auftrag? Und welcher Preis deckt die Kosten und deine Zielmarge?</p>
+<div class="layout">
+<section class="panel results" aria-labelledby="resultTitle">
+<h2 id="resultTitle">Deine Kalkulation</h2>
+<div aria-live="polite" aria-atomic="true">
+<div class="hero"><span>Empfohlener Verkaufspreis pro Stück</span><strong id="price">–</strong><small id="quote"></small></div>
+<dl class="metrics">
+<div><dt>Rohlinge inkl. Ausschuss</dt><dd id="needed">–</dd></div>
+<div><dt>Nachzubestellen</dt><dd id="order">–</dd></div>
+<div><dt>Gesamt-Stückkosten</dt><dd id="unit">–</dd></div>
+<div><dt>Gewinn im Auftrag¹</dt><dd id="profit">–</dd></div>
+</dl>
+</div>
+<dl class="breakdown">
+<div><dt>Rohlinge gesamt</dt><dd id="material">–</dd></div>
+<div><dt>Versand und Verpackung</dt><dd id="shipping">–</dd></div>
+<div><dt>Maschinenkosten</dt><dd id="machine">–</dd></div>
+<div><dt>Arbeitskosten</dt><dd id="labor">–</dd></div>
+<div><dt>Gesamtkosten vor Gebühren</dt><dd id="total">–</dd></div>
+<div><dt>Plattform- und Zahlungsgebühren</dt><dd id="fees">–</dd></div>
+</dl>
+<div class="actions"><button id="copy" type="button">Ergebnis kopieren</button><button id="print" type="button">Drucken</button></div>
+<p id="feedback" role="status"></p>
+<textarea hidden readonly rows="7" aria-label="Ergebnis zum manuellen Kopieren" id="manual"></textarea>
+<p class="note">¹ Geschätzter Gewinn nach den erfassten Kosten und Gebühren, vor Steuern.</p>
+</section>
+<form class="panel" id="inputs" autocomplete="off" novalidate>
+<div class="row"><h2>Auftragsdaten</h2><button id="reset" type="button">Beispiel laden</button></div>
+<p class="note">Änderungen werden sofort übernommen. Gib Zahlen ohne Tausendertrennzeichen ein.</p>
+<div id="groups"></div>
+<p role="alert" id="error"></p>
+</form>
+</div>
+<section class="panel">
+<h2>Staffelpreis-Vergleich</h2>
+<p class="note">Jede Zeile zeigt einen eigenen Auftrag. Versand und Verpackung fallen jeweils einmal an.</p>
+<div class="tablewrap">
+<table aria-label="Kalkulation für drei Bestellmengen">
+<thead><tr><th scope="col">Menge</th><th scope="col">Rohlinge</th><th scope="col">Gesamtkosten</th><th scope="col">Preis je Stück</th><th scope="col">Angebot gesamt</th><th scope="col">Gewinn¹</th></tr></thead>
+<tbody id="tiers"></tbody>
+</table>
+</div>
+<p class="note">Die Gesamtkosten enthalten Material, Versand, Maschine und Arbeit. Die Verkaufsgebühren sind im empfohlenen Preis und im geschätzten Gewinn berücksichtigt.</p>
+</section>
+<!-- AFFILIATE_SLOT_LASER -->
+<aside><strong>Vor dem Nachbestellen</strong><p>Vergleiche den Preis pro Rohling einschließlich Versand. Prüfe auch, ob die Packungsgröße zur benötigten Menge passt.</p></aside>
+<section class="panel faq">
+<h2>Häufige Fragen</h2>
+<details><summary>Wie wird der Ausschuss berücksichtigt?</summary><p>Die Bestellmenge wird durch den erwarteten Anteil verwendbarer Stücke geteilt und auf ganze Rohlinge aufgerundet. Bei 50 Stück und 5 % Ausschuss sind das 53 Rohlinge. Der tatsächliche Bedarf kann abweichen. Laser- und Arbeitszeit gelten pro fertigem Stück. Rechne zusätzliche Zeit für Fehlversuche bei Bedarf in die Minuten ein.</p></details>
+<details><summary>Warum senkt der Lagerbestand die Stückkosten nicht?</summary><p>Auch vorhandene Rohlinge haben einen Einkaufspreis. Deshalb zählen alle benötigten Rohlinge zu den Materialkosten. Der Bestand reduziert nur die Nachbestellmenge. Versand und Verpackung werden als Pauschale auf die fertigen Stücke verteilt. Setze die Pauschale auf 0, wenn sie entfällt.</p></details>
+<details><summary>Wie entsteht der empfohlene Verkaufspreis?</summary><p>Gebühren und Zielmarge beziehen sich auf den Verkaufspreis. Bei 12 % Gebühren und 35 % Marge bleiben 53 % für die Kosten. Der Rechner teilt die ungerundeten Stückkosten durch 0,53 und rundet den Preis auf volle Cent auf. Der geschätzte Gewinn basiert auf diesem Angebotspreis.</p></details>
+</section>
+<footer>LaserKalk ist eine unverbindliche Kalkulationshilfe. Alle Eingaben bleiben im Browser. Der Rechner enthält keine Angaben zu Laserleistung oder Sicherheitseinstellungen und bietet keine Steuer- oder Rechtsberatung. Umsatzsteuer und Kleinunternehmerregelung werden nicht berücksichtigt.</footer>
+<noscript>Bitte aktiviere JavaScript, um den Rechner zu nutzen.</noscript>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const euro=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
+const num=new Intl.NumberFormat('de-DE');
+const money=cents=>euro.format(cents/100);
+const create=(tag,content)=>{const el=document.createElement(tag);if(content!==undefined)el.textContent=content;return el};
+const groups=[
+['Menge und Material',[
+ ['qty','Bestellmenge','50','Stück',1,1000000],
+ ['defect','Ausschussquote','5','%',0,98.99],
+ ['stock','Aktueller Lagerbestand','12','Stück',0,10000000],
+ ['blank','Einkaufspreis je Rohling','2,40','€',0,1000000],
+ ['ship','Versand und Verpackung je Bestellung','6,90','€',0,1000000]]],
+['Maschine und Arbeit',[
+ ['laser','Laserzeit pro Stück','4','Min.',0,100000],
+ ['rate','Maschinenstundensatz','18','€/h',0,100000],
+ ['work','Arbeitszeit pro Stück','3','Min.',0,100000],
+ ['wage','Stundensatz für Arbeit','25','€/h',0,100000]]],
+['Verkauf',[
+ ['fee','Plattform- und Zahlungsgebühr','12','%',0,99.99],
+ ['margin','Zielmarge','35','%',0,99.99]]]];
+for(const [heading,fields] of groups){
+ const set=create('fieldset'),grid=create('div');grid.className='fields';
+ set.append(create('legend',heading),grid);
+ for(const [id,name,value,unit] of fields){
+  const label=create('label',name),box=create('span'),input=create('input');
+  box.className='control';if(id==='ship')label.className='wide';
+  input.id=id;input.type='text';input.inputMode=unit==='Stück'?'numeric':'decimal';
+  input.defaultValue=value;input.value=value;input.required=true;input.setAttribute('aria-describedby','error');
+  box.append(input,create('span',unit));label.append(box);grid.append(label);
+ }
+ $('groups').append(set);
+}
+const fields=groups.flatMap(g=>g[1]);
+const keys=['price','quote','needed','order','unit','profit','material','shipping','machine','labor','total','fees'];
+let summary='';
+// Alle Eingaben außer Stückzahlen in Hundertsteln. Zeitkosten in Bruchteilen eines Cents.
+function calculate(q,v){
+ const needed=Math.ceil(q*10000/(10000-v.defect));
+ const material=needed*v.blank,shipping=v.ship;
+ const machineRaw=q*v.laser*v.rate,laborRaw=q*v.work*v.wage;
+ const raw=(material+shipping)*6000+machineRaw+laborRaw;
+ const divisor=6000*q*(10000-v.fee-v.margin);
+ if(!Number.isSafeInteger(raw)||!Number.isSafeInteger(raw*10000)||!Number.isSafeInteger(divisor))throw new Error('Die Beträge sind für eine genaue Berechnung zu groß. Bitte prüfe die Eingaben.');
+ const price=Math.ceil(raw*10000/divisor),sales=q*price;
+ if(!Number.isSafeInteger(sales*10000))throw new Error('Der Angebotspreis ist zu hoch. Bitte prüfe Kosten, Gebühren und Marge.');
+ const fees=sales*v.fee/10000,total=raw/6000;
+ return {q,needed,order:Math.max(0,needed-v.stock),material,shipping,machine:machineRaw/6000,labor:laborRaw/6000,total,unit:total/q,price,sales,fees,profit:sales-total-fees};
+}
+function update(){
+ $('feedback').textContent='';$('manual').hidden=true;$('manual').value='';$('error').textContent='';
+ $('tiers').replaceChildren();summary='';$('copy').disabled=true;
+ const v={},errors=[];
+ for(const [id,name,,unit,min,max] of fields){
+  const el=$(id),s=el.value.trim(),whole=unit==='Stück';
+  const valid=(whole?/^\d+$/:/^\d+(?:[.,]\d{1,2})?$/).test(s);
+  const n=Number(s.replace(',','.'));
+  const bad=!valid||n<min||n>max;
+  el.setAttribute('aria-invalid',String(bad));
+  if(bad)errors.push(name+' – bitte '+(whole?'eine ganze Zahl':'eine Zahl mit höchstens zwei Nachkommastellen')+' von '+num.format(min)+' bis '+num.format(max)+' eingeben.');
+  v[id]=whole?n:Math.round(n*100);
+ }
+ if(!errors.length&&v.fee+v.margin>=10000){
+  errors.push('Gebühr und Zielmarge müssen zusammen unter 100 % liegen.');
+  for(const id of ['fee','margin'])$(id).setAttribute('aria-invalid','true');
+ }
+ try{
+  if(errors.length)throw new Error(errors.join(' '));
+  const r=calculate(v.qty,v),tiers=[10,25,50].map(q=>calculate(q,v));
+  for(const key of keys){
+   $(key).textContent=key==='quote'?num.format(r.q)+' Stück · Angebot gesamt '+money(r.sales):
+    ['needed','order'].includes(key)?num.format(r[key]):money(r[key]);
+  }
+  const labels=['Menge','Rohlinge','Gesamtkosten','Preis je Stück','Angebot gesamt','Gewinn¹'];
+  const lines=['LaserKalk – '+num.format(r.q)+' Stück','Rohlinge inkl. Ausschuss: '+num.format(r.needed),
+   'Lagerbestand: '+num.format(v.stock),'Nachzubestellen: '+num.format(r.order),
+   'Gesamtkosten vor Gebühren: '+money(r.total),'Stückkosten: '+money(r.unit),
+   'Verkaufspreis je Stück: '+money(r.price),'Angebot gesamt: '+money(r.sales),
+   'Gebühren: '+money(r.fees),'Geschätzter Gewinn vor Steuern: '+money(r.profit),'',labels.join(' | ')];
+  for(const a of tiers){
+   const tr=create('tr');if(a.q===v.qty)tr.className='active';
+   const values=[a.q+' Stück',num.format(a.needed),money(a.total),money(a.price),money(a.sales),money(a.profit)];
+   values.forEach((value,i)=>{const cell=create(i?'td':'th',value);if(i)cell.dataset.label=labels[i];else cell.scope='row';tr.append(cell)});
+   $('tiers').append(tr);lines.push(values.join(' | '));
+  }
+  lines.push('¹ Geschätzter Gewinn vor Steuern.');summary=lines.join('\n');$('copy').disabled=false;
+ }catch(e){
+  for(const key of keys)$(key).textContent='–';
+  $('error').textContent=e.message;$('quote').textContent='Bitte prüfe die Auftragsdaten.';
+  const tr=create('tr'),cell=create('td','Keine gültige Kalkulation.');cell.colSpan=6;tr.append(cell);$('tiers').append(tr);
+ }
+}
+$('inputs').addEventListener('input',update);
+$('inputs').addEventListener('submit',e=>e.preventDefault());
+$('reset').onclick=()=>{$('inputs').reset();update()};
+$('print').onclick=()=>window.print();
+$('copy').onclick=async()=>{
+ if(!summary)return;
+ try{await navigator.clipboard.writeText(summary);$('feedback').textContent='Ergebnis kopiert.'}
+ catch{
+  const area=$('manual');area.value=summary;area.hidden=false;area.focus();area.select();
+  let done=false;try{done=document.execCommand('copy')}catch{}
+  area.hidden=done;$('feedback').textContent=done?'Ergebnis kopiert.':'Bitte kopiere den markierten Text manuell.';
+ }
+};
+update();
+</script>
+</body>
+</html>
