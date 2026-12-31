@@ -153,8 +153,8 @@ dialog[open]{display:flex;flex-direction:column}
   </section>
 </main>
 <footer class="wrap footer">
-  <!-- Troque #LINK_GUIA_PT pela URL real quando o guia estiver publicado. Remova o elemento para ocultar o banner. -->
-  <a href="#LINK_GUIA_PT" class="banner" id="guideBanner" aria-disabled="true">
+  <!-- Troque https://hwookhan.gumroad.com/l/guia-coreia-na-pratica pela URL real quando o guia estiver publicado. Remova o elemento para ocultar o banner. -->
+  <a href="https://hwookhan.gumroad.com/l/guia-coreia-na-pratica" class="banner" id="guideBanner" aria-disabled="true">
     <span><strong>Guia completo de viagem &amp; K-Beauty em breve</strong><small>Mais recursos para preparar sua viagem.</small></span><span aria-hidden="true">→</span>
   </a>
   <div class="footnote">
@@ -419,9 +419,9 @@ $("share").addEventListener("click",async()=>{
   else window.prompt("Copie o endereço desta página:",url);
 });
 $("guideBanner").addEventListener("click",e=>{
-  if($("guideBanner").getAttribute("href")==="#LINK_GUIA_PT"){e.preventDefault();notify("O guia completo ainda está em preparação.");}
+  if($("guideBanner").getAttribute("href")==="https://hwookhan.gumroad.com/l/guia-coreia-na-pratica"){e.preventDefault();notify("O guia completo ainda está em preparação.");}
 });
-if($("guideBanner").getAttribute("href")!=="#LINK_GUIA_PT")$("guideBanner").removeAttribute("aria-disabled");
+if($("guideBanner").getAttribute("href")!=="https://hwookhan.gumroad.com/l/guia-coreia-na-pratica")$("guideBanner").removeAttribute("aria-disabled");
 $("savedFilter").addEventListener("click",()=>{savedOnly=!savedOnly;render();});
 search.addEventListener("input",render);
 clear.addEventListener("click",()=>{search.value="";render();search.focus();});

@@ -281,8 +281,8 @@ label{display:block;font-weight:700;font-size:.82rem;margin-bottom:6px;line-heig
     </section>
   </div>
   <footer class="bottom">
-    <!-- Substitua #LINK_KIT_LASH pela URL real do produto quando disponível. -->
-    <a class="banner" id="kitLink" href="#LINK_KIT_LASH" aria-disabled="true"><span class="banner-label">Kit completo em breve — planilhas e mensagens para WhatsApp</span><span aria-hidden="true">→</span></a>
+    <!-- Substitua https://hwookhan.gumroad.com/l/kit-lash-e-sobrancelha pela URL real do produto quando disponível. -->
+    <a class="banner" id="kitLink" href="https://hwookhan.gumroad.com/l/kit-lash-e-sobrancelha" aria-disabled="true"><span class="banner-label">Kit completo em breve — planilhas e mensagens para WhatsApp</span><span aria-hidden="true">→</span></a>
     <p class="disclaimer">Simulação educativa — não substitui orientação contábil.</p>
   </footer>
 </main>
@@ -470,9 +470,9 @@ $("share").addEventListener("click",()=>{
   copyText(page.href,"Link copiado!","Copie o link:");
 });
 $("kitLink").addEventListener("click",e=>{
-  if($("kitLink").getAttribute("href")==="#LINK_KIT_LASH"){e.preventDefault();notify("O kit ainda está em preparação.");}
+  if($("kitLink").getAttribute("href")==="https://hwookhan.gumroad.com/l/kit-lash-e-sobrancelha"){e.preventDefault();notify("O kit ainda está em preparação.");}
 });
-if($("kitLink").getAttribute("href")!=="#LINK_KIT_LASH")$("kitLink").removeAttribute("aria-disabled");
+if($("kitLink").getAttribute("href")!=="https://hwookhan.gumroad.com/l/kit-lash-e-sobrancelha")$("kitLink").removeAttribute("aria-disabled");
 setPreset("fio");
 </script>
 </body>
