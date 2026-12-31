@@ -37,6 +37,8 @@ main.wrap{margin-top:-16px;padding-bottom:30px}
 .sub{color:var(--muted);font-size:12px}
 .copy{border:0;border-radius:9px;background:var(--yellow);color:var(--navy);font-weight:800;padding:10px 13px;min-height:44px;flex-shrink:0}
 .copy:disabled{opacity:.5;cursor:not-allowed}
+.tool-share{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;font-weight:800;font-size:14px;padding:10px 13px;margin-top:12px}
+.tool-share:active{transform:scale(.99)}
 .card{border:1px solid var(--line);border-radius:15px;background:white;padding:16px;margin:0 0 13px}
 h2{margin:0 0 11px;font-size:19px;line-height:1.3}
 h3{margin:16px 0 8px;font-size:15px}
@@ -138,6 +140,7 @@ textarea{width:100%;min-height:90px;padding:10px;border:1px solid #AAB7CA;border
       <label class="toggle"><input id="small" type="checkbox"><span data-t="small"></span></label>
       <div id="smallBox" hidden><p class="warn" data-t="smallNote"></p><label class="toggle"><input id="agreed" type="checkbox"><span data-t="agreed"></span></label></div>
       <p class="note" data-t="sectorNote"></p>
+      <p class="warn" data-t="agriWarn"></p>
       <h3 data-t="other"></h3>
       <div class="grid">
         <label class="field"><span data-t="meal"></span><input id="meal" type="number" inputmode="numeric" min="0" max="200000" step="1" value="0"><span class="hint" data-t="mealHint"></span></label>
@@ -171,6 +174,15 @@ textarea{width:100%;min-height:90px;padding:10px;border:1px solid #AAB7CA;border
       <h3 data-t="chart"></h3>
       <div id="bars"></div>
       <p class="disclaimer" data-t="disclaimer"></p>
+    </div>
+    <div class="card" id="diffCard">
+      <h2 data-t="diffTitle"></h2>
+      <label class="field"><span data-t="actualPay"></span><input id="actualPay" type="number" inputmode="numeric" min="0" max="100000000" step="1" placeholder="2500000"></label>
+      <dl class="rows" id="diffRows"></dl>
+      <p class="note" data-t="diffNote"></p>
+      <div class="links" style="margin-top:10px">
+        <a class="link" href="https://hwookhan.gumroad.com/l/paycheck-exit-money-guide-2027" target="_blank" rel="noopener noreferrer"><span data-t="diffGuide"></span><span class="price">$9</span></a>
+      </div>
     </div>
   </section>
   <section id="exit" role="tabpanel" aria-labelledby="tab-exit" hidden>
@@ -206,6 +218,9 @@ textarea{width:100%;min-height:90px;padding:10px;border:1px solid #AAB7CA;border
       <a class="link" href="https://hwookhan.gumroad.com/l/safe-money-growth-guide-2027" target="_blank" rel="noopener noreferrer"><span data-t="money"></span><span class="price">$7</span></a>
       <a class="link" href="https://hwookhan.gumroad.com/l/korea-survival-kit-for-e9-workers" target="_blank" rel="noopener noreferrer"><span data-t="kit"></span><span class="price">$12</span></a>
     </div>
+    <button class="tool-share" id="shareTool" type="button" data-t="shareTool"></button>
+    <div id="shareToolStatus" class="sub" aria-live="polite"></div>
+    <p class="disclaimer" data-t="shareToolHint"></p>
     <p class="disclaimer" data-t="linksNote"></p>
     <!-- Future affiliate slot: Wise -->
     <!-- Future affiliate slot: Airalo -->
@@ -251,6 +266,7 @@ holiday2:["Holiday work: beyond 8h/day","Kerja hari libur: lebih dari 8 jam/hari
 small:["Workplace regularly has fewer than 5 employees","Tempat kerja biasanya memiliki kurang dari 5 karyawan","Nơi làm việc thường xuyên có dưới 5 lao động"],smallNote:["Statutory overtime, night and holiday premiums may not apply. This model uses 1× extra work and no night premium unless agreed premiums are selected. Check 1350.","Tambahan upah lembur, malam dan hari libur menurut undang-undang mungkin tidak berlaku. Model memakai 1× untuk kerja tambahan dan tanpa premi malam, kecuali premi disepakati. Hubungi 1350.","Phụ cấp tăng ca, ban đêm và ngày nghỉ theo luật có thể không áp dụng. Công cụ tính 1× giờ làm thêm, không cộng phụ cấp đêm, trừ khi chọn mức đã thỏa thuận. Hỏi 1350."],
 agreed:["Apply standard premiums if agreed in contract","Terapkan premi standar jika disepakati dalam kontrak","Áp dụng mức phụ cấp chuẩn nếu hợp đồng có thỏa thuận"],
 sectorNote:["Standard covered workplaces only. Agriculture, fishing and other exceptions may have different rules. Ask 1350; this tool does not decide legal entitlement.","Untuk tempat kerja yang tercakup aturan standar. Pertanian, perikanan dan pengecualian lain bisa berbeda. Tanyakan ke 1350; alat ini tidak menentukan hak hukum.","Áp dụng mô hình nơi làm việc thông thường thuộc luật. Nông nghiệp, thủy sản và trường hợp ngoại lệ có thể khác. Hỏi 1350; công cụ không xác định quyền lợi pháp lý."],
+agriWarn:["Agriculture, livestock & fishing have statutory exemptions on working hours/holidays — verify with 1350.","Pertanian, peternakan & perikanan punya pengecualian hukum soal jam kerja/hari libur — konfirmasi ke 1350.","Nông nghiệp, chăn nuôi & thủy sản có ngoại lệ theo luật về giờ làm việc/ngày nghỉ — xác nhận với 1350."],
 other:["Other pay and deductions","Tambahan dan potongan lain","Khoản khác và khấu trừ"],
 meal:["Tax-free meal allowance (₩) 식대","Uang makan bebas pajak (₩) 식대","Tiền ăn miễn thuế (₩) 식대"],mealHint:["Up to ₩200,000, only if eligible; do not add meals already included in pay.","Maks. ₩200.000 jika memenuhi syarat; jangan tambah uang makan yang sudah masuk gaji.","Tối đa ₩200.000 nếu đủ điều kiện; không cộng lại tiền ăn đã có trong lương."],
 dorm:["Dormitory deduction (₩) 기숙사비","Potongan asrama (₩) 기숙사비","Khấu trừ ký túc xá (₩) 기숙사비"],
@@ -272,7 +288,8 @@ invalidExit:["Enter valid dates with end after start, and valid wage amounts.","
 exitBreakdown:["2. Your exit estimate","2. Estimasi uang pulang","2. Ước tính tiền khi thôi việc"],service:["Continuous service","Masa kerja berkelanjutan","Thời gian làm liên tục"],days:["days","hari","ngày"],months:["months","bulan","tháng"],effectiveDaily:["Daily wage used","Upah harian yang digunakan","Lương ngày dùng để tính"],formula:["Severance = higher of average/ordinary daily wage × 30 × service days ÷ 365. If ordinary wage is blank, its minimum is not tested. This is before tax; bonuses, exclusions, exact calendar days and final settlement can change the result.","Pesangon = upah harian rata-rata atau biasa (mana lebih tinggi) × 30 × hari kerja berkelanjutan ÷ 365. Jika upah biasa kosong, batas minimumnya tidak diperiksa. Ini sebelum pajak; bonus, pengecualian, jumlah hari kalender dan penyelesaian akhir bisa mengubah hasil.","Trợ cấp = mức cao hơn giữa lương ngày bình quân/thông thường × 30 × số ngày làm liên tục ÷ 365. Nếu để trống lương thông thường, chưa kiểm tra mức sàn này. Đây là trước thuế; tiền thưởng, khoản loại trừ, số ngày lịch và quyết toán có thể làm thay đổi kết quả."],
 departure:["Departure Guarantee Insurance (출국만기보험)","Asuransi Jaminan Kepulangan (출국만기보험)","Bảo hiểm bảo đảm xuất cảnh (출국만기보험)"],departureNote:["The employer typically pays 8.3% of monthly ordinary wage into this insurance. It covers part or all of statutory severance, not an extra severance payment. If the payout is lower than required severance, the employer must pay the remaining difference directly. Confirm the payout; do not deduct premiums from employee wages.","Pemberi kerja biasanya menyetor 8,3% upah biasa bulanan ke asuransi ini. Asuransi menutup sebagian atau seluruh pesangon wajib, bukan pesangon tambahan. Jika pembayaran kurang dari pesangon wajib, pemberi kerja harus membayar selisih langsung. Konfirmasi jumlahnya; jangan potong premi dari gaji pekerja.","Chủ sử dụng thường đóng 8,3% lương thông thường tháng vào bảo hiểm này. Khoản chi trả bù một phần hoặc toàn bộ trợ cấp theo luật, không phải trợ cấp cộng thêm. Nếu thấp hơn mức bắt buộc, chủ sử dụng phải trả trực tiếp phần chênh lệch. Xác nhận số chi trả; không trừ phí này từ lương người lao động."],
 difference:["Estimated employer balance","Perkiraan selisih dari pemberi kerja","Chênh lệch chủ sử dụng phải trả (ước tính)"],unknown:["Not confirmed","Belum dikonfirmasi","Chưa xác nhận"],checklist:["Before you leave","Sebelum pulang","Trước khi về nước"],checkLabor:["1350 — confirm wages, severance and any unpaid balance.","1350 — konfirmasi gaji, pesangon dan sisa belum dibayar.","1350 — xác nhận lương, trợ cấp và khoản còn thiếu."],checkPension:["1355 — check NPS lump-sum refund eligibility and documents.","1355 — periksa syarat dan dokumen pengembalian pensiun sekaligus.","1355 — kiểm tra điều kiện và giấy tờ hoàn trả hưu trí một lần."],checkBank:["Confirm bank account, insurance claim and payment method before departure.","Konfirmasi rekening bank, klaim asuransi dan metode pembayaran sebelum pulang.","Xác nhận tài khoản ngân hàng, hồ sơ bảo hiểm và cách nhận tiền trước khi rời Hàn Quốc."],checkVisa:["1345 — confirm visa and departure rules.","1345 — konfirmasi aturan visa dan keberangkatan.","1345 — xác nhận quy định thị thực và xuất cảnh."],
-next:["Free resources & guides","Materi gratis & panduan","Tài liệu miễn phí & hướng dẫn"],free:["First 30 Days in Korea — free checklist","30 Hari Pertama di Korea — checklist gratis","30 ngày đầu tại Hàn Quốc — danh sách miễn phí"],freePrice:["$0+","$0+","$0+"],guide:["2027 Paycheck & Exit Money Guide","Panduan Gaji & Uang Pulang 2027","Hướng dẫn Lương & Tiền về nước 2027"],money:["Safe Money Growth Guide 2027","Panduan Mengelola Uang dengan Aman 2027","Hướng dẫn quản lý tiền an toàn 2027"],kit:["Korea Survival Kit (91 EPS-TOPIK quizzes)","Paket Bertahan di Korea (91 kuis EPS-TOPIK)","Bộ cẩm nang Hàn Quốc (91 bài trắc nghiệm EPS-TOPIK)"],linksNote:["Optional guides on Gumroad; product links need internet. Paid guides may be in English.","Panduan opsional di Gumroad; tautan membutuhkan internet. Panduan berbayar mungkin berbahasa Inggris.","Hướng dẫn tùy chọn trên Gumroad; cần internet để mở liên kết. Tài liệu trả phí có thể bằng tiếng Anh."],
+next:["Free resources & guides","Materi gratis & panduan","Tài liệu miễn phí & hướng dẫn"],free:["First 30 Days in Korea — free checklist","30 Hari Pertama di Korea — checklist gratis","30 ngày đầu tại Hàn Quốc — danh sách miễn phí"],freePrice:["$0+","$0+","$0+"],guide:["2027 Paycheck & Exit Money Guide (English PDF)","Panduan Gaji & Uang Pulang 2027 (English PDF)","Hướng dẫn Lương & Tiền về nước 2027 (English PDF)"],money:["Safe Money Growth Guide 2027 (English PDF)","Panduan Mengelola Uang dengan Aman 2027 (English PDF)","Hướng dẫn quản lý tiền an toàn 2027 (English PDF)"],kit:["Korea Survival Kit (91 EPS-TOPIK quizzes) — English PDF","Paket Bertahan di Korea (91 kuis EPS-TOPIK) — English PDF","Bộ cẩm nang Hàn Quốc (91 bài trắc nghiệm EPS-TOPIK) — English PDF"],linksNote:["Optional guides on Gumroad; product links need internet. All paid guides are English PDFs.","Panduan opsional di Gumroad; tautan membutuhkan internet. Semua panduan berbayar berupa PDF berbahasa Inggris.","Hướng dẫn tùy chọn trên Gumroad; cần internet để mở liên kết. Tất cả cẩm nang có phí là PDF tiếng Anh."],
+diffTitle:["Paycheck Difference Checker","Cek Selisih Gaji","Kiểm tra chênh lệch lương"],actualPay:["Actual pay received (KRW)","Gaji bersih yang diterima (₩)","Lương thực nhận (₩)"],diffActual:["Actual pay received","Gaji yang diterima","Lương thực nhận"],diffResult:["Difference (Estimated net − Actual)","Selisih (Perkiraan bersih − Aktual)","Chênh lệch (Thực nhận ước tính − Thực tế)"],diffNote:["A gap is a check point, not proof of underpayment — confirm with 1350.","Selisih adalah titik periksa, bukan bukti kekurangan bayar — konfirmasi ke 1350.","Chênh lệch chỉ là điểm cần kiểm tra, không phải bằng chứng bị trả thiếu — xác nhận với 1350."],diffGuide:["Paycheck & Exit Money Guide (English PDF)","Panduan Gaji & Uang Pulang (English PDF)","Hướng dẫn Lương & Tiền về nước (English PDF)"],shareTool:["Share tool link","Bagikan tautan alat","Chia sẻ liên kết công cụ"],shareToolCopied:["Link copied — URL only, no pay or date data included.","Tautan tersalin — hanya URL, tanpa data gaji atau tanggal.","Đã chép liên kết — chỉ URL, không có dữ liệu lương hay ngày."],shareToolFail:["Could not copy automatically — copy the address bar link.","Tidak bisa menyalin otomatis — salin tautan di bilah alamat.","Không thể tự động chép — hãy chép liên kết trên thanh địa chỉ."],shareToolHint:["Copies only this calculator's URL — never the numbers you entered.","Hanya menyalin URL kalkulator ini — bukan angka yang Anda masukkan.","Chỉ chép URL của máy tính này — không chép số bạn đã nhập."],
 disclaimer:["Independent educational estimator — not official HRD Korea, MOEL, NPS, or legal advice. Always confirm your pay & visa rules with 1350 / 1345.","Kalkulator edukasi independen — bukan dari HRD Korea, MOEL, NPS, atau nasihat hukum. Selalu konfirmasi aturan gaji dan visa melalui 1350 / 1345.","Công cụ ước tính giáo dục độc lập — không phải công cụ chính thức của HRD Korea, MOEL, NPS hay tư vấn pháp lý. Luôn xác nhận quy định về lương và thị thực qua 1350 / 1345."],
 sources:["Official references & assumptions","Rujukan resmi & asumsi","Nguồn chính thức và giả định"],srcWage:["MOEL minimum wage notice 2026-60","Pengumuman upah minimum MOEL 2026-60","Thông báo lương tối thiểu MOEL 2026-60"],srcLabor:["Labor Standards Act","Undang-Undang Standar Ketenagakerjaan","Luật Tiêu chuẩn lao động"],srcPension:["NPS contribution reform","Reformasi iuran NPS","Cải cách mức đóng NPS"],srcBounds:["NPS income limits","Batas penghasilan NPS","Giới hạn thu nhập NPS"],srcHealth:["NHIS 2027 rates","Tarif NHIS 2027","Mức đóng NHIS 2027"],srcEI:["Work24 EI current rate","Tarif EI saat ini — Work24","Mức EI hiện hành — Work24"],srcTax:["NTS withholding tax guidance","Panduan pemotongan pajak NTS","Hướng dẫn khấu trừ thuế NTS"],srcExit:["MOEL severance formula","Rumus pesangon MOEL","Công thức trợ cấp thôi việc MOEL"],srcEPS:["EPS departure insurance","Asuransi kepulangan EPS","Bảo hiểm xuất cảnh EPS"],srcRefund:["NPS foreign-worker refund","Pengembalian NPS pekerja asing","Hoàn trả NPS cho lao động nước ngoài"],checked:["Rates checked 31 Dec 2026. Review annually. Offline calculations do not update automatically.","Tarif diperiksa 31 Des 2026. Tinjau tiap tahun. Perhitungan offline tidak diperbarui otomatis.","Mức đóng kiểm tra ngày 31/12/2026. Xem lại hằng năm. Công cụ ngoại tuyến không tự cập nhật."],privacy:["Calculations stay on your device. No tracking or personal data collected.","Perhitungan tetap di perangkat Anda. Tanpa pelacakan atau pengumpulan data pribadi.","Tính toán ngay trên thiết bị. Không theo dõi hay thu thập dữ liệu cá nhân."]
 };
@@ -339,8 +356,17 @@ function duration(e){return e.months+" "+t("months")+" + "+e.rem+" "+t("days")+"
 function renderExit(e){var r=$("exitRows");r.textContent="";if(!e){row(r,t("exitTotal"),"—",true);return}
   row(r,t("service"),duration(e));row(r,t("effectiveDaily"),money(e.daily));row(r,t("exitTotal"),money(e.severance),true);row(r,t("payout"),e.payout===null?t("unknown"):money(e.payout));row(r,t("difference"),e.balance===null?t("unknown"):money(e.balance));
 }
+function renderDiff(){
+  var r=$("diffRows");r.textContent="";
+  var net=lastPay?lastPay.net:null,el=$("actualPay"),raw=el.value,actual=null;
+  if(raw!==""&&Number.isFinite(Number(raw))&&Number(raw)>=0&&!(el.validity&&!el.validity.valid))actual=Number(raw);
+  row(r,t("net"),net===null?"—":money(net));
+  row(r,t("diffActual"),actual===null?"—":money(actual));
+  var diff=(net!==null&&actual!==null)?net-actual:null;
+  row(r,t("diffResult"),diff===null?"—":(diff>0?"+":"")+money(diff),true);
+}
 function refresh(){
-  lastPay=calcPay();lastExit=calcExit();renderPay(lastPay);renderExit(lastExit);
+  lastPay=calcPay();lastExit=calcExit();renderPay(lastPay);renderExit(lastExit);renderDiff();
   var p=tab==="pay"?lastPay:lastExit;
   write("summaryLabel",t(tab==="pay"?"net":"exitTotal"));write("summaryAmount",p?money(tab==="pay"?p.net:p.severance):"—");
   write("summarySub",p?(tab==="pay"?t("gross")+": "+money(p.gross):duration(p)):"");
@@ -351,7 +377,7 @@ function changeLang(l){lang=l;document.documentElement.lang=l;document.title="Ko
   document.querySelectorAll("[data-t]").forEach(function(el){el.textContent=t(el.dataset.t)});
   document.querySelectorAll("[data-a]").forEach(function(el){el.setAttribute("aria-label",t(el.dataset.a))});
   document.querySelectorAll("[data-lang]").forEach(function(el){el.setAttribute("aria-pressed",String(el.dataset.lang===l))});
-  $("freeLink").href="https://hwookhan.gumroad.com/l/first-30-days-korea-free"+(l==="en"?"":"-"+l);refresh();
+  $("freeLink").href="https://hwookhan.gumroad.com/l/first-30-days-korea-free"+(l==="en"?"":"-"+l);write("shareToolStatus","");refresh();
 }
 function changeTab(next){tab=next;["pay","exit"].forEach(function(k){visible(k,k===next);$("tab-"+k).setAttribute("aria-selected",String(k===next));$("tab-"+k).tabIndex=k===next?0:-1});refresh()}
 function share(){
@@ -365,6 +391,12 @@ function share(){
 }
 function copyFallback(text){var box=$("shareFallback");box.value=text;visible("shareFallback",true);box.focus();box.select();box.setSelectionRange(0,text.length);try{if(document.execCommand("copy")){visible("shareFallback",false);write("copyStatus",t("copied"));$("copy").focus();return}}catch(err){}write("copyStatus",t("copyManual"))}
 $("copy").addEventListener("click",function(){var text=share();if(!text)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){write("copyStatus",t("copied"))}).catch(function(){copyFallback(text)})}else copyFallback(text)});
+function toolUrl(){try{return location.href.split("#")[0].split("?")[0]}catch(err){return ""}}
+function copyToolFallback(url){var box=$("shareFallback");box.value=url;visible("shareFallback",true);box.focus();box.select();box.setSelectionRange(0,url.length);try{if(document.execCommand("copy")){visible("shareFallback",false);return true}}catch(err){}return false}
+$("shareTool").addEventListener("click",function(){var url=toolUrl();if(!url){write("shareToolStatus",t("shareToolFail"));return}
+  function fail(){write("shareToolStatus",t(copyToolFallback(url)?"shareToolCopied":"shareToolFail"))}
+  if(typeof navigator!=="undefined"&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){write("shareToolStatus",t("shareToolCopied"))}).catch(fail)}else fail()
+});
 document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){changeLang(b.dataset.lang)})});
 ["pay","exit"].forEach(function(k){$("tab-"+k).addEventListener("click",function(){changeTab(k)});$("tab-"+k).addEventListener("keydown",function(e){if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();var other=k==="pay"?"exit":"pay";changeTab(other);$("tab-"+other).focus()}})});
 document.querySelectorAll("input,select").forEach(function(el){el.addEventListener("input",function(){if(el.id==="week")$("weekly").checked=num("week")>=15;refresh()});el.addEventListener("change",function(){if(el.id==="week")$("weekly").checked=num("week")>=15;refresh()})});

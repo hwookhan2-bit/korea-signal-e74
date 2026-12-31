@@ -147,6 +147,8 @@
   .btn-share:active{transform:scale(.99)}
   .btn-share:disabled{opacity:.42;cursor:not-allowed}
   .btn-share svg{width:16px;height:16px;flex:0 0 auto}
+  .btn-share.btn-tool{margin-top:8px;background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .prod-flag{display:inline-block;margin-top:4px;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 7px;border-radius:6px;background:var(--navy-soft);color:var(--navy);border:1px solid #d6dff5}
   .share-preview{margin-top:8px;font-size:11.5px;line-height:1.45;color:var(--muted);background:#f1f4fa;border-radius:10px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-word;user-select:all;-webkit-user-select:all;white-space:pre-line}
   .disclaimer{margin:14px 0 0;padding:11px 12px;border-radius:12px;background:#FFF8DC;border:1px solid #f0d77c;font-size:11.5px;color:#5a4a12;line-height:1.5}
   .checked-line{margin:10px 2px 0;font-size:11px;color:var(--muted-2);font-weight:600;line-height:1.45}
@@ -341,6 +343,13 @@
       </button>
       <div class="share-preview" id="sharePreview" data-i18n="share_ph">Your share text will appear here — no personal data included.</div>
     </div>
+    <div class="share-row" style="margin-top:10px">
+      <button type="button" class="btn-share btn-tool" id="shareToolBtn">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5h-2A2.5 2.5 0 0 0 2 6v6.5a2.5 2.5 0 0 0 2.5 2.5h6.5A2.5 2.5 0 0 0 13.5 12.5v-2M9.5 2.5h4v4M13.5 2.5 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="shareToolBtnLabel" data-i18n="share_tool_btn">Share tool link</span>
+      </button>
+      <div class="share-preview" id="shareToolPreview" data-i18n="share_tool_hint">Copies only this calculator's URL — no dates or personal data.</div>
+    </div>
 
     <p class="disclaimer" data-i18n="disclaimer">Independent educational estimator — confirm with 1345 / HiKorea.</p>
     <p class="checked-line" data-i18n="checked_line">Rules checked Dec 31, 2026 · Foreigner Employment Act (외국인고용법) Art. 18, 18-2, 18-4 (in force Dec 10, 2026) · Ministry of Employment and Labor re-entry guidance · Easy Law (updated Dec 15, 2026). Rules can change — confirm with 1345.</p>
@@ -374,12 +383,12 @@
     </a>
     <a class="product" href="https://hwookhan.gumroad.com/l/paycheck-exit-money-guide-2027" target="_blank" rel="noopener">
       <span class="prod-badge paid">$9</span>
-      <span class="prod-main"><span class="prod-title" data-i18n="p2_title">2027 Paycheck &amp; Exit Money Guide</span><span class="prod-desc" data-i18n="p2_desc">Paystubs, overtime, severance and exit money — know what you are owed in 2027</span></span>
+      <span class="prod-main"><span class="prod-title" data-i18n="p2_title">2027 Paycheck &amp; Exit Money Guide</span><span class="prod-flag">English PDF</span><span class="prod-desc" data-i18n="p2_desc">Paystubs, overtime, severance and exit money — know what you are owed in 2027</span></span>
       <span class="prod-arrow" aria-hidden="true">→</span>
     </a>
     <a class="product" href="https://hwookhan.gumroad.com/l/korea-survival-kit-for-e9-workers" target="_blank" rel="noopener">
       <span class="prod-badge kit">$12</span>
-      <span class="prod-main"><span class="prod-title" data-i18n="p3_title">Korea Survival Kit — 91 EPS-TOPIK Quizzes</span><span class="prod-desc" data-i18n="p3_desc">55-page PDF: visa, pay, scam alerts and 91 EPS-TOPIK quizzes</span></span>
+      <span class="prod-main"><span class="prod-title" data-i18n="p3_title">Korea Survival Kit — 91 EPS-TOPIK Quizzes</span><span class="prod-flag">English PDF</span><span class="prod-desc" data-i18n="p3_desc">55-page PDF: visa, pay, scam alerts and 91 EPS-TOPIK quizzes</span></span>
       <span class="prod-arrow" aria-hidden="true">→</span>
     </a>
   </section>
@@ -655,6 +664,9 @@ var E9I18N = {
     share_btn: "Copy result text to share with friends",
     share_copied: "Copied ✓",
     share_ph: "Your share text will appear here — no personal data included.",
+    share_tool_btn: "Share tool link",
+    share_tool_copied: "Link copied ✓ — URL only, no dates included",
+    share_tool_hint: "Copies only this calculator's URL — no dates or personal data.",
     toast_copied: "Copied! Paste it into your story or chat.",
     toast_fail: "Could not copy automatically — tap the grey box below the button to copy it.",
     disclaimer: "Independent educational estimator — confirm with 1345 / HiKorea.",
@@ -665,7 +677,7 @@ var E9I18N = {
     m2_body: "<p>This is an independent educational calculator by Korea Signal (@korea__signal). It is not official Ministry of Justice or Ministry of Employment and Labor advice, and it does not check your personal record (workplace changes, fines, contract).</p><p>It does not decide whether you qualify for 재고용 or the special re-entry. Only your employer’s application and the job centre decide that. Always confirm your own 만료일 on your ARC and with 1345.</p><p>Sources: <a href=\"https://www.law.go.kr\" target=\"_blank\" rel=\"noopener\">law.go.kr</a> (Foreigner Employment Act Art. 18, 18-2, 18-3, 18-4, in force Dec 10, 2026) · <a href=\"https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=2042&itrfldNo=3&itritmNo=2&itrrlNo=3\" target=\"_blank\" rel=\"noopener\">Easy Law — employment of foreign workers</a> (Dec 15, 2026) · <a href=\"https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=234\" target=\"_blank\" rel=\"noopener\">Ministry of Employment and Labor — re-entry special exception</a> · <a href=\"https://www.hikorea.go.kr\" target=\"_blank\" rel=\"noopener\">HiKorea</a> · <a href=\"https://www.eps.go.kr\" target=\"_blank\" rel=\"noopener\">EPS</a> · Call <strong>1345</strong>.</p>",
 
     next_title: "Next Steps",
-    next_sub: "Free tools and guides from Korea Signal to help you settle in, protect your pay and stay legal",
+    next_sub: "Free tools and guides from Korea Signal to help you settle in, protect your pay and stay legal. Paid guides are English PDFs.",
     hub_title: "All free Korea Signal tools",
     hub_desc: "E-7-4 score · 2027 paycheck & exit money · E-9 D-Day",
     p1_title: "First 30 Days Free Checklist",
@@ -783,6 +795,9 @@ var E9I18N = {
     share_btn: "Salin teks hasil untuk dibagikan ke teman",
     share_copied: "Tersalin ✓",
     share_ph: "Teks bagikan Anda akan muncul di sini — tanpa data pribadi.",
+    share_tool_btn: "Bagikan tautan alat",
+    share_tool_copied: "Tautan tersalin ✓ — hanya URL, tanpa tanggal",
+    share_tool_hint: "Hanya menyalin URL kalkulator ini — tanpa tanggal atau data pribadi.",
     toast_copied: "Tersalin! Tempel di status atau chat Anda.",
     toast_fail: "Tidak bisa menyalin otomatis — ketuk kotak abu-abu di bawah tombol untuk menyalin.",
     disclaimer: "Estimator edukasi independen — konfirmasi dengan 1345 / HiKorea.",
@@ -793,7 +808,7 @@ var E9I18N = {
     m2_body: "<p>Ini kalkulator edukasi independen dari Korea Signal (@korea__signal). Bukan saran resmi Kementerian Hukum atau Kementerian Ketenagakerjaan, dan tidak mengecek catatan pribadi Anda (pindah tempat kerja, denda, kontrak).</p><p>Alat ini tidak menentukan apakah Anda memenuhi syarat 재고용 atau masuk kembali khusus. Hanya pengajuan pemberi kerja dan pusat kerja yang memutuskan. Selalu pastikan 만료일 Anda sendiri di ARC dan dengan 1345.</p><p>Sumber: <a href=\"https://www.law.go.kr\" target=\"_blank\" rel=\"noopener\">law.go.kr</a> · <a href=\"https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=2042&itrfldNo=3&itritmNo=2&itrrlNo=3\" target=\"_blank\" rel=\"noopener\">Easy Law</a> · <a href=\"https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=234\" target=\"_blank\" rel=\"noopener\">Kementerian Ketenagakerjaan</a> · <a href=\"https://www.hikorea.go.kr\" target=\"_blank\" rel=\"noopener\">HiKorea</a> · <a href=\"https://www.eps.go.kr\" target=\"_blank\" rel=\"noopener\">EPS</a> · Telepon <strong>1345</strong>.</p>",
 
     next_title: "Langkah Berikutnya",
-    next_sub: "Alat gratis dan panduan Korea Signal untuk membantu Anda menetap, melindungi gaji, dan tetap legal",
+    next_sub: "Alat gratis dan panduan Korea Signal untuk membantu Anda menetap, melindungi gaji, dan tetap legal. Panduan berbayar berupa PDF berbahasa Inggris.",
     hub_title: "Semua alat gratis Korea Signal",
     hub_desc: "Skor E-7-4 · Gaji & uang keluar 2027 · D-Day E-9",
     p1_title: "Checklist Gratis 30 Hari Pertama",
@@ -911,6 +926,9 @@ var E9I18N = {
     share_btn: "Sao chép kết quả để chia sẻ với bạn bè",
     share_copied: "Đã chép ✓",
     share_ph: "Văn bản chia sẻ sẽ hiện ở đây — không có dữ liệu cá nhân.",
+    share_tool_btn: "Chia sẻ liên kết công cụ",
+    share_tool_copied: "Đã chép liên kết ✓ — chỉ URL, không có ngày tháng",
+    share_tool_hint: "Chỉ chép URL của máy tính này — không có ngày hay dữ liệu cá nhân.",
     toast_copied: "Đã chép! Dán vào tin nhắn hoặc story của bạn.",
     toast_fail: "Không thể tự động chép — chạm vào khung xám dưới nút để chép.",
     disclaimer: "Công cụ tính mang tính giáo dục độc lập — xác nhận với 1345 / HiKorea.",
@@ -921,7 +939,7 @@ var E9I18N = {
     m2_body: "<p>Đây là máy tính giáo dục độc lập của Korea Signal (@korea__signal). Không phải tư vấn chính thức của Bộ Tư pháp hoặc Bộ Việc làm, và không kiểm tra hồ sơ cá nhân của bạn (đổi nơi làm việc, tiền phạt, hợp đồng).</p><p>Công cụ không xác định bạn có đủ điều kiện 재고용 hay nhập cảnh lại đặc cách hay không. Chỉ hồ sơ của chủ lao động và trung tâm việc làm mới quyết định. Luôn xác nhận ngày 만료일 trên ARC của bạn và với 1345.</p><p>Nguồn: <a href=\"https://www.law.go.kr\" target=\"_blank\" rel=\"noopener\">law.go.kr</a> · <a href=\"https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=2042&itrfldNo=3&itritmNo=2&itrrlNo=3\" target=\"_blank\" rel=\"noopener\">Easy Law</a> · <a href=\"https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=234\" target=\"_blank\" rel=\"noopener\">Bộ Việc làm</a> · <a href=\"https://www.hikorea.go.kr\" target=\"_blank\" rel=\"noopener\">HiKorea</a> · <a href=\"https://www.eps.go.kr\" target=\"_blank\" rel=\"noopener\">EPS</a> · Gọi <strong>1345</strong>.</p>",
 
     next_title: "Bước tiếp theo",
-    next_sub: "Công cụ và cẩm nang miễn phí của Korea Signal giúp bạn ổn định, bảo vệ tiền lương và đúng luật",
+    next_sub: "Công cụ và cẩm nang miễn phí của Korea Signal giúp bạn ổn định, bảo vệ tiền lương và đúng luật. Cẩm nang có phí là PDF tiếng Anh.",
     hub_title: "Tất cả công cụ miễn phí của Korea Signal",
     hub_desc: "Điểm E-7-4 · Lương & tiền xuất cảnh 2027 · Đếm ngày E-9",
     p1_title: "Danh sách kiểm tra 30 ngày đầu miễn phí",
@@ -1209,6 +1227,26 @@ if (typeof document !== 'undefined') {
             lbl.textContent = t('share_copied');
             showToast(t('toast_copied'));
             setTimeout(function () { lbl.textContent = t('share_btn'); }, 1900);
+          } else {
+            showToast(t('toast_fail'));
+          }
+        });
+      });
+    }
+
+    /* Tool link share button — copies the page URL only, never dates or inputs */
+    var shareToolBtn = $('shareToolBtn');
+    if (shareToolBtn && shareToolBtn.addEventListener) {
+      shareToolBtn.addEventListener('click', function () {
+        var url = '';
+        try { url = location.href.split('#')[0].split('?')[0]; } catch (e) { url = ''; }
+        if (!url) { showToast(t('toast_fail')); return; }
+        copyText(url).then(function (ok) {
+          var pv = $('shareToolPreview');
+          if (ok) {
+            if (pv) pv.textContent = t('share_tool_copied');
+            showToast(t('share_tool_copied'));
+            setTimeout(function () { if (pv) pv.textContent = t('share_tool_hint'); }, 2200);
           } else {
             showToast(t('toast_fail'));
           }
