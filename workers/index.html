@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name='impact-site-verification' value='5dffb76c-09c5-43d7-9373-73c210c7ee07'>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A55">
+<title>Working in South Korea — Free tools for E-9 workers (visa, pay, pension)</title>
+<meta name="description" content="Free 30-second tools for workers in South Korea: E-7-4 visa points, 2027 paycheck &amp; exit money, E-9 stay D-day and National Pension refund. English, Bahasa Indonesia, Tiếng Việt. No account required.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B2A55'/%3E%3Ccircle cx='16' cy='20' r='5.5' fill='%23F5C518'/%3E%3Cpath d='M16 5v4.5M7.5 9.5l3 3M24.5 9.5l-3 3' stroke='%23F5C518' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#1B2A55;
+    --navy-2:#24386e;
+    --navy-soft:#f2f5ff;
+    --yellow:#F5C518;
+    --yellow-soft:#FFF3C2;
+    --white:#FFFFFF;
+    --bg:#eef1f8;
+    --ink:#172033;
+    --muted:#66708a;
+    --muted-2:#8a94ab;
+    --line:#dfe4ef;
+    --green:#0e8a5f;
+    --red:#c53030;
+    --radius:18px;
+    --font:-apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:var(--navy)}
+  button{font-family:inherit}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 16px}
+
+  /* ---------- Header ---------- */
+  .site-header{background:linear-gradient(165deg,#1B2A55 0%,#24386e 62%,#2d4788 100%);color:#fff;padding:14px 0 30px;position:relative;overflow:hidden}
+  .site-header::after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,24,.20) 0%,rgba(245,197,24,0) 68%);pointer-events:none}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1;color:#fff;text-decoration:none}
+  .brand svg{display:block;flex:0 0 auto}
+  .brand em{color:var(--yellow);font-style:normal}
+  .lang-toggle{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16)}
+  .lang-btn{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#cdd6f0;font-weight:800;font-size:12px;letter-spacing:.02em;padding:6px 10px;border-radius:999px;cursor:pointer;line-height:1;min-height:30px;-webkit-tap-highlight-color:transparent}
+  .lang-btn.is-on{background:var(--yellow);color:var(--navy)}
+  .lang-btn:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .header-sub{padding-top:18px;position:relative;z-index:1}
+  .sub-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .handle{font-size:12px;font-weight:800;color:var(--navy);background:var(--yellow);padding:4px 10px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
+  .checked{font-size:11px;font-weight:700;color:#c9d3ee}
+  .header-sub h1{font-size:27px;line-height:1.15;margin:0 0 7px;letter-spacing:-.025em;font-weight:800}
+  .header-sub p{margin:0;color:#c9d3ee;font-size:13px;line-height:1.5;max-width:600px}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .chip{font-size:11px;font-weight:800;color:#fff;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .chip.hot{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+
+  /* ---------- Sections ---------- */
+  .hub-section{margin-top:22px}
+  .hub-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .hub-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .hub-head-kr{font-size:12px;font-weight:800;color:var(--muted-2)}
+  .hub-sub{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+  /* ---------- Tool cards ---------- */
+  .tool-card{display:block;margin-top:11px;padding:16px 16px 14px;background:#fff;border-radius:var(--radius);border:1px solid rgba(27,42,85,.08);box-shadow:0 2px 10px rgba(27,42,85,.05);text-decoration:none;color:var(--ink);transition:transform .08s,box-shadow .15s;-webkit-tap-highlight-color:transparent;position:relative}
+  .tool-card:active{transform:scale(.99)}
+  .tool-card.primary{border-color:var(--navy);box-shadow:0 10px 26px rgba(20,32,63,.12),0 0 0 1px var(--navy)}
+  .tool-top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .tool-badge{font-size:12px;font-weight:800;letter-spacing:.03em;padding:6px 10px;border-radius:9px;background:var(--navy);color:var(--yellow);line-height:1}
+  .tool-badge.yellow{background:var(--yellow);color:var(--navy)}
+  .tool-tag{font-size:11px;font-weight:800;color:var(--muted-2);letter-spacing:.03em}
+  .tool-arrow{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--navy-soft);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex:0 0 auto}
+  .tool-card.primary .tool-arrow{background:var(--yellow);color:var(--navy)}
+  .tool-title{margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.015em;line-height:1.25}
+  .tool-desc{margin:5px 0 0;font-size:13px;color:#44506c;line-height:1.5}
+  .tool-meta{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.4}
+  .tool-cta{margin-top:10px;font-size:13px;font-weight:800;color:var(--navy);display:inline-flex;align-items:center;gap:5px}
+  .tool-cta::after{content:"→"}
+
+  /* ---------- Products ---------- */
+  .product{display:flex;align-items:center;gap:12px;margin-top:9px;padding:13px;background:#fff;border-radius:15px;border:1px solid rgba(27,42,85,.08);box-shadow:0 2px 8px rgba(27,42,85,.05);text-decoration:none;color:var(--ink);transition:transform .08s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+  .product:active{transform:scale(.99)}
+  .prod-badge{flex:0 0 auto;min-width:50px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:7px 8px;border-radius:10px;background:var(--yellow-soft);color:var(--navy)}
+  .prod-badge.free{background:#e3f5ee;color:#0b6b4a}
+  .prod-badge.paid{background:var(--yellow);color:var(--navy)}
+  .prod-badge.kit{background:var(--navy);color:var(--yellow)}
+  .prod-badge.lang{background:var(--navy-soft);color:var(--navy);border:1px solid #d6dff5}
+  .prod-flag{display:inline-block;margin-top:4px;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 7px;border-radius:6px;background:var(--navy-soft);color:var(--navy);border:1px solid #d6dff5}
+  .prod-main{flex:1;min-width:0}
+  .prod-title{display:block;font-size:13.5px;font-weight:800;line-height:1.3}
+  .prod-desc{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.4}
+  .prod-arrow{flex:0 0 auto;font-size:17px;font-weight:800;color:var(--navy);padding:0 2px}
+
+  .launch-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px;padding:10px 12px;border-radius:12px;background:var(--yellow-soft);border:1px solid #f0d77c}
+  .launch-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:800;color:var(--navy);background:#fff;border:1.5px dashed var(--navy);border-radius:8px;padding:4px 8px;letter-spacing:.04em}
+  .launch-text{font-size:12px;font-weight:800;color:#5a4a12;line-height:1.4}
+
+  .pay-note{margin:12px 2px 0;font-size:12px;font-weight:700;color:#3c4763;line-height:1.45;display:flex;align-items:flex-start;gap:7px}
+  .pay-note svg{flex:0 0 auto;width:16px;height:16px;margin-top:1px}
+  .pay-sub{margin:3px 2px 0;font-size:11px;color:var(--muted-2);font-weight:600;line-height:1.45}
+
+  /* ---------- Footer ---------- */
+  .site-footer{margin-top:28px;padding:20px 16px 34px;background:var(--navy);color:#c9d3ee;font-size:11.5px;line-height:1.6}
+  .site-footer .wrap{padding:0}
+  .site-footer p{margin:0 0 8px}
+  .site-footer strong{color:#fff}
+  .site-footer a{color:var(--yellow);text-decoration:none;border-bottom:1px solid rgba(245,197,24,.35)}
+  .foot-brand{display:flex;align-items:center;gap:7px;margin-top:14px!important;font-weight:800;color:#fff;font-size:12.5px}
+  .foot-brand em{font-style:normal;color:var(--yellow)}
+
+  .back-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;text-decoration:none;white-space:nowrap}
+  .back-link:active{opacity:.8}
+  @media (min-width:680px){
+    .wrap{padding:0 20px}
+    .header-sub h1{font-size:33px}
+    .tool-card{padding:20px 20px 18px}
+    .tool-title{font-size:20px}
+    .hub-head h2{font-size:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+</style>
+<link rel="canonical" href="https://hwookhan2-bit.github.io/korea-signal-e74/workers/">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="Hyunwoo’s Tools">
+      <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true">
+        <circle cx="14" cy="18.2" r="6.2" fill="#F5C518"/>
+        <path d="M14 3.2v4.6M5.4 7.4l3.4 3.4M22.6 7.4l-3.4 3.4" stroke="#F5C518" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span>Hyunwoo’s <em>Tools</em></span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" class="lang-btn is-on" id="langEn" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" id="langId" data-lang="id" aria-pressed="false">ID</button>
+      <button type="button" class="lang-btn" id="langVi" data-lang="vi" aria-pressed="false">VI</button>
+    </div>
+  </div>
+  <div class="wrap header-sub">
+    <div class="sub-meta"><a class="back-link" href="../">← All tools</a><span class="handle">@korea__signal</span><span class="checked" data-i18n="checked">Checked Dec 31, 2026</span></div>
+    <h1 data-i18n="h1">Working in South Korea</h1>
+    <p data-i18n="sub">Free 30-second tools for workers in Korea — check your visa, your pay, your stay and your pension. No login. No personal data.</p>
+    <div class="chips">
+      <span class="chip hot" data-i18n="chip1">100% free</span>
+      <span class="chip" data-i18n="chip2">No sign-up</span>
+      <span class="chip" data-i18n="chip3">Nothing uploaded</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Free tools -->
+  <section class="hub-section" id="tools" aria-labelledby="h-tools">
+    <div class="hub-head">
+      <h2 id="h-tools" data-i18n="sec_tools">Free tools</h2>
+      <span class="hub-head-kr" data-i18n="sec_tools_kr">무료 계산기 4종</span>
+    </div>
+
+    <a class="tool-card" href="./e74-calculator/index.html">
+      <div class="tool-top">
+        <span class="tool-badge">E-7-4</span>
+        <span class="tool-tag">K-POINT 300</span>
+        <span class="tool-arrow" aria-hidden="true">→</span>
+      </div>
+      <h3 class="tool-title" data-i18n="t1_title">E-7-4 Visa Score Calculator</h3>
+      <p class="tool-desc" data-i18n="t1_desc">Estimate your K-Point E74 score out of 300 — income, Korean level, age, bonus points and penalties.</p>
+      <div class="tool-meta" data-i18n="t1_meta">10-second check · Score + the 2 fastest ways to add points</div>
+      <div class="tool-cta" data-i18n="t1_cta">Open calculator</div>
+    </a>
+
+    <a class="tool-card" href="./paycheck-exit.html">
+      <div class="tool-top">
+        <span class="tool-badge yellow">2027</span>
+        <span class="tool-tag">PAYCHECK + EXIT</span>
+        <span class="tool-arrow" aria-hidden="true">→</span>
+      </div>
+      <h3 class="tool-title" data-i18n="t2_title">2027 Paycheck &amp; Exit Money Calculator</h3>
+      <p class="tool-desc" data-i18n="t2_desc">Two tabs: your monthly take-home pay with overtime &amp; night pay, and your severance / exit money (출국만기보험).</p>
+      <div class="tool-meta" data-i18n="t2_meta">2027 minimum wage 10,700원/h · Deductions · Severance</div>
+      <div class="tool-cta" data-i18n="t2_cta">Open calculator</div>
+    </a>
+
+    <a class="tool-card" href="./e9-stay.html">
+      <div class="tool-top">
+        <span class="tool-badge">E-9</span>
+        <span class="tool-tag">D-DAY</span>
+        <span class="tool-arrow" aria-hidden="true">→</span>
+      </div>
+      <h3 class="tool-title" data-i18n="t3_title">E-9 Stay &amp; Re-entry D-Day Calculator</h3>
+      <p class="tool-desc" data-i18n="t3_desc">Your 3-year date, your 4-year 10-month maximum and the re-entry timeline — with phone reminders.</p>
+      <div class="tool-meta" data-i18n="t3_meta">EN · ID · VI · 30-second check</div>
+      <div class="tool-cta" data-i18n="t3_cta">Open calculator</div>
+    </a>
+
+    <a class="tool-card" href="./pension-refund.html">
+      <div class="tool-top">
+        <span class="tool-badge">NPS</span>
+        <span class="tool-tag">NEW · 2027</span>
+        <span class="tool-arrow" aria-hidden="true">→</span>
+      </div>
+      <h3 class="tool-title" data-i18n="p_title">National Pension Refund Checker (국민연금 반환일시금)</h3>
+      <p class="tool-desc" data-i18n="p_desc">Estimate your lump-sum refund range before leaving Korea, with 2025–2027+ rates, document checklist, and NPS 1355 guide.</p>
+      <div class="tool-meta" data-i18n="p_meta">EN · ID · VI · Rough estimate · Official nps.or.kr links</div>
+      <div class="tool-cta" data-i18n="p_cta">Open calculator</div>
+    </a>
+  </section>
+
+  <!-- Free checklists -->
+  <section class="hub-section" id="free" aria-labelledby="h-free">
+    <div class="hub-head">
+      <h2 id="h-free" data-i18n="sec_free">Free checklists — $0</h2>
+      <span class="hub-head-kr" data-i18n="sec_free_kr">무료 체크리스트 3종</span>
+    </div>
+    <p class="hub-sub" data-i18n="sec_free_sub">First 30 Days in Korea — a 4-page survival checklist for E-9 workers. Pick your language:</p>
+
+    <a class="product" href="https://hwookhan.gumroad.com/l/first-30-days-korea-free" target="_blank" rel="noopener">
+      <span class="prod-badge lang">EN</span>
+      <span class="prod-main"><span class="prod-title" data-i18n="f_en_title">First 30 Days in Korea — Free Checklist (English)</span><span class="prod-desc" data-i18n="f_desc">ARC, bank account, phone, first payday — 9 steps for your first month. PDF · $0</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="product" href="https://hwookhan.gumroad.com/l/first-30-days-korea-free-id" target="_blank" rel="noopener">
+      <span class="prod-badge lang">ID</span>
+      <span class="prod-main"><span class="prod-title" data-i18n="f_id_title">First 30 Days in Korea — Free Checklist (Bahasa Indonesia)</span><span class="prod-desc" data-i18n="f_desc">ARC, bank account, phone, first payday — 9 steps for your first month. PDF · $0</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="product" href="https://hwookhan.gumroad.com/l/first-30-days-korea-free-vi" target="_blank" rel="noopener">
+      <span class="prod-badge lang">VI</span>
+      <span class="prod-main"><span class="prod-title" data-i18n="f_vi_title">First 30 Days in Korea — Free Checklist (Tiếng Việt)</span><span class="prod-desc" data-i18n="f_desc">ARC, bank account, phone, first payday — 9 steps for your first month. PDF · $0</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <!-- Paid guides -->
+  <section class="hub-section" id="guides" aria-labelledby="h-guides">
+    <div class="hub-head">
+      <h2 id="h-guides" data-i18n="sec_paid">Paid guides</h2>
+      <span class="hub-head-kr" data-i18n="sec_paid_kr">유료 가이드 3종</span>
+    </div>
+    <p class="hub-sub" data-i18n="sec_paid_sub">Made for E-9 workers in plain English. All paid guides are English PDFs. Use code LAUNCH25 for 25% off at checkout.</p>
+
+    <div class="launch-note">
+      <span class="launch-code">LAUNCH25</span>
+      <span class="launch-text" data-i18n="launch_text">25% off — enter this code at checkout</span>
+    </div>
+
+    <a class="product" href="https://hwookhan.gumroad.com/l/safe-money-growth-guide-2027" target="_blank" rel="noopener">
+      <span class="prod-badge paid">$7</span>
+      <span class="prod-main"><span class="prod-title" data-i18n="g1_title">E-9 Safe Money Growth Guide Korea 2027</span><span class="prod-flag">English PDF</span><span class="prod-desc" data-i18n="g1_desc">How to save, send money home safely and grow your savings in Korea without scams.</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="product" href="https://hwookhan.gumroad.com/l/paycheck-exit-money-guide-2027" target="_blank" rel="noopener">
+      <span class="prod-badge paid">$9</span>
+      <span class="prod-main"><span class="prod-title" data-i18n="g2_title">Korea E-9 Paycheck &amp; Exit Money Guide 2027</span><span class="prod-flag">English PDF</span><span class="prod-desc" data-i18n="g2_desc">Paystubs, overtime, night pay, severance pay, 출국만기보험 and tax — know what you are owed in 2027.</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="product" href="https://hwookhan.gumroad.com/l/korea-survival-kit-for-e9-workers" target="_blank" rel="noopener">
+      <span class="prod-badge kit">$12</span>
+      <span class="prod-main"><span class="prod-title" data-i18n="g3_title">Korea Survival Kit for E-9 Workers</span><span class="prod-flag">English PDF</span><span class="prod-desc" data-i18n="g3_desc">55-page PDF: first 30 days, pay &amp; rights, 18 scam alerts, workplace Korean and 91 EPS-TOPIK quizzes.</span></span>
+      <span class="prod-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <p class="pay-note">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.2" y="3.4" width="13.6" height="9.2" rx="2" fill="none" stroke="#1B2A55" stroke-width="1.5"/><path d="M1.2 6.4h13.6" stroke="#1B2A55" stroke-width="1.5"/></svg>
+      <span>Overseas Visa/Mastercard or PayPal supported (USD)</span>
+    </p>
+    <p class="pay-sub" data-i18n="pay_sub">Gumroad checkout · prices in USD · instant download</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p data-i18n="f_disc">Independent educational tools — not official government advice. Confirm visa, stay and pay rules with 1345 (immigration) or 1350 (labor).</p>
+    <p data-i18n="f_checked">Checked Dec 31, 2026 · Korea Signal · @korea__signal</p>
+    <p><strong>Built by Hyunwoo, an independent tool maker.</strong> Some links here are optional affiliate links or paid guides that help keep these calculators free.</p>
+    <p class="foot-brand">Hyunwoo’s Tools · <em>@korea__signal</em></p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     AFFILIATE PLACEHOLDER (future — do not show broken links):
+     When approved affiliate programs exist, add a small "Useful services" block:
+       - Wise (international money transfer):  URL slot AFFILIATE_LINK_WISE
+       - Airalo (travel eSIM):                 URL slot AFFILIATE_LINK_AIRALO
+     Keep rel="noopener sponsored". Do NOT publish placeholder URLs.
+     ============================================================ -->
+
+<script>
+/* =========================================================================
+   Working in South Korea hub (/workers/) — i18n (EN / ID / VI) + language toggle.
+   No external dependencies. Language choice is kept on the device only.
+   ========================================================================= */
+var HUBI18N = {
+  en: {
+    page_title: "Working in South Korea — Free tools for E-9 workers (visa, pay, pension)",
+    checked: "Checked Dec 31, 2026",
+    h1: "Working in South Korea",
+    sub: "Free 30-second tools for workers in Korea — check your visa, your pay, your stay and your pension. No login. No personal data.",
+    chip1: "100% free",
+    chip2: "No sign-up",
+    chip3: "Nothing uploaded",
+
+    sec_tools: "Free tools",
+    sec_tools_kr: "무료 계산기 4종",
+    t3_title: "E-9 Stay & Re-entry D-Day Calculator",
+    t3_desc: "Your 3-year date, your 4-year 10-month maximum and the re-entry timeline — with phone reminders.",
+    t3_meta: "EN · ID · VI · 30-second check",
+    t3_cta: "Open calculator",
+    t2_title: "2027 Paycheck & Exit Money Calculator",
+    t2_desc: "Two tabs: your monthly take-home pay with overtime & night pay, and your severance / exit money (출국만기보험).",
+    t2_meta: "2027 minimum wage 10,700원/h · Deductions · Severance",
+    t2_cta: "Open calculator",
+    t1_title: "E-7-4 Visa Score Calculator",
+    t1_desc: "Estimate your K-Point E74 score out of 300 — income, Korean level, age, bonus points and penalties.",
+    t1_meta: "10-second check · Score + the 2 fastest ways to add points",
+    t1_cta: "Open calculator",
+    p_title: "National Pension Refund Checker (국민연금 반환일시금)",
+    p_desc: "Estimate your lump-sum refund range before leaving Korea, with 2025–2027+ rates, document checklist, and NPS 1355 guide.",
+    p_meta: "EN · ID · VI · Rough estimate · Official nps.or.kr links",
+    p_cta: "Open calculator",
+
+    sec_free: "Free checklists — $0",
+    sec_free_kr: "무료 체크리스트 3종",
+    sec_free_sub: "First 30 Days in Korea — a 4-page survival checklist for E-9 workers. Pick your language:",
+    f_en_title: "First 30 Days in Korea — Free Checklist (English)",
+    f_id_title: "First 30 Days in Korea — Free Checklist (Bahasa Indonesia)",
+    f_vi_title: "First 30 Days in Korea — Free Checklist (Tiếng Việt)",
+    f_desc: "ARC, bank account, phone, first payday — 9 steps for your first month. PDF · $0",
+
+    sec_paid: "Paid guides",
+    sec_paid_kr: "유료 가이드 3종",
+    sec_paid_sub: "Made for E-9 workers in plain English. All paid guides are English PDFs. Use code LAUNCH25 for 25% off at checkout.",
+    launch_text: "25% off — enter this code at checkout",
+    g1_title: "E-9 Safe Money Growth Guide Korea 2027",
+    g1_desc: "How to save, send money home safely and grow your savings in Korea without scams.",
+    g2_title: "Korea E-9 Paycheck & Exit Money Guide 2027",
+    g2_desc: "Paystubs, overtime, night pay, severance pay, 출국만기보험 and tax — know what you are owed in 2027.",
+    g3_title: "Korea Survival Kit for E-9 Workers",
+    g3_desc: "55-page PDF: first 30 days, pay & rights, 18 scam alerts, workplace Korean and 91 EPS-TOPIK quizzes.",
+    pay_sub: "Gumroad checkout · prices in USD · instant download",
+
+    f_disc: "Independent educational tools — not official government advice. Confirm visa, stay and pay rules with 1345 (immigration) or 1350 (labor).",
+    f_checked: "Checked Dec 31, 2026 · Korea Signal · @korea__signal"
+  },
+
+  id: {
+    page_title: "Bekerja di Korea Selatan — Alat gratis untuk pekerja E-9 (visa, gaji, pensiun)",
+    checked: "Dicek 31 Des 2026",
+    h1: "Bekerja di Korea Selatan",
+    sub: "Alat 30 detik gratis untuk pekerja di Korea — cek visa, gaji, masa tinggal, dan pensiun Anda. Tanpa login. Tanpa data pribadi.",
+    chip1: "100% gratis",
+    chip2: "Tanpa daftar",
+    chip3: "Tidak ada data diunggah",
+
+    sec_tools: "Alat gratis",
+    sec_tools_kr: "4 kalkulator gratis",
+    t3_title: "Kalkulator Hari Terakhir & Masuk Kembali E-9",
+    t3_desc: "Tanggal 3 tahun, batas 4 tahun 10 bulan, dan jadwal masuk kembali — lengkap dengan pengingat di ponsel.",
+    t3_meta: "EN · ID · VI · cek 30 detik",
+    t3_cta: "Buka kalkulator",
+    t2_title: "Kalkulator Gaji & Uang Keluar 2027",
+    t2_desc: "Dua tab: gaji bersih bulanan dengan lembur & kerja malam, dan pesangon / uang keluar (출국만기보험).",
+    t2_meta: "Upah minimum 2027 10.700원/jam · Potongan · Pesangon",
+    t2_cta: "Buka kalkulator",
+    t1_title: "Kalkulator Skor Visa E-7-4",
+    t1_desc: "Perkirakan skor K-Point E74 Anda dari 300 — penghasilan, kemampuan bahasa Korea, usia, poin bonus, dan penalti.",
+    t1_meta: "Cek 10 detik · Skor + 2 cara tercepat menambah poin",
+    t1_cta: "Buka kalkulator",
+    p_title: "Cek Pengembalian Pensiun Nasional (국민연금 반환일시금)",
+    p_desc: "Perkirakan kisaran pengembalian sekaligus sebelum meninggalkan Korea, dengan tarif 2025–2027+, daftar dokumen, dan panduan NPS 1355.",
+    p_meta: "EN · ID · VI · Perkiraan kasar · tautan resmi nps.or.kr",
+    p_cta: "Buka kalkulator",
+
+    sec_free: "Checklist gratis — $0",
+    sec_free_kr: "3 checklist gratis",
+    sec_free_sub: "First 30 Days in Korea — checklist 4 halaman untuk pekerja E-9. Pilih bahasa Anda:",
+    f_en_title: "First 30 Days in Korea — Checklist Gratis (English)",
+    f_id_title: "First 30 Days in Korea — Checklist Gratis (Bahasa Indonesia)",
+    f_vi_title: "First 30 Days in Korea — Checklist Gratis (Tiếng Việt)",
+    f_desc: "ARC, rekening bank, ponsel, gaji pertama — 9 langkah untuk bulan pertama Anda. PDF · $0",
+
+    sec_paid: "Panduan berbayar",
+    sec_paid_kr: "3 panduan berbayar",
+    sec_paid_sub: "Dibuat untuk pekerja E-9 dalam bahasa Inggris sederhana. Semua panduan berbayar berupa PDF berbahasa Inggris. Pakai kode LAUNCH25 untuk diskon 25% saat checkout.",
+    launch_text: "Diskon 25% — masukkan kode ini saat checkout",
+    g1_title: "E-9 Safe Money Growth Guide Korea 2027",
+    g1_desc: "Cara menabung, mengirim uang ke rumah dengan aman, dan mengembangkan tabungan di Korea tanpa penipuan.",
+    g2_title: "Korea E-9 Paycheck & Exit Money Guide 2027",
+    g2_desc: "Slip gaji, lembur, kerja malam, pesangon, 출국만기보험 dan pajak — tahu hak Anda di 2027.",
+    g3_title: "Korea Survival Kit for E-9 Workers",
+    g3_desc: "PDF 55 halaman: 30 hari pertama, gaji & hak, 18 peringatan penipuan, bahasa Korea kerja, dan 91 kuis EPS-TOPIK.",
+    pay_sub: "Checkout Gumroad · harga dalam USD · unduhan langsung",
+
+    f_disc: "Alat edukasi independen — bukan saran resmi pemerintah. Konfirmasi aturan visa, tinggal, dan gaji dengan 1345 (imigrasi) atau 1350 (ketenagakerjaan).",
+    f_checked: "Dicek 31 Des 2026 · Korea Signal · @korea__signal"
+  },
+
+  vi: {
+    page_title: "Làm việc tại Hàn Quốc — Công cụ miễn phí cho lao động E-9 (visa, lương, lương hưu)",
+    checked: "Kiểm tra ngày 31/12/2026",
+    h1: "Làm việc tại Hàn Quốc",
+    sub: "Công cụ 30 giây miễn phí cho lao động tại Hàn Quốc — kiểm tra visa, tiền lương, thời hạn lưu trú và lương hưu. Không cần đăng nhập. Không dữ liệu cá nhân.",
+    chip1: "100% miễn phí",
+    chip2: "Không cần đăng ký",
+    chip3: "Không tải dữ liệu lên",
+
+    sec_tools: "Công cụ miễn phí",
+    sec_tools_kr: "4 máy tính miễn phí",
+    t3_title: "Máy tính Ngày Hết Hạn & Nhập Cảnh Lại E-9",
+    t3_desc: "Ngày 3 năm, mức tối đa 4 năm 10 tháng và lịch nhập cảnh lại — kèm nhắc nhở trên điện thoại.",
+    t3_meta: "EN · ID · VI · kiểm tra 30 giây",
+    t3_cta: "Mở máy tính",
+    t2_title: "Máy tính Lương & Tiền Xuất Cảnh 2027",
+    t2_desc: "Hai thẻ: lương thực nhận hằng tháng có làm thêm & làm đêm, và trợ cấp thôi việc / tiền xuất cảnh (출국만기보험).",
+    t2_meta: "Lương tối thiểu 2027 10.700원/giờ · Khấu trừ · Trợ cấp thôi việc",
+    t2_cta: "Mở máy tính",
+    t1_title: "Máy tính Điểm Visa E-7-4",
+    t1_desc: "Ước tính điểm K-Point E74 trên 300 — thu nhập, tiếng Hàn, tuổi, điểm cộng và điểm trừ.",
+    t1_meta: "Kiểm tra 10 giây · Điểm + 2 cách nhanh nhất để tăng điểm",
+    t1_cta: "Mở máy tính",
+    p_title: "Kiểm tra Hoàn tiền Lương hưu Quốc gia (국민연금 반환일시금)",
+    p_desc: "Ước tính khoảng hoàn trả một lần trước khi rời Hàn Quốc, với mức 2025–2027+, danh sách giấy tờ và hướng dẫn NPS 1355.",
+    p_meta: "EN · ID · VI · Ước tính gần đúng · liên kết chính thức nps.or.kr",
+    p_cta: "Mở máy tính",
+
+    sec_free: "Danh sách kiểm tra miễn phí — $0",
+    sec_free_kr: "3 danh sách miễn phí",
+    sec_free_sub: "First 30 Days in Korea — danh sách 4 trang cho lao động E-9. Chọn ngôn ngữ của bạn:",
+    f_en_title: "First 30 Days in Korea — Danh sách miễn phí (English)",
+    f_id_title: "First 30 Days in Korea — Danh sách miễn phí (Bahasa Indonesia)",
+    f_vi_title: "First 30 Days in Korea — Danh sách miễn phí (Tiếng Việt)",
+    f_desc: "ARC, tài khoản ngân hàng, điện thoại, ngày lương đầu — 9 bước cho tháng đầu tiên. PDF · $0",
+
+    sec_paid: "Cẩm nang có phí",
+    sec_paid_kr: "3 cẩm nang có phí",
+    sec_paid_sub: "Dành cho lao động E-9 bằng tiếng Anh dễ hiểu. Tất cả cẩm nang có phí là PDF tiếng Anh. Dùng mã LAUNCH25 để giảm 25% khi thanh toán.",
+    launch_text: "Giảm 25% — nhập mã này khi thanh toán",
+    g1_title: "E-9 Safe Money Growth Guide Korea 2027",
+    g1_desc: "Cách tiết kiệm, gửi tiền về nhà an toàn và phát triển khoản tiết kiệm tại Hàn Quốc mà không bị lừa.",
+    g2_title: "Korea E-9 Paycheck & Exit Money Guide 2027",
+    g2_desc: "Phiếu lương, làm thêm, làm đêm, trợ cấp thôi việc, 출국만기보험 và thuế — biết quyền lợi của bạn năm 2027.",
+    g3_title: "Korea Survival Kit for E-9 Workers",
+    g3_desc: "PDF 55 trang: 30 ngày đầu, lương & quyền lợi, 18 cảnh báo lừa đảo, tiếng Hàn nơi làm việc và 91 câu quiz EPS-TOPIK.",
+    pay_sub: "Thanh toán qua Gumroad · giá bằng USD · tải xuống ngay",
+
+    f_disc: "Công cụ giáo dục độc lập — không phải tư vấn chính thức của chính phủ. Xác nhận quy định visa, lưu trú và lương với 1345 (xuất nhập cảnh) hoặc 1350 (lao động).",
+    f_checked: "Kiểm tra 31/12/2026 · Korea Signal · @korea__signal"
+  }
+};
+globalThis.HUBI18N = HUBI18N;
+
+if (typeof document !== 'undefined') {
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var lang = 'en';
+    var langBtns = { en: $('langEn'), id: $('langId'), vi: $('langVi') };
+
+    function applyLang(next) {
+      if (!HUBI18N[next]) next = 'en';
+      lang = next;
+      var L = HUBI18N[lang];
+      document.documentElement.lang = lang;
+      document.title = L.page_title;
+
+      var els = document.querySelectorAll('[data-i18n]');
+      for (var i = 0; i < els.length; i++) {
+        var k = els[i].getAttribute('data-i18n');
+        if (k && L[k] !== undefined) els[i].textContent = L[k];
+      }
+      for (var b in langBtns) {
+        if (!langBtns[b] || !langBtns[b].classList) continue;
+        var on = b === lang;
+        langBtns[b].classList.toggle('is-on', on);
+        langBtns[b].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      try { localStorage.setItem('ksLang', lang); } catch (e) {}
+    }
+
+    for (var code in langBtns) {
+      (function (c2) {
+        var btn = langBtns[c2];
+        if (btn && btn.addEventListener) {
+          btn.addEventListener('click', function () { applyLang(c2); });
+        }
+      })(code);
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem('ksLang'); } catch (e) {}
+    applyLang(HUBI18N[saved] ? saved : 'en');
+  })();
+}
+</script>
+</body>
+</html>
